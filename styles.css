@@ -2539,6 +2539,10 @@ a.channel-card:hover {
     grid-template-columns: repeat(4, 1fr);
   }
 
+  .differentials-grid-v3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .modules-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -2558,5 +2562,364 @@ a.channel-card:hover {
 
   .footer-top {
     grid-template-columns: 1.4fr 0.8fr 0.9fr;
+  }
+}
+
+/* ==========================================================================
+   ATUALIZAÇÃO v3.0.0 — MODO VITRINE, MODO ESCURO, 15 MIN & LGPD
+   ========================================================================== */
+.vitrine-toggle-btn,
+.theme-toggle-btn {
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vitrine-btn-label {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  .vitrine-btn-label {
+    display: inline;
+  }
+}
+
+.vitrine-toggle-btn.is-active {
+  background: var(--gumo-violet-soft);
+  border-color: var(--gumo-violet-strong);
+  color: var(--gumo-violet-strong);
+}
+
+.theme-toggle-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.mobile-quick-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gumo-border);
+}
+
+.mobile-quick-tools .btn {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+  padding: 10px 8px;
+  font-size: 0.82rem;
+}
+
+/* Faixa discreta de Modo Vitrine ativo */
+.vitrine-banner {
+  background: linear-gradient(90deg, rgba(248, 131, 107, 0.14), rgba(168, 147, 255, 0.16));
+  border-bottom: 1px solid var(--gumo-border);
+  padding: 10px 0;
+}
+
+.vitrine-banner[hidden] {
+  display: none;
+}
+
+.vitrine-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vitrine-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--gumo-text-primary);
+}
+
+.vitrine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--gumo-violet-strong);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.vitrine-exit-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--gumo-border);
+  background: var(--gumo-card);
+  color: var(--gumo-text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vitrine-exit-btn:hover {
+  border-color: var(--gumo-coral-strong);
+  color: var(--gumo-coral-strong);
+}
+
+/* Bloco 3 passos em até 15 minutos */
+.onboarding-strip {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--gumo-border);
+}
+
+.onboarding-strip-head {
+  margin-bottom: 18px;
+}
+
+.onboarding-strip-head h3 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+}
+
+.onboarding-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.onboarding-steps li {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--gumo-bg-soft);
+  border: 1px solid var(--gumo-border);
+}
+
+.onboarding-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--gumo-coral-soft);
+  color: var(--gumo-coral-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.onboarding-steps strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+  color: var(--gumo-text-primary);
+}
+
+.onboarding-steps p {
+  font-size: 0.88rem;
+  color: var(--gumo-text-secondary);
+}
+
+@media (min-width: 800px) {
+  .onboarding-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Botões no card de download v3.0.0 */
+.download-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Bloco de Segurança, Privacidade & LGPD */
+.trust-legal-box {
+  margin-top: 32px;
+  background: var(--gumo-card);
+  border: 1px solid var(--gumo-border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.trust-legal-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.trust-legal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .trust-legal-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.trust-legal-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--gumo-bg-soft);
+  border: 1px solid var(--gumo-border);
+}
+
+.trust-legal-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--gumo-text-primary);
+  margin-bottom: 6px;
+}
+
+.trust-legal-card p {
+  font-size: 0.88rem;
+  color: var(--gumo-text-secondary);
+}
+
+/* Link em formato de botão no rodapé */
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.9rem;
+  color: #C3CDD6;
+  cursor: pointer;
+  text-align: left;
+  transition: color 160ms ease;
+}
+
+.footer-link-btn:hover {
+  color: var(--gumo-coral);
+}
+
+/* ==========================================================================
+   MODO ESCURO OFICIAL GUMÔ (html[data-theme="dark"])
+   Alto contraste, conforto visual em telas longas e gradiente oficial preservado
+   ========================================================================== */
+html[data-theme="dark"] {
+  --gumo-bg: #11161D;
+  --gumo-bg-soft: #171F29;
+  --gumo-card: #1C2531;
+  --gumo-border: #2D3949;
+  --gumo-text-primary: #F2F5F9;
+  --gumo-text-secondary: #B1BECC;
+  --gumo-coral: #FF937C;
+  --gumo-coral-strong: #FF876E;
+  --gumo-coral-soft: rgba(248, 131, 107, 0.16);
+  --gumo-violet: #B6A4FF;
+  --gumo-violet-strong: #B6A4FF;
+  --gumo-violet-soft: rgba(168, 147, 255, 0.18);
+  --gumo-success: #4DD08F;
+  --gumo-success-soft: rgba(77, 208, 143, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .site-header {
+  background: rgba(17, 22, 29, 0.9);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(17, 22, 29, 0.97);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .stage-preview-wrap,
+html[data-theme="dark"] .showcase-frame,
+html[data-theme="dark"] .dialog-media {
+  background: #131A22;
+}
+
+html[data-theme="dark"] .stage-dots span {
+  background: #3B495B;
+}
+
+html[data-theme="dark"] .stage-dots span:nth-child(2) {
+  background: #E9C46A;
+}
+
+html[data-theme="dark"] .showcase-tab.is-active,
+html[data-theme="dark"] .phase-pill.is-active,
+html[data-theme="dark"] .step-num {
+  background: #F2F5F9;
+  border-color: #F2F5F9;
+  color: #11161D;
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+  background: #232E3D;
+  border-color: #415167;
+}
+
+html[data-theme="dark"] .module-card:hover {
+  border-color: #415167;
+}
+
+html[data-theme="dark"] .safety-banner {
+  background: rgba(77, 208, 143, 0.1);
+  border-color: rgba(77, 208, 143, 0.28);
+}
+
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea {
+  background: #141B24;
+  color: var(--gumo-text-primary);
+}
+
+html[data-theme="dark"] .field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #FF876E;
+  background-color: rgba(248, 131, 107, 0.1);
+}
+
+html[data-theme="dark"] .error-msg {
+  color: #FF9C87;
+}
+
+html[data-theme="dark"] .site-footer {
+  background: #0B1016;
+  border-top: 1px solid var(--gumo-border);
+}
+
+html[data-theme="dark"] .skip-link {
+  background: #F2F5F9;
+  color: #11161D;
+}
+
+html[data-theme="dark"] .gumo-dialog::backdrop {
+  background: rgba(5, 8, 12, 0.78);
+}
+
+@media (max-width: 639px) {
+  .product-hero-banner,
+  .showcase-block,
+  .downloads-box,
+  .trust-legal-box {
+    padding: 20px;
+  }
+
+  .hero-cta-row .btn,
+  .product-quick-actions .btn,
+  .download-cta-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

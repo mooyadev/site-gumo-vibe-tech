@@ -14,15 +14,65 @@ const GUMO_CONFIG = {
   // Exemplo: "(11) 99999-8888"
   whatsappExibicao: "",
 
-  // Link direto para baixar o Instalar_Robo_de_Lances_Gumo.exe
-  // Exemplo: "https://github.com/mooyadev/robo-de-lances/releases/latest/download/Instalar_Robo_de_Lances_Gumo.exe"
-  // Enquanto ficar vazio "", o botão abre um aviso claro com opção de solicitar o instalador.
-  downloadExeUrl: "",
+  // Link direto para baixar o Instalar_Robo_de_Lances_Gumo.exe (Avaliação v3.0.0)
+  downloadExeUrl: "https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk",
 
   instagramUrl: "https://www.instagram.com/gumovibetech",
 };
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* =========================================================================
+   0. MODO ESCURO (SOL / LUA) COM PERSISTÊNCIA LOCAL
+   ========================================================================= */
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+const metaThemeColor = document.getElementById("metaThemeColor");
+const THEME_STORAGE_KEY = "gumo_site_theme";
+
+const applyTheme = (theme) => {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute("content", isDark ? "#11161D" : "#F7F2EB");
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    themeToggleBtn.setAttribute("aria-label", isDark ? "Alternar para Modo Claro" : "Alternar para Modo Escuro");
+    const moon = themeToggleBtn.querySelector(".theme-icon-moon");
+    const sun = themeToggleBtn.querySelector(".theme-icon-sun");
+    if (moon) moon.hidden = isDark;
+    if (sun) sun.hidden = !isDark;
+  }
+
+  if (mobileThemeBtn) {
+    mobileThemeBtn.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+  }
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+  } catch {
+    // Ignora caso o navegador bloqueie storage
+  }
+};
+
+let savedTheme = "light";
+try {
+  savedTheme = localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+} catch {
+  savedTheme = "light";
+}
+applyTheme(savedTheme);
+
+const toggleTheme = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+};
+
+themeToggleBtn?.addEventListener("click", toggleTheme);
+mobileThemeBtn?.addEventListener("click", toggleTheme);
 
 /* =========================================================================
    1. CABEÇALHO FIXO, PROGRESSO DE LEITURA E MENU MOBILE
@@ -132,15 +182,15 @@ const PILLARS = {
   },
   seguranca: {
     pill: "Segurança",
-    text: "Cada sistema passa por revisão humana, testes automatizados e boas práticas reais de proteção — como manter o certificado e-CNPJ somente na memória temporária (RAM).",
+    text: "Cada sistema passa por revisão humana, testes automatizados e proteção real — seu certificado e-CNPJ nunca vai para nuvem de terceiros e sua senha nunca é gravada.",
   },
   local: {
     pill: "Controle Local",
-    text: "Seus documentos, bancos de dados e históricos ficam na infraestrutura da própria empresa, sem depender de nuvens caras ou perder acesso se a internet cair.",
+    text: "Seus documentos, bancos de dados e históricos ficam em C:\\GumoDados\\ no seu computador, com backup local e sem depender de nuvens caras ou perder acesso se a internet oscilar.",
   },
   resultado: {
-    pill: "Resultado para PMEs",
-    text: "Interface limpa em português do Brasil, pensada para donos, gestores e analistas resolverem o trabalho mais rápido desde o primeiro dia de uso.",
+    pill: "Resultado em 15 min",
+    text: "Interface limpa em português do Brasil com Modo Claro e Modo Escuro, pensada para donos, gestores e analistas terem o primeiro resultado prático em até 15 minutos.",
   },
 };
 
@@ -204,16 +254,16 @@ const SHOWCASE_SLIDES = [
   },
   {
     src: "prints/04_radar_pncp.png",
-    tag: "Módulo 02 • Captação",
-    title: "Captação & Radar PNCP — Busca Automática em Segundo Plano",
-    desc: "Monitore palavras-chave e estados diretamente no Portal Nacional de Contratações Públicas (PNCP), com opção de leitura inteligente do edital por IA.",
+    tag: "Módulo 02 • Captação + IA Gumô",
+    title: "Captação & Radar PNCP — Busca Automática com IA Gumô Inclusa",
+    desc: "Monitore palavras-chave e estados direto no Portal Nacional de Contratações Públicas (PNCP) e resuma riscos de editais em PDF com a IA Gumô Inclusa na v3.0.0.",
     alt: "Tela real do Radar Automático do PNCP capturando editais oficiais por palavra-chave e estado",
   },
   {
     src: "prints/05_robo_lances.png",
-    tag: "Módulo 05 • Disputa",
-    title: "Robô de Lances — Piso Absoluto, Trava IN 73/2022 e Simulador",
-    desc: "Configure valor mínimo, desconto máximo e intervalo legal com botão de Parada de Emergência, log auditável e simulador para treinar antes da disputa real.",
+    tag: "Módulo 05 • Disputa v3.0.0",
+    title: "Robô de Lances v3 — Extensão Chrome/Edge, Piso Absoluto e Sala Teste",
+    desc: "Configure valor mínimo, desconto máximo e intervalo da IN SEGES nº 73/2022, com Extensão Chrome/Edge (Compras.gov.br), Modo Assistido em 1 clique, Sala de Pregão Teste e Parada de Emergência.",
     alt: "Tela real do Módulo 5 Robô de Lances com simulador, piso absoluto, trava IN 73 e parada de emergência",
   },
   {
@@ -349,47 +399,74 @@ phaseButtons.forEach((btn) => {
 });
 
 /* =========================================================================
-   7. CENTRAL DE DOWNLOADS (.exe) E CONFIGURAÇÃO DO WHATSAPP COMERCIAL
+   7. CENTRAL DE DOWNLOADS (.exe), WHATSAPP 7 DIAS, MODO VITRINE E MODAL LGPD
    ========================================================================= */
-const downloadExeBtn = document.getElementById("downloadExeBtn");
+const downloadTriggers = document.querySelectorAll(".js-download-v3");
 const downloadDialog = document.getElementById("downloadDialog");
 const closeDownloadDialogBtn = document.getElementById("closeDownloadDialogBtn");
 const cancelDownloadDialogBtn = document.getElementById("cancelDownloadDialogBtn");
 const requestInstallerBtn = document.getElementById("requestInstallerBtn");
 
-addDialogBackdropFallback(downloadDialog);
+const legalDialog = document.getElementById("legalDialog");
+const openLegalDialogBtn = document.getElementById("openLegalDialogBtn");
+const footerLegalBtn = document.getElementById("footerLegalBtn");
+const closeLegalDialogBtn = document.getElementById("closeLegalDialogBtn");
+const confirmLegalDialogBtn = document.getElementById("confirmLegalDialogBtn");
 
-if (downloadExeBtn) {
-  downloadExeBtn.addEventListener("click", () => {
-    if (GUMO_CONFIG.downloadExeUrl) {
-      window.open(GUMO_CONFIG.downloadExeUrl, "_blank", "noopener,noreferrer");
-    } else if (downloadDialog) {
-      downloadDialog.showModal();
+addDialogBackdropFallback(downloadDialog);
+addDialogBackdropFallback(legalDialog);
+
+downloadTriggers.forEach((el) => {
+  if (GUMO_CONFIG.downloadExeUrl) {
+    if (el.tagName === "A") {
+      el.href = GUMO_CONFIG.downloadExeUrl;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
     }
-  });
-}
+  } else {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      downloadDialog?.showModal();
+    });
+  }
+});
 
 closeDownloadDialogBtn?.addEventListener("click", () => downloadDialog?.close());
 cancelDownloadDialogBtn?.addEventListener("click", () => downloadDialog?.close());
 
 requestInstallerBtn?.addEventListener("click", () => {
   downloadDialog?.close();
-  prefillInterest("Demonstração do Robô de Lances Gumô", "Olá! Gostaria de receber o link atualizado do Instalar_Robo_de_Lances_Gumo.exe para testar no Modo Avaliação.");
+  prefillInterest(
+    "Teste grátis de 7 dias — Robô de Lances Gumô v3.0.0",
+    "Olá! Gostaria de receber o link atualizado do Instalar_Robo_de_Lances_Gumo.exe (v3.0.0) e ativar meu teste grátis de 7 dias."
+  );
 });
 
-// Configura o botão de WhatsApp automaticamente se o usuário preencher GUMO_CONFIG.whatsappNumero
+const openLegalModal = () => legalDialog?.showModal();
+openLegalDialogBtn?.addEventListener("click", openLegalModal);
+footerLegalBtn?.addEventListener("click", openLegalModal);
+closeLegalDialogBtn?.addEventListener("click", () => legalDialog?.close());
+confirmLegalDialogBtn?.addEventListener("click", () => legalDialog?.close());
+
+// Configura botões de WhatsApp ("Testar 7 dias no WhatsApp") conforme GUMO_CONFIG
 const buildWhatsappUrl = (message) => {
   const digits = (GUMO_CONFIG.whatsappNumero || "").replace(/\D/g, "");
   if (!digits) return "";
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 };
 
+const TRIAL_INTEREST = "Teste grátis de 7 dias — Robô de Lances Gumô v3.0.0";
+const TRIAL_MESSAGE =
+  "Olá, Gumô Vibe Tech! Quero testar grátis por 7 dias o Robô de Lances Gumô v3.0.0 na minha empresa.";
+
 const configureWhatsappUI = () => {
   const waUrl = buildWhatsappUrl("Olá, Gumô Vibe Tech! Vim pelo site oficial e gostaria de conversar sobre um sistema.");
+  const trialWaUrl = buildWhatsappUrl(TRIAL_MESSAGE);
   const waBtn = document.getElementById("whatsappActionBtn");
   const waSub = document.getElementById("whatsappChannelSubtitle");
   const footerWaItem = document.getElementById("footerWhatsappItem");
   const footerWaLink = document.getElementById("footerWhatsappLink");
+  const trialTriggers = document.querySelectorAll(".js-whatsapp-trial");
 
   if (waUrl && waBtn && waSub) {
     waBtn.href = waUrl;
@@ -404,9 +481,130 @@ const configureWhatsappUI = () => {
       footerWaItem.hidden = false;
       footerWaLink.href = waUrl;
     }
+  } else if (waBtn && waSub) {
+    waBtn.href = "#contato-form";
+    waBtn.removeAttribute("target");
+    waBtn.removeAttribute("rel");
+    waBtn.textContent = "Usar formulário";
+    waSub.textContent = "Atendimento direto para teste de 7 dias, demonstrações e projetos sob medida";
   }
+
+  trialTriggers.forEach((btn) => {
+    if (trialWaUrl) {
+      btn.href = trialWaUrl;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+    } else {
+      btn.href = "#contato";
+      btn.removeAttribute("target");
+      btn.removeAttribute("rel");
+      btn.dataset.prefill = TRIAL_INTEREST;
+      btn.dataset.prefillMessage = TRIAL_MESSAGE;
+    }
+  });
 };
 configureWhatsappUI();
+
+/* =========================================================================
+   7B. MODO VITRINE (DADOS FICTÍCIOS PARA GRAVAR REELS NO @gumovibetech)
+   ========================================================================= */
+const vitrineToggleBtn = document.getElementById("vitrineToggleBtn");
+const mobileVitrineBtn = document.getElementById("mobileVitrineBtn");
+const vitrineBanner = document.getElementById("vitrineBanner");
+const vitrineExitBtn = document.getElementById("vitrineExitBtn");
+
+let isVitrineActive = false;
+let savedFormSnapshot = null;
+
+const VITRINE_MOCK_DATA = {
+  nome: "Mariana Costa",
+  empresa: "Horizonte Comércio & Serviços Ltda",
+  email: "contato@horizonte-exemplo.com.br",
+  telefone: "(11) 98765-4321",
+  interesse: TRIAL_INTEREST,
+  mensagem:
+    "Olá! Queremos testar o Robô de Lances Gumô v3.0.0 grátis por 7 dias para organizar certidões, radar PNCP com IA e pregões da equipe.",
+};
+
+const setVitrineMode = (active) => {
+  isVitrineActive = Boolean(active);
+  document.body.classList.toggle("is-vitrine-mode", isVitrineActive);
+
+  if (vitrineBanner) vitrineBanner.hidden = !isVitrineActive;
+
+  if (vitrineToggleBtn) {
+    vitrineToggleBtn.classList.toggle("is-active", isVitrineActive);
+    vitrineToggleBtn.setAttribute("aria-pressed", String(isVitrineActive));
+    vitrineToggleBtn.setAttribute(
+      "aria-label",
+      isVitrineActive
+        ? "Desativar Modo Vitrine e voltar ao modo normal"
+        : "Ativar Modo Vitrine com dados fictícios para gravação de Reels"
+    );
+  }
+
+  if (mobileVitrineBtn) {
+    mobileVitrineBtn.textContent = isVitrineActive ? "🎬 Sair do Modo Vitrine" : "🎬 Ativar Modo Vitrine";
+  }
+
+  const nomeEl = document.getElementById("nome");
+  const empresaEl = document.getElementById("empresa");
+  const emailEl = document.getElementById("email");
+  const telEl = document.getElementById("telefone");
+  const interesseEl = document.getElementById("interesse");
+  const msgEl = document.getElementById("mensagem");
+  const waSub = document.getElementById("whatsappChannelSubtitle");
+  const waBtn = document.getElementById("whatsappActionBtn");
+
+  if (isVitrineActive) {
+    savedFormSnapshot = {
+      nome: nomeEl?.value || "",
+      empresa: empresaEl?.value || "",
+      email: emailEl?.value || "",
+      telefone: telEl?.value || "",
+      interesse: interesseEl?.value || "",
+      mensagem: msgEl?.value || "",
+    };
+
+    if (nomeEl) nomeEl.value = VITRINE_MOCK_DATA.nome;
+    if (empresaEl) empresaEl.value = VITRINE_MOCK_DATA.empresa;
+    if (emailEl) emailEl.value = VITRINE_MOCK_DATA.email;
+    if (telEl) telEl.value = VITRINE_MOCK_DATA.telefone;
+    if (interesseEl) interesseEl.value = VITRINE_MOCK_DATA.interesse;
+    if (msgEl) msgEl.value = VITRINE_MOCK_DATA.mensagem;
+
+    if (waSub) {
+      waSub.textContent = "(11) 98765-4321 • Modo Vitrine (número fictício para gravação)";
+    }
+    if (waBtn) {
+      waBtn.href = "#contato-form";
+      waBtn.removeAttribute("target");
+      waBtn.removeAttribute("rel");
+      waBtn.textContent = "Exemplo Vitrine";
+    }
+  } else {
+    if (savedFormSnapshot) {
+      if (nomeEl) nomeEl.value = savedFormSnapshot.nome;
+      if (empresaEl) empresaEl.value = savedFormSnapshot.empresa;
+      if (emailEl) emailEl.value = savedFormSnapshot.email;
+      if (telEl) telEl.value = savedFormSnapshot.telefone;
+      if (interesseEl) interesseEl.value = savedFormSnapshot.interesse;
+      if (msgEl) msgEl.value = savedFormSnapshot.mensagem;
+      savedFormSnapshot = null;
+    }
+    configureWhatsappUI();
+  }
+};
+
+vitrineToggleBtn?.addEventListener("click", () => setVitrineMode(!isVitrineActive));
+mobileVitrineBtn?.addEventListener("click", () => {
+  setVitrineMode(!isVitrineActive);
+  if (mobileNav && !mobileNav.hidden) {
+    mobileNav.hidden = true;
+    mobileMenuBtn?.setAttribute("aria-expanded", "false");
+  }
+});
+vitrineExitBtn?.addEventListener("click", () => setVitrineMode(false));
 
 /* =========================================================================
    8. PRÉ-PREENCHIMENTO INTELIGENTE E VALIDAÇÃO ACESSÍVEL DO FORMULÁRIO
@@ -432,7 +630,7 @@ const prefillInterest = (interestValue, optionalMessage = "") => {
 
 document.querySelectorAll("[data-prefill]").forEach((trigger) => {
   trigger.addEventListener("click", () => {
-    prefillInterest(trigger.dataset.prefill);
+    prefillInterest(trigger.dataset.prefill, trigger.dataset.prefillMessage || "");
   });
 });
 

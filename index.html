@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gumô Vibe Tech — Softwares Rápidos, Modernos e Sob Medida para PMEs</title>
-  <meta name="description" content="A Gumô Vibe Tech cria softwares rápidos, modernos, seguros e sob medida para pequenas e médias empresas. Conheça o Robô de Lances Gumô e nossas soluções empresariais.">
-  <meta name="theme-color" content="#F7F2EB">
+  <title>Gumô Vibe Tech — Robô de Lances Gumô v3.0.0 e Sistemas Sob Medida para PMEs</title>
+  <meta name="description" content="A Gumô Vibe Tech cria sistemas sob medida para dores reais de PMEs. Conheça o lançamento do Robô de Lances Gumô v3.0.0 com IA Gumô Inclusa, Modo Escuro, Extensão Chrome/Edge, Acesso Remoto em 1 clique e 100% Local-First.">
+  <meta name="theme-color" content="#F7F2EB" id="metaThemeColor">
 
   <!-- Open Graph / Redes Sociais -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Gumô Vibe Tech — Tecnologia ágil, prática e feita para empresas reais">
-  <meta property="og:description" content="Softwares sob medida com a velocidade da Inteligência Artificial e o rigor de engenharia que sua empresa precisa. Conheça o Robô de Lances Gumô.">
+  <meta property="og:title" content="Gumô Vibe Tech — Robô de Lances v3.0.0 e Sistemas Sob Medida para PMEs">
+  <meta property="og:description" content="Lançamento do Robô de Lances Gumô v3.0.0 (IA Gumô Inclusa, Modo Escuro, Extensão Chrome/Edge, Acesso Remoto 1-clique e 100% Local-First) e softwares sob medida para empresas reais.">
   <meta property="og:image" content="prints/02_painel_geral.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -77,6 +77,30 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn vitrine-toggle-btn"
+          id="vitrineToggleBtn"
+          aria-pressed="false"
+          aria-label="Ativar Modo Vitrine com dados fictícios para gravação de Reels"
+          title="Modo Vitrine: usa dados fictícios para gravar Reels sem expor dados reais"
+        >
+          <span aria-hidden="true">🎬</span>
+          <span class="vitrine-btn-label">Modo Vitrine</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn theme-toggle-btn"
+          id="themeToggleBtn"
+          aria-pressed="false"
+          aria-label="Alternar para Modo Escuro"
+          title="Alternar Modo Claro / Escuro"
+        >
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon-sun" aria-hidden="true" hidden>☀️</span>
+        </button>
+
         <a
           href="https://www.instagram.com/gumovibetech"
           target="_blank"
@@ -93,7 +117,7 @@
           <span class="icon-btn-label">@gumovibetech</span>
         </a>
 
-        <a href="#contato" class="btn btn-secondary btn-sm header-cta">Falar com a Gumô</a>
+        <a href="#contato" class="btn btn-secondary btn-sm header-cta js-whatsapp-trial">Testar 7 dias</a>
 
         <button
           type="button"
@@ -117,16 +141,35 @@
       <nav class="container mobile-nav-links" aria-label="Navegação móvel">
         <a href="#ecossistema">Como Trabalhamos</a>
         <a href="#vibe-coding">Vibe Coding do Jeito Certo</a>
-        <a href="#robo-de-lances">Robô de Lances Gumô</a>
-        <a href="#downloads">Downloads &amp; Atualizações</a>
+        <a href="#robo-de-lances">Robô de Lances v3.0.0</a>
+        <a href="#downloads">Baixar Avaliação v3.0.0</a>
         <a href="#sob-medida">Soluções Sob Medida</a>
-        <a href="#contato">Falar com a Gumô</a>
+        <a href="#contato">Testar 7 dias no WhatsApp</a>
+        <div class="mobile-quick-tools">
+          <button type="button" class="btn btn-secondary btn-sm" id="mobileVitrineBtn">
+            🎬 Ativar Modo Vitrine
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="mobileThemeBtn">
+            🌙 Modo Escuro
+          </button>
+        </div>
         <a href="https://www.instagram.com/gumovibetech" target="_blank" rel="noopener noreferrer" class="mobile-ig-link">
           Instagram @gumovibetech ↗
         </a>
       </nav>
     </div>
   </header>
+
+  <!-- Faixa discreta exibida apenas quando o Modo Vitrine está ligado -->
+  <div class="vitrine-banner" id="vitrineBanner" hidden role="status" aria-live="polite">
+    <div class="container vitrine-banner-inner">
+      <div class="vitrine-banner-copy">
+        <span class="vitrine-pill">🎬 Modo Vitrine Ativo</span>
+        <span>Dados fictícios carregados para gravação de Reels no <strong>@gumovibetech</strong> sem expor dados reais.</span>
+      </div>
+      <button type="button" class="vitrine-exit-btn" id="vitrineExitBtn">Desativar</button>
+    </div>
+  </div>
 
   <main id="conteudo-principal">
     <!-- =====================================================
@@ -152,38 +195,45 @@
         <div class="hero-copy">
           <div class="eyebrow-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            Gumô Vibe Tech • Engenharia Ágil para Empresas
+            Lançamento Oficial • Robô de Lances Gumô v3.0.0
           </div>
 
-          <h1 id="hero-heading" class="hero-title">Tecnologia ágil, prática e feita para <span class="text-accent-coral">empresas reais</span>.</h1>
+          <h1 id="hero-heading" class="hero-title">Sistemas sob medida para dores reais de PMEs — prontos em <span class="text-accent-coral">até 15 minutos</span>.</h1>
 
           <p class="hero-lead">
-            Criamos softwares rápidos, modernos e sob medida para pequenas e médias empresas — unindo a velocidade da Inteligência Artificial com segurança de dados locais, organização e estabilidade para o dia a dia.
+            A <strong>Gumô Vibe Tech</strong> substitui planilhas soltas e telas complicadas por softwares rápidos, seguros e 100% no computador da sua empresa. Conheça o lançamento do <strong>Robô de Lances Gumô v3.0.0</strong> — agora com <strong>IA Gumô Inclusa</strong>, <strong>Modo Escuro</strong>, <strong>Extensão Chrome/Edge</strong> e <strong>Acesso Remoto em 1 clique</strong>.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#robo-de-lances" class="btn btn-primary btn-lg">
-              Conhecer Produtos
+            <a href="#contato" class="btn btn-primary btn-lg js-whatsapp-trial">
+              Testar 7 dias no WhatsApp
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#contato" class="btn btn-secondary btn-lg">Falar com a Gumô</a>
+            <a
+              href="https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-lg js-download-v3"
+            >
+              Baixar Avaliação v3.0.0 (.exe)
+            </a>
           </div>
 
           <ul class="hero-trust-strip" aria-label="Diferenciais imediatos da Gumô Vibe Tech">
             <li>
               <span class="trust-icon trust-coral" aria-hidden="true">⚡</span>
-              <span>Entrega em semanas, não em anos</span>
+              <span>Primeiro resultado em até 15 minutos</span>
             </li>
             <li>
               <span class="trust-icon trust-violet" aria-hidden="true">🔒</span>
-              <span>Dados sob controle da sua empresa</span>
+              <span>100% Local-First (e-CNPJ nunca vai pra nuvem)</span>
             </li>
             <li>
               <span class="trust-icon trust-coral" aria-hidden="true">🏢</span>
-              <span>Feito para a rotina real de PMEs</span>
+              <span>Sob medida para a rotina real de PMEs</span>
             </li>
           </ul>
         </div>
@@ -195,7 +245,7 @@
               <div class="stage-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span class="stage-label">Produto em Produção • Robô de Lances Gumô</span>
+              <span class="stage-label">Lançamento v3.0.0 • Robô de Lances Gumô</span>
             </div>
 
             <div class="stage-preview-wrap">
@@ -220,8 +270,8 @@
                   aria-hidden="true"
                 >
                 <div>
-                  <strong>Software real em campo</strong>
-                  <span>12 módulos integrados • Lei 14.133/21</span>
+                  <strong>v3.0.0 com IA Inclusa &amp; Modo Escuro</strong>
+                  <span>12 módulos + Extensão Chrome/Edge • Lei 14.133/21</span>
                 </div>
               </div>
               <a href="#vitrine" class="stage-link">Ver 6 telas reais →</a>
@@ -461,7 +511,7 @@
     </section>
 
     <!-- =====================================================
-         3. PRODUTO DESTAQUE — ROBÔ DE LANCES GUMÔ (v2 / v3)
+         3. PRODUTO DESTAQUE — ROBÔ DE LANCES GUMÔ v3.0.0
          ===================================================== -->
     <section class="section product-section" id="robo-de-lances" aria-labelledby="produto-heading">
       <div class="container">
@@ -469,45 +519,87 @@
           <div class="product-hero-top">
             <div>
               <div class="product-badges">
-                <span class="section-tag">Produto Destaque</span>
-                <span class="version-pill">Versão v2 Estável • Evolução v3</span>
+                <span class="section-tag">Lançamento Oficial</span>
+                <span class="version-pill">Versão 3.0.0 • Pronta para Avaliação</span>
               </div>
               <h2 id="produto-heading" class="section-title">
-                Robô de Lances Gumô
+                Robô de Lances Gumô v3.0.0
               </h2>
               <p class="section-desc">
-                Plataforma completa para empresas que vendem para o governo (Lei 14.133/21 e IN 73/22): da organização das certidões à captação de editais no PNCP, disputa de lances, monitoramento de chat e controle pós-licitação.
+                Sistema completo para PMEs que participam de licitações públicas (Lei 14.133/21 e IN SEGES nº 73/2022). Roda instalado direto no computador da sua empresa, mantém seus dados protegidos em <code class="inline-path">C:\GumoDados\</code> e organiza toda a jornada — das certidões ao pregão ao vivo e ao pós-licitação.
               </p>
             </div>
 
             <div class="product-quick-actions">
-              <a href="#downloads" class="btn btn-primary">Baixar Instalador (.exe)</a>
-              <a href="#contato" class="btn btn-secondary" data-prefill="Demonstração do Robô de Lances Gumô">Agendar Demonstração</a>
+              <a href="#contato" class="btn btn-primary js-whatsapp-trial">Testar 7 dias no WhatsApp</a>
+              <a
+                href="https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary js-download-v3"
+              >
+                Baixar Avaliação v3.0.0 (.exe)
+              </a>
             </div>
           </div>
 
-          <!-- 4 Diferenciais-chave exigidos -->
-          <div class="differentials-grid">
+          <!-- 6 Grandes Novidades e Diferenciais da v3.0.0 -->
+          <div class="differentials-grid differentials-grid-v3">
+            <div class="diff-card">
+              <div class="diff-icon diff-coral" aria-hidden="true">🤖</div>
+              <h3>IA Gumô Inclusa (Automática)</h3>
+              <p>Analise editais em PDF e identifique riscos, prazos e exigências direto no painel — já pronta para usar com até 25 leituras/dia inclusas na licença, sem precisar pagar API à parte.</p>
+            </div>
+            <div class="diff-card">
+              <div class="diff-icon diff-violet" aria-hidden="true">🌙</div>
+              <h3>Modo Escuro (Sol / Lua)</h3>
+              <p>Troca instantânea entre modo claro e escuro no cabeçalho e na tela de login, com contraste conferido nos 12 módulos para trabalhar com conforto em pregões longos.</p>
+            </div>
+            <div class="diff-card">
+              <div class="diff-icon diff-coral" aria-hidden="true">🧩</div>
+              <h3>Extensão Chrome/Edge &amp; Conectores</h3>
+              <p>Conecta ao <strong>Compras.gov.br</strong> mantendo seu login Gov.br no navegador, com <strong>Sala de Pregão Teste</strong>, <strong>Modo Assistido (1 clique)</strong> e <strong>Parada de Emergência</strong>. Preparado também para BLL, BNC, Licitanet e Portal de Compras Públicas.</p>
+            </div>
+            <div class="diff-card">
+              <div class="diff-icon diff-violet" aria-hidden="true">🌐</div>
+              <h3>Acesso Remoto em 1 Clique</h3>
+              <p>Precisa acompanhar uma disputa fora do escritório ou pelo celular? Gere um link remoto protegido em 1 clique — já vai embutido no instalador, com trava obrigatória de troca de senha inicial.</p>
+            </div>
             <div class="diff-card">
               <div class="diff-icon diff-coral" aria-hidden="true">🔐</div>
-              <h3>e-CNPJ só na Memória RAM</h3>
-              <p>O certificado digital A1 nunca fica gravado solto no disco: permanece protegido apenas na memória temporária (RAM) enquanto o sistema está aberto.</p>
+              <h3>100% Local-First &amp; e-CNPJ Seguro</h3>
+              <p>Nada de mandar certificado digital para nuvem de terceiros. Seu e-CNPJ A1 fica só no seu computador (senha nunca gravada) e todo o banco de dados permanece protegido em <code class="inline-path">C:\GumoDados\</code>.</p>
             </div>
             <div class="diff-card">
               <div class="diff-icon diff-violet" aria-hidden="true">🏢</div>
-              <h3>Permissão por Empresa</h3>
-              <p>Gerencie vários CNPJs no mesmo painel com controle de quem vê ou opera cada empresa — ideal para grupos empresariais e consultorias.</p>
+              <h3>Multiempresa &amp; Licença Offline</h3>
+              <p>Gerencie vários CNPJs no mesmo painel com permissões por colaborador e ativação por chave assinada 100% offline — estabilidade real mesmo se a internet oscilar.</p>
             </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-coral" aria-hidden="true">🌐</div>
-              <h3>Acesso Remoto em 1 Clique</h3>
-              <p>Precisa acompanhar uma disputa fora do escritório? Ative o acesso seguro em 1 clique e acesse seu painel do notebook ou celular sem configurar roteador.</p>
+          </div>
+
+          <!-- Fluxo de valor em até 15 minutos -->
+          <div class="onboarding-strip" aria-label="Como começar em até 15 minutos">
+            <div class="onboarding-strip-head">
+              <span class="section-tag">Valor em até 15 minutos</span>
+              <h3>Do download ao primeiro resultado real em 3 passos simples</h3>
             </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-violet" aria-hidden="true">🧩</div>
-              <h3>Extensão &amp; Conectores da v3</h3>
-              <p>Nova geração v3 preparada com extensão de navegador e conectores locais para integrar a disputa com ainda mais agilidade e rastreabilidade.</p>
-            </div>
+            <ol class="onboarding-steps">
+              <li>
+                <span class="onboarding-badge">0–5 min</span>
+                <strong>Instale a v3.0.0 no Windows</strong>
+                <p>Baixe o instalador único, aceite a pasta padrão <code class="inline-path">C:\GumoDados\</code> e abra o painel sem telas complicadas.</p>
+              </li>
+              <li>
+                <span class="onboarding-badge">5–10 min</span>
+                <strong>Teste sem risco na Sala Teste</strong>
+                <p>Experimente a Extensão Chrome/Edge na <strong>Sala de Pregão Teste</strong>, veja a trava de preço mínimo e o botão de Parada de Emergência.</p>
+              </li>
+              <li>
+                <span class="onboarding-badge">10–15 min</span>
+                <strong>Ative o Radar PNCP + IA Gumô</strong>
+                <p>Encontre editais reais do seu segmento, resuma o primeiro PDF com IA e chame no WhatsApp para liberar seu teste grátis de 7 dias.</p>
+              </li>
+            </ol>
           </div>
         </div>
 
@@ -627,7 +719,7 @@
                 <span class="phase-badge phase-prep">Preparação</span>
               </div>
               <h4>Documentos, Certidões &amp; Empresas</h4>
-              <p>Semáforo de validade para múltiplos CNPJs, certificado e-CNPJ em memória RAM, conferência de PDF no seu computador e alerta de certidão positiva.</p>
+              <p>Semáforo de validade para múltiplos CNPJs, certificado e-CNPJ apenas local (nunca na nuvem), conferência automática de PDF e alerta de certidão positiva.</p>
             </div>
 
             <!-- ETAPA 2: DISPUTA -->
@@ -636,8 +728,8 @@
                 <span class="module-num">Módulo 02</span>
                 <span class="phase-badge phase-disp">Disputa</span>
               </div>
-              <h4>Captação &amp; Radar PNCP</h4>
-              <p>Busca nacional automática no Portal Nacional de Contratações Públicas (PNCP) e portais parceiros, com leitura de edital por IA.</p>
+              <h4>Captação &amp; Radar PNCP + IA Gumô</h4>
+              <p>Busca nacional automática no Portal Nacional de Contratações Públicas (PNCP) com leitura de edital em PDF pela <strong>IA Gumô Inclusa</strong> para resumir riscos e exigências.</p>
             </div>
 
             <div class="module-card" data-phase="disputa">
@@ -655,7 +747,7 @@
                 <span class="phase-badge phase-disp">Disputa</span>
               </div>
               <h4>Cadastro de Proposta</h4>
-              <p>Estruture valores iniciais, marcas, modelos e anexos sem erro de digitação antes do prazo de abertura.</p>
+              <p>Estruture valores iniciais, marcas, modelos e anexos com trava pré-envio para evitar erros de digitação antes da abertura.</p>
             </div>
 
             <div class="module-card" data-phase="disputa">
@@ -663,8 +755,8 @@
                 <span class="module-num">Módulo 05</span>
                 <span class="phase-badge phase-disp">Disputa</span>
               </div>
-              <h4>Robô de Lances + Simulador</h4>
-              <p>Defina piso absoluto, desconto máximo, decremento e intervalo da IN 73/2022, com parada de emergência e simulador para treino.</p>
+              <h4>Robô de Lances v3 + Extensão &amp; Simulador</h4>
+              <p>Defina piso absoluto, desconto máximo e intervalo legal da IN SEGES nº 73/2022, com <strong>Extensão Chrome/Edge</strong>, <strong>Modo Assistido</strong>, <strong>Sala Teste</strong> e <strong>Parada de Emergência</strong>.</p>
             </div>
 
             <div class="module-card" data-phase="disputa">
@@ -673,7 +765,7 @@
                 <span class="phase-badge phase-disp">Disputa</span>
               </div>
               <h4>Proposta Realinhada</h4>
-              <p>Recalcule rapidamente os valores finais após a vitória nos lances e controle o prazo de envio ao pregoeiro.</p>
+              <p>Recalcule rapidamente os valores finais ao encerrar a etapa de lances e controle o prazo de envio do documento ao pregoeiro.</p>
             </div>
 
             <div class="module-card" data-phase="disputa">
@@ -734,16 +826,16 @@
         </div>
 
         <!-- =====================================================
-             CENTRAL DE DOWNLOADS & ATUALIZAÇÕES
+             CENTRAL DE DOWNLOADS & ATUALIZAÇÕES (v3.0.0)
              ===================================================== -->
         <div class="downloads-box reveal" id="downloads">
           <div class="downloads-grid">
             <!-- Coluna principal de download -->
             <div class="downloads-main">
-              <span class="section-tag">Central de Downloads &amp; Atualizações</span>
-              <h3 class="subsection-title">Instale ou atualize o Robô de Lances Gumô no Windows</h3>
+              <span class="section-tag">Central de Downloads • v3.0.0</span>
+              <h3 class="subsection-title">Baixe e avalie o Robô de Lances Gumô v3.0.0 no Windows</h3>
               <p class="subsection-desc">
-                Baixe o instalador oficial para Windows 10 e Windows 11. Comece imediatamente no <strong>Modo Avaliação</strong> para testar a ferramenta e, quando decidir adotar na empresa, basta ativar com sua <strong>Chave de Licença por CNPJ</strong>.
+                Instalador oficial único para Windows 10 e Windows 11. Já leva o sistema completo v3.0.0, <strong>Modo Escuro</strong>, <strong>Extensão Chrome/Edge</strong>, <strong>Acesso Remoto em 1 clique</strong> e <strong>3 Manuais em PDF</strong>. Comece na hora no <strong>Modo Avaliação</strong> e peça sua chave de teste grátis de 7 dias pelo WhatsApp.
               </p>
 
               <div class="download-cta-card">
@@ -751,12 +843,23 @@
                   <div class="exe-icon" aria-hidden="true">⬇</div>
                   <div>
                     <strong class="exe-filename">Instalar_Robo_de_Lances_Gumo.exe</strong>
-                    <span class="exe-meta">Instalador oficial Windows (64 bits) • Linha v2 Estável / Preparado para v3</span>
+                    <span class="exe-meta">Versão 3.0.0 (75,7 MB) • Windows 10/11 (64 bits) • Pacote completo local-first</span>
                   </div>
                 </div>
-                <button type="button" class="btn btn-primary" id="downloadExeBtn">
-                  Baixar Instalador (.exe)
-                </button>
+                <div class="download-cta-actions">
+                  <a
+                    href="https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary js-download-v3"
+                    id="downloadExeBtn"
+                  >
+                    Baixar Avaliação v3.0.0 (.exe)
+                  </a>
+                  <a href="#contato" class="btn btn-secondary js-whatsapp-trial">
+                    Testar 7 dias no WhatsApp
+                  </a>
+                </div>
               </div>
 
               <!-- Aviso de preservação de dados -->
@@ -765,15 +868,15 @@
                 <div>
                   <strong>Atualização 100% segura — seus dados não são apagados</strong>
                   <p>
-                    Ao atualizar para uma versão mais nova, basta rodar o novo instalador por cima. Todos os seus cadastros, PDFs, empresas e históricos salvos em <code class="inline-path">C:\GumoDados\</code> ficam preservados intactos.
+                    Já usa uma versão anterior? Basta instalar a v3.0.0 por cima. Todos os seus cadastros, PDFs, empresas, licenças e históricos salvos em <code class="inline-path">C:\GumoDados\</code> ficam preservados intactos.
                   </p>
                 </div>
               </div>
 
               <!-- Passo a passo SmartScreen do Windows -->
               <div class="smartscreen-guide">
-                <h4>Primeiro aviso de segurança do Windows? É normal — veja como liberar em 5 segundos:</h4>
-                <p>Como nosso instalador é atualizado com frequência direto pela Gumô Vibe Tech, o Windows pode exibir uma tela azul/cinza na primeira instalação:</p>
+                <h4>Primeiro aviso azul do Windows (SmartScreen)? É normal — veja como liberar em 5 segundos:</h4>
+                <p>Como atualizamos nosso instalador com frequência direto pela Gumô Vibe Tech, o Windows pode exibir um aviso padrão na primeira execução:</p>
                 <ol class="smartscreen-steps">
                   <li>
                     <span class="step-num">1</span>
@@ -781,11 +884,11 @@
                   </li>
                   <li>
                     <span class="step-num">2</span>
-                    <span>Clique no botão <strong>“Executar assim mesmo”</strong> para iniciar a instalação oficial.</span>
+                    <span>Clique no botão <strong>“Executar assim mesmo”</strong> para iniciar a instalação oficial da v3.0.0.</span>
                   </li>
                   <li>
                     <span class="step-num">3</span>
-                    <span>Ao abrir o sistema, teste livremente no <strong>Modo Avaliação</strong> ou insira sua <strong>Chave de Licença por CNPJ</strong>.</span>
+                    <span>Ao abrir o sistema, explore o <strong>Modo Avaliação</strong> ou cole sua <strong>Chave de Teste Grátis (7 dias)</strong> liberada pelo WhatsApp.</span>
                   </li>
                 </ol>
               </div>
@@ -796,36 +899,64 @@
               <div class="release-notes-card">
                 <div class="release-header">
                   <h4>Notas da Versão</h4>
-                  <span class="version-badge">v2.x → v3</span>
+                  <span class="version-badge">v3.0.0 • Lançada</span>
                 </div>
 
                 <div class="release-group">
-                  <div class="release-tag tag-coral">Linha v2 — Estável em Produção</div>
+                  <div class="release-tag tag-coral">Novidades da Versão 3.0.0</div>
                   <ul>
-                    <li>Todos os 12 módulos integrados em interface limpa e rápida.</li>
-                    <li>Radar automático do PNCP rodando em segundo plano.</li>
-                    <li>Certificado e-CNPJ mantido exclusivamente na memória RAM.</li>
-                    <li>Permissões individuais por empresa (CNPJ) e Acesso Remoto em 1 clique.</li>
+                    <li><strong>IA Gumô Inclusa:</strong> resumo inteligente de editais em PDF direto no painel (até 25 leituras/dia na licença, sem chave paga).</li>
+                    <li><strong>Modo Escuro (Sol / Lua):</strong> troca instantânea no topo e no login com alto contraste nos 12 módulos.</li>
+                    <li><strong>Extensão Oficial Chrome/Edge:</strong> conexão ao Compras.gov.br com Sala de Pregão Teste, Modo Assistido e Parada de Emergência.</li>
+                    <li><strong>Conectores v3:</strong> estrutura pronta para BLL, BNC, Licitanet e Portal de Compras Públicas.</li>
+                    <li><strong>Acesso Remoto em 1 Clique:</strong> acesso seguro de casa ou do celular já embutido no instalador.</li>
+                    <li><strong>3 Manuais em PDF</strong> inclusos no Menu Iniciar (Uso, Instalação/Rede e Apresentação).</li>
+                  </ul>
+                </div>
+
+                <div class="release-group">
+                  <div class="release-tag tag-violet">Base Sólida 100% Local-First</div>
+                  <ul>
+                    <li>Todos os 12 módulos integrados (Preparação, Disputa e Pós-Licitação).</li>
+                    <li>Certificado e-CNPJ mantido exclusivamente no seu computador (nunca enviado à nuvem).</li>
                     <li>Preservação automática da pasta <code class="inline-path">C:\GumoDados\</code> nas atualizações.</li>
                   </ul>
                 </div>
 
-                <div class="release-group">
-                  <div class="release-tag tag-violet">Evolução v3 — Em Lançamento</div>
-                  <ul>
-                    <li>Nova <strong>Extensão de Navegador</strong> para apoio direto nos portais de disputa.</li>
-                    <li><strong>Conectores locais</strong> aprimorados para comunicação mais rápida e auditável.</li>
-                    <li>Fluxo ainda mais ágil para múltiplas disputas simultâneas.</li>
-                  </ul>
-                </div>
-
                 <div class="license-callout">
-                  <strong>Modo Avaliação + Chave por CNPJ</strong>
-                  <p>Instale e conheça o fluxo real antes de contratar. Na hora de ativar, emitimos sua Chave de Licença vinculada ao CNPJ da sua empresa — sem mensalidade surpresa na nuvem.</p>
-                  <a href="#contato" class="license-link" data-prefill="Solicitar Chave de Licença por CNPJ">Solicitar Chave de Licença →</a>
+                  <strong>Teste Grátis de 7 Dias + Chave por CNPJ</strong>
+                  <p>Baixe a versão de avaliação agora e chame nossa equipe no WhatsApp para liberar uma chave piloto gratuita de 7 dias para sua empresa — sem fidelidade e sem cobrança surpresa na nuvem.</p>
+                  <a href="#contato" class="license-link js-whatsapp-trial">Testar 7 dias no WhatsApp →</a>
                 </div>
               </div>
             </aside>
+          </div>
+        </div>
+
+        <!-- BLOCO DE TRANSPARÊNCIA, LGPD E USO RESPONSÁVEL -->
+        <div class="trust-legal-box reveal" id="seguranca-lgpd" aria-labelledby="seguranca-lgpd-heading">
+          <div class="trust-legal-header">
+            <div>
+              <span class="section-tag">Segurança, Privacidade &amp; Transparência</span>
+              <h3 id="seguranca-lgpd-heading" class="subsection-title">Compromisso real com seus dados e com a legislação</h3>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="openLegalDialogBtn">
+              Ler Termos de Uso &amp; LGPD
+            </button>
+          </div>
+          <div class="trust-legal-grid">
+            <div class="trust-legal-card">
+              <strong>🔒 Certificado e dados 100% locais (LGPD)</strong>
+              <p>O certificado digital A1/e-CNPJ nunca é enviado para servidores de terceiros e sua senha nunca é salva. Seus arquivos ficam protegidos em <code class="inline-path">C:\GumoDados\</code> com backup local sob seu controle.</p>
+            </div>
+            <div class="trust-legal-card">
+              <strong>⚖️ Sem promessa de vitória automática</strong>
+              <p>O Robô de Lances Gumô é uma ferramenta de organização, agilidade e apoio à conformidade com a Lei 14.133/21 e a IN SEGES nº 73/2022. Ele <strong>não promete vitória automática em editais</strong> — cada resultado depende da estratégia, preços, documentação e regras do órgão público.</p>
+            </div>
+            <div class="trust-legal-card">
+              <strong>🧭 Transparência sem custos ocultos</strong>
+              <p>Você testa antes de decidir. O sistema roda na sua própria estrutura usando consultas oficiais do PNCP e recursos gratuitos/inclusos na licença, sem surpresas com servidores de terceiros.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -837,12 +968,12 @@
     <section class="section portfolio-section" id="sob-medida" aria-labelledby="sob-medida-heading">
       <div class="container">
         <div class="section-header center reveal">
-          <span class="section-tag">Soluções Sob Medida</span>
+          <span class="section-tag">Soluções Sob Medida para PMEs</span>
           <h2 id="sob-medida-heading" class="section-title">
-            Sua empresa tem um processo único? Nós construímos o sistema certo para ela.
+            Sua PME tem uma dor real em planilhas ou WhatsApp? Nós criamos o sistema sob medida.
           </h2>
           <p class="section-desc">
-            Além do Robô de Lances Gumô, desenvolvemos softwares exclusivos para resolver gargalos reais de pequenas e médias empresas — sem mensalidades engessadas que não se adaptam ao seu jeito de trabalhar.
+            Além do Robô de Lances Gumô v3.0.0, construímos ferramentas diretas ao ponto para pequenas e médias empresas brasileiras — sem telas cinzas complicadas, sem meses de treinamento e pensadas para gerar valor nos primeiros 15 minutos de uso.
           </p>
         </div>
 
@@ -919,10 +1050,10 @@
           <div class="contact-info reveal">
             <span class="section-tag">Fale com a Gumô</span>
             <h2 id="contato-heading" class="section-title">
-              Vamos tirar seu próximo sistema do papel — ou mostrar o Robô de Lances ao vivo.
+              Teste o Robô de Lances v3.0.0 por 7 dias grátis — ou tire seu sistema sob medida do papel.
             </h2>
             <p class="section-desc">
-              Atendimento direto, sem robôs burocráticos e sem termos complicados. Escolha preencher o formulário ao lado ou falar pelos nossos canais oficiais.
+              Atendimento humano e direto, sem robôs burocráticos e sem termos complicados. Baixe o instalador de avaliação ou peça sua chave de teste grátis pelo formulário ou WhatsApp.
             </p>
 
             <div class="contact-channels">
@@ -1046,7 +1177,8 @@
                 <label for="interesse">Como podemos ajudar? <span class="req" aria-hidden="true">*</span></label>
                 <select id="interesse" name="interesse" required data-error="interesse-error">
                   <option value="">Selecione uma opção...</option>
-                  <option value="Demonstração do Robô de Lances Gumô">Demonstração do Robô de Lances Gumô</option>
+                  <option value="Teste grátis de 7 dias — Robô de Lances Gumô v3.0.0">Teste grátis de 7 dias — Robô de Lances Gumô v3.0.0</option>
+                  <option value="Demonstração do Robô de Lances Gumô">Demonstração do Robô de Lances Gumô v3.0.0</option>
                   <option value="Solicitar Chave de Licença por CNPJ">Solicitar Chave de Licença por CNPJ</option>
                   <option value="Orçamento: Painel de Gestão Local-First">Orçamento: Painel de Gestão Local-First</option>
                   <option value="Orçamento: Automação com IA para Documentos/PDFs">Orçamento: Automação com IA para Documentos/PDFs</option>
@@ -1138,8 +1270,9 @@
               Instagram: @gumovibetech ↗
             </a>
           </li>
-          <li><a href="#contato">Solicitar Demonstração</a></li>
+          <li><a href="#contato" class="js-whatsapp-trial">Testar 7 dias no WhatsApp</a></li>
           <li><a href="#contato" data-prefill="Solicitar Chave de Licença por CNPJ">Chave de Licença por CNPJ</a></li>
+          <li><button type="button" class="footer-link-btn" id="footerLegalBtn">Termos de Uso &amp; LGPD</button></li>
           <li id="footerWhatsappItem" hidden>
             <a href="#" id="footerWhatsappLink" target="_blank" rel="noopener noreferrer">WhatsApp Comercial ↗</a>
           </li>
@@ -1149,7 +1282,7 @@
 
     <div class="container footer-bottom">
       <span>© <span id="currentYear">2026</span> Gumô Vibe Tech. Todos os direitos reservados.</span>
-      <span>Tecnologia ágil, prática e feita para empresas reais.</span>
+      <span>Software de apoio operacional à Lei 14.133/21 • Sem promessa de vitória automática em editais.</span>
     </div>
   </footer>
 
@@ -1203,6 +1336,38 @@
       <div class="dialog-footer dialog-footer-end">
         <button type="button" class="btn btn-secondary btn-sm" id="cancelDownloadDialogBtn">Fechar</button>
         <a href="#contato" class="btn btn-primary btn-sm" id="requestInstallerBtn">Receber Instalador Agora</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal de Termos de Uso, Privacidade e LGPD -->
+  <dialog id="legalDialog" class="gumo-dialog gumo-dialog-sm" closedby="any" aria-labelledby="legalDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-tag">Transparência &amp; Conformidade</span>
+          <h3 id="legalDialogTitle">Termos de Uso, Privacidade e LGPD</h3>
+        </div>
+        <button type="button" class="dialog-close-btn" id="closeLegalDialogBtn" aria-label="Fechar termos e privacidade" autofocus>
+          ✕
+        </button>
+      </div>
+      <div class="dialog-body-text">
+        <p>
+          <strong>1. Arquitetura 100% Local-First e Privacidade (LGPD):</strong> o Robô de Lances Gumô armazena documentos, certidões, licenças e históricos localmente na pasta <code class="inline-path">C:\GumoDados\</code> no computador da empresa contratante. O certificado digital e-CNPJ A1 não é enviado para servidores externos e sua senha nunca é gravada.
+        </p>
+        <p>
+          <strong>2. Uso de Inteligência Artificial:</strong> o recurso de leitura de editais envia apenas o texto público do edital selecionado quando acionado pelo usuário. Recomendamos nunca enviar dados pessoais sensíveis ou sigilosos para serviços externos de IA.
+        </p>
+        <p>
+          <strong>3. Limite de Responsabilidade em Licitações:</strong> o software é uma ferramenta de organização, monitoramento e apoio operacional alinhada à Lei 14.133/21 e à IN SEGES nº 73/2022. Ele <strong>não garante nem promete vitória automática em pregões ou editais</strong>, cabendo ao licitante revisar propostas, preços mínimos, prazos e habilitação.
+        </p>
+        <div class="dialog-tip">
+          <strong>Nota de transparência:</strong> estas diretrizes resumem o compromisso prático da Gumô Vibe Tech em linguagem simples e não substituem revisão jurídica formal para contratos específicos.
+        </div>
+      </div>
+      <div class="dialog-footer dialog-footer-end">
+        <button type="button" class="btn btn-primary btn-sm" id="confirmLegalDialogBtn">Entendi</button>
       </div>
     </div>
   </dialog>
