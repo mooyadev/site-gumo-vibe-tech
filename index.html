@@ -1,1377 +1,2134 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gumô Vibe Tech — Robô de Lances Gumô v3.0.0 e Sistemas Sob Medida para PMEs</title>
-  <meta name="description" content="A Gumô Vibe Tech cria sistemas sob medida para dores reais de PMEs. Conheça o lançamento do Robô de Lances Gumô v3.0.0 com IA Gumô Inclusa, Modo Escuro, Extensão Chrome/Edge, Acesso Remoto em 1 clique e 100% Local-First.">
-  <meta name="theme-color" content="#F7F2EB" id="metaThemeColor">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gumô Vibe Tech — Estúdio de MVPs &amp; Software sob medida para PMEs</title>
+  <meta name="description" content="Tiramos gargalos operacionais de planilhas e transformamos em produtos rápidos, leves e com identidade própria — sobre a mesma engenharia que move toda a família Gumô." />
+  <meta name="theme-color" content="#09090F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Gumô Vibe Tech" />
+  <meta property="og:title" content="Gumô Vibe Tech — Software real. No ritmo do seu negócio." />
+  <meta property="og:description" content="Estúdio de MVPs e software sob medida para PMEs. Do diagnóstico ao produto no ar com a engenharia da família Gumô." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Gumô Vibe Tech — Software real. No ritmo do seu negócio." />
+  <meta name="twitter:description" content="Estúdio de MVPs e software sob medida para PMEs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2309090F'/%3E%3Cg transform='translate(20,20) scale(0.8)'%3E%3Cpath d='M 0 45.5 A 45.5 45.5 0 0 1 45.5 0 L 45.5 18.5 A 27 27 0 0 0 18.5 45.5 Z' fill='%23FFFFFF'/%3E%3Cpath d='M 100 0 A 45.5 45.5 0 0 1 54.5 45.5 L 54.5 27 A 27 27 0 0 0 81.5 0 Z' fill='%23FFFFFF'/%3E%3Cpath d='M 0 54.5 A 45.5 45.5 0 0 1 45.5 100 L 27 100 A 27 27 0 0 0 0 73 Z' fill='%23FFFFFF'/%3E%3Cpath d='M 81.5 54.5 L 100 54.5 L 100 100 L 54.5 100 L 54.5 81.5 L 81.5 81.5 Z' fill='%237C3AED'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       GUMÔ VIBE TECH — CONCEITO MOTION-FIRST (BRAND KIT v2.7)
+       Paleta H2: #09090F / #12131F / #232436 / #F7F8FC / #FFFFFF
+       Acento dinâmico: Violeta Royal #7C3AED (muda ao vivo no switcher!)
+       ========================================================================= */
+    :root {
+      --noite: #09090F;
+      --noite-card: #12131F;
+      --noite-elev: #171828;
+      --noite-borda: rgba(255, 255, 255, 0.08);
+      --noite-borda-strong: rgba(255, 255, 255, 0.16);
+      --noite-texto: #FFFFFF;
+      --noite-muted: #9CA3AF;
 
-  <!-- Open Graph / Redes Sociais -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Gumô Vibe Tech — Robô de Lances v3.0.0 e Sistemas Sob Medida para PMEs">
-  <meta property="og:description" content="Lançamento do Robô de Lances Gumô v3.0.0 (IA Gumô Inclusa, Modo Escuro, Extensão Chrome/Edge, Acesso Remoto 1-clique e 100% Local-First) e softwares sob medida para empresas reais.">
-  <meta property="og:image" content="prints/02_painel_geral.png">
-  <meta name="twitter:card" content="summary_large_image">
+      --claro: #F7F8FC;
+      --claro-card: #FFFFFF;
+      --claro-borda: #E5E7EB;
+      --tinta: #09090F;
+      --tinta-muted: #52526B;
 
-  <!-- Favicon oficial Gumô -->
-  <link rel="icon" href="assets/logos/gumo-icone.ico" sizes="any">
-  <link rel="icon" type="image/png" href="assets/logos/07-simbolo-colorido-transparente.png">
+      /* Acento ativo no Hero (alterado dinamicamente pelo switcher de produtos) */
+      --accent: #7C3AED;
+      --accent-soft: rgba(124, 58, 237, 0.16);
+      --accent-glow: rgba(124, 58, 237, 0.42);
+      --accent-light: #C4B5FD;
 
-  <!-- Tipografia moderna e legível -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+      --violeta: #7C3AED;
+      --azul-flow: #2563EB;
+      --esmeralda: #10B981;
+      --ciano: #06B6D4;
+      --ambar: #D97706;
+      --fucsia: #DB2777;
 
-  <link rel="stylesheet" href="styles.css">
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
 
-  <!-- Dados estruturados para buscadores -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Gumô Vibe Tech",
-    "description": "Empresa de tecnologia que cria softwares rápidos, modernos e sob medida para PMEs.",
-    "sameAs": [
-      "https://www.instagram.com/gumovibetech"
-    ]
-  }
-  </script>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--noite);
+      color: var(--noite-texto);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    button, input, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Acessibilidade & Leis de UI/UX: Foco visível, Skip Link e Âncoras */
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #09090F;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      transition: top 160ms ease;
+    }
+    .skip-link:focus { top: 16px; outline: 3px solid var(--violeta); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 3px;
+    }
+
+    section[id] { scroll-margin-top: 96px; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================================
+       FLOATING GLASS PILL NAVBAR
+       ========================================================================= */
+    .nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 960px;
+      height: 58px;
+      padding: 0 10px 0 20px;
+      border-radius: 999px;
+      background: rgba(14, 15, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 220ms var(--ease), background-color 220ms var(--ease);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .nav-brand svg {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .nav-cta {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transition: transform 160ms var(--ease), background-color 320ms var(--ease), box-shadow 320ms var(--ease);
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    /* =========================================================================
+       HERO CINÉTICO FULL-BLEED (GODLY-STYLE)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      padding: 120px 0 72px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--noite);
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 52% 62% at 24% 52%, rgba(9, 9, 15, 0.78) 0%, rgba(9, 9, 15, 0.35) 58%, transparent 100%),
+        radial-gradient(ellipse 70% 60% at 55% 46%, transparent 28%, rgba(9, 9, 15, 0.78) 100%),
+        linear-gradient(180deg, rgba(9, 9, 15, 0.55) 0%, transparent 18%, transparent 74%, #09090F 100%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transition: background-color 320ms var(--ease), box-shadow 320ms var(--ease);
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.75; }
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.038em;
+      color: #FFFFFF;
+    }
+    .hero-title .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-title .line-inner {
+      display: block;
+      animation: lineRise 0.85s var(--ease) both;
+    }
+    .hero-title .line-2 {
+      animation-delay: 0.12s;
+      background: linear-gradient(100deg, #FFFFFF 18%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    @keyframes lineRise {
+      from { opacity: 0; transform: translateY(105%); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.62;
+      color: rgba(203, 213, 225, 0.82);
+      max-width: 540px;
+      animation: fadeUpSoft 0.8s var(--ease) 0.24s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 34px;
+      animation: fadeUpSoft 0.8s var(--ease) 0.34s both;
+    }
+
+    .btn-primary {
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 32px var(--accent-glow);
+      transition: transform 160ms var(--ease), background-color 320ms var(--ease), box-shadow 320ms var(--ease);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: background-color 180ms ease, border-color 180ms ease, transform 160ms var(--ease);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    /* Switcher interativo da Família Gumô no Hero */
+    .family-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      animation: fadeUpSoft 0.8s var(--ease) 0.44s both;
+    }
+    .fam-label {
+      width: 100%;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 2px;
+    }
+    .fam-pill {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 200ms var(--ease);
+    }
+    .fam-pill:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .fam-pill.is-active {
+      color: #FFFFFF;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .fam-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* Palco interativo direito do Hero (Coreografia 04A + Preview vivo do produto selecionado) */
+    .hero-stage-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 32px;
+      background: rgba(18, 19, 31, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      cursor: pointer;
+      overflow: hidden;
+      animation: fadeUpSoft 0.9s var(--ease) 0.2s both;
+    }
+    .hero-stage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 18%, var(--accent-soft) 0%, transparent 60%);
+      pointer-events: none;
+      transition: background 400ms var(--ease);
+    }
+
+    .stage-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stage-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stage-replay-label {
+      font-size: 0.72rem;
+      color: rgba(156, 163, 175, 0.78);
+    }
+
+    /* Coreografia 04A no Hero Stage */
+    .hero-emblem-box {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 158px;
+      padding: 12px 0;
+    }
+    .hero-emblem-svg {
+      width: 132px;
+      height: 132px;
+      overflow: visible;
+    }
+
+    .h-blueprint {
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      animation: hBlue 1.25s var(--ease) 0.05s both;
+    }
+    .h-p1 { transform-box: fill-box; transform-origin: center; animation: hP1 0.55s var(--ease) 0.14s both; }
+    .h-p2 { transform-box: fill-box; transform-origin: center; animation: hP2 0.55s var(--ease) 0.34s both; }
+    .h-p3 { transform-box: fill-box; transform-origin: center; animation: hP3 0.55s var(--ease) 0.54s both; }
+    .h-p4 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hPL 0.62s var(--ease) 0.78s both, hIdleL 4.4s ease-in-out 2.2s infinite alternate;
+    }
+    .h-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hRing 0.85s var(--ease) 0.98s both;
+    }
+    .hero-stage-card.is-replaying * { animation: none !important; }
+
+    @keyframes hBlue {
+      0% { stroke-dashoffset: 290; opacity: 0.6; }
+      65% { stroke-dashoffset: 0; opacity: 0.45; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes hP1 { 0% { opacity: 0; transform: translate(-22px, -22px) scale(0.75) rotate(-20deg); } 100% { opacity: 1; transform: none; } }
+    @keyframes hP2 { 0% { opacity: 0; transform: translate(22px, -22px) scale(0.75) rotate(20deg); } 100% { opacity: 1; transform: none; } }
+    @keyframes hP3 { 0% { opacity: 0; transform: translate(-22px, 22px) scale(0.75) rotate(20deg); } 100% { opacity: 1; transform: none; } }
+    @keyframes hPL {
+      0% { opacity: 0; transform: translate(30px, 30px) scale(0.65); }
+      70% { opacity: 1; transform: translate(-2px, -2px) scale(1.07); }
+      100% { opacity: 1; transform: none; }
+    }
+    @keyframes hRing {
+      0% { opacity: 0.85; transform: scale(0.76); stroke-width: 2.2; }
+      100% { opacity: 0; transform: scale(1.8); stroke-width: 0.25; }
+    }
+    @keyframes hIdleL {
+      0% { filter: drop-shadow(0 0 4px var(--accent-glow)); }
+      100% { filter: drop-shadow(0 0 18px var(--accent)); }
+    }
+    @keyframes fadeUpSoft {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-info {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--noite-borda);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage-info-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stage-info-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--noite-muted);
+    }
+    .stage-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stage-metric {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .stage-metric strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #FFFFFF;
+    }
+    .stage-metric span {
+      font-size: 0.72rem;
+      color: var(--noite-muted);
+    }
+
+    /* =========================================================================
+       KINETIC MARQUEE STRIP
+       ========================================================================= */
+    .marquee-band {
+      border-top: 1px solid var(--noite-borda);
+      border-bottom: 1px solid var(--noite-borda);
+      background: #0B0C14;
+      padding: 16px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(203, 213, 225, 0.68);
+      white-space: nowrap;
+    }
+    .marquee-sep {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       SECTION 2: PROCESSO INTERATIVO (CONTRASTE EDITORIAL CLARO #F7F8FC)
+       ========================================================================= */
+    .process-band {
+      background: var(--claro);
+      color: var(--tinta);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--claro-borda);
+    }
+    .sec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .sec-lead {
+      margin: 0 0 42px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--claro-borda);
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 220ms var(--ease);
+    }
+    .step-btn:hover {
+      border-color: #CBD5E1;
+      transform: translateX(4px);
+    }
+    .step-btn.is-active {
+      border-color: var(--violeta);
+      box-shadow: 0 14px 34px rgba(124, 58, 237, 0.10);
+      transform: translateX(6px);
+    }
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--violeta);
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(124, 58, 237, 0.08);
+      flex-shrink: 0;
+    }
+    .step-btn.is-active .step-num {
+      background: var(--violeta);
+      color: #FFFFFF;
+    }
+    .step-btn h3 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--tinta);
+    }
+    .step-btn p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--tinta-muted);
+    }
+
+    .process-visual {
+      border-radius: 22px;
+      background: var(--noite);
+      color: #FFFFFF;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(9, 9, 15, 0.14);
+    }
+    .process-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.24), transparent 55%);
+      pointer-events: none;
+    }
+    .pv-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--noite-muted);
+    }
+    .pv-stage {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pv-caption {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--noite-borda);
+      padding-top: 18px;
+    }
+    .pv-caption strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .pv-caption p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--noite-muted);
+      line-height: 1.5;
+    }
+
+    /* Micro-motion inside process SVGs */
+    @keyframes pvDash { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+    @keyframes pvPulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.22); opacity: 1; } }
+    .pv-dash { stroke-dasharray: 6 6; animation: pvDash 1.6s linear infinite; }
+    .pv-pulse { transform-box: fill-box; transform-origin: center; animation: pvPulse 2.2s ease-in-out infinite; }
+
+    /* =========================================================================
+       SECTION 3: BENTO GRID DO ECOSSISTEMA COM SPOTLIGHT REATIVO
+       ========================================================================= */
+    .bento-band {
+      background: var(--noite);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      --mx: 50%;
+      --my: 50%;
+      --card-accent: #7C3AED;
+      position: relative;
+      grid-column: span 4;
+      border-radius: 22px;
+      padding: 26px;
+      background: var(--noite-card);
+      border: 1px solid var(--noite-borda);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+    }
+    .bento-card--wide { grid-column: span 6; }
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    /* Spotlight que segue o mouse dentro do card */
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--card-accent) 22%, transparent), transparent 65%);
+      opacity: 0;
+      transition: opacity 240ms ease;
+      pointer-events: none;
+    }
+    .bento-card:hover::before { opacity: 1; }
+
+    .bento-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bento-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .bento-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--card-accent) 16%, transparent);
+      color: #FFFFFF;
+      border: 1px solid color-mix(in srgb, var(--card-accent) 36%, transparent);
+    }
+    .bento-desc {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--noite-muted);
+    }
+    .bento-motion-box {
+      position: relative;
+      z-index: 1;
+      border-radius: 14px;
+      background: rgba(9, 9, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 16px;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bento-foot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--noite-borda);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .bento-action {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bento-action:hover { text-decoration: underline; }
+
+    /* Mini motion elements */
+    @keyframes sonarExpand { 0% { transform: scale(0.7); opacity: 0.85; } 100% { transform: scale(2.2); opacity: 0; } }
+    @keyframes barGrow { 0%, 100% { transform: scaleX(0.62); } 50% { transform: scaleX(0.96); } }
+    @keyframes spinOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .mini-sonar { transform-box: fill-box; transform-origin: center; animation: sonarExpand 2.4s var(--ease) infinite; }
+    .mini-bar { transform-origin: left center; animation: barGrow 3.6s ease-in-out infinite; }
+    .mini-orbit { transform-box: fill-box; transform-origin: center; animation: spinOrbit 3s linear infinite; }
+
+    /* =========================================================================
+       SECTION 4: CTA CINEMATOGRÁFICO COM ASSINATURA 3 ATOS GUMÔ VIBE TECH
+       ========================================================================= */
+    .cta-band {
+      position: relative;
+      padding: 112px 0 96px;
+      overflow: hidden;
+      border-top: 1px solid var(--noite-borda);
+      background: var(--noite);
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .cta-brand-stage {
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-brand-svg {
+      width: min(88vw, 390px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 12px 32px rgba(9, 9, 15, 0.8));
+    }
+
+    /* 3-act choreography triggered on scroll */
+    .cta-brand-stage .vt-mover,
+    .cta-brand-stage .vt-blue,
+    .cta-brand-stage .vt-p1,
+    .cta-brand-stage .vt-p2,
+    .cta-brand-stage .vt-p3,
+    .cta-brand-stage .vt-p4,
+    .cta-brand-stage .vt-ring,
+    .cta-brand-stage .vt-clip,
+    .cta-brand-stage .vt-slide,
+    .cta-brand-stage .vt-cut,
+    .cta-brand-stage .vt-chev,
+    .cta-brand-stage .vt-spark { animation: none; }
+
+    .cta-brand-stage.is-in-view .vt-mover { transform-origin: 69px 69px; animation: vtMove 0.85s var(--ease) 1.55s both; }
+    .cta-brand-stage.is-in-view .vt-blue  { stroke-dasharray: 290; stroke-dashoffset: 290; animation: hBlue 1.35s var(--ease) 0.02s both; }
+    .cta-brand-stage.is-in-view .vt-p1    { transform-box: fill-box; transform-origin: center; animation: hP1 0.55s var(--ease) 0.14s both; }
+    .cta-brand-stage.is-in-view .vt-p2    { transform-box: fill-box; transform-origin: center; animation: hP2 0.55s var(--ease) 0.40s both; }
+    .cta-brand-stage.is-in-view .vt-p3    { transform-box: fill-box; transform-origin: center; animation: hP3 0.55s var(--ease) 0.66s both; }
+    .cta-brand-stage.is-in-view .vt-p4    { transform-box: fill-box; transform-origin: center; animation: hPL 0.62s var(--ease) 0.96s both; }
+    .cta-brand-stage.is-in-view .vt-ring  { transform-box: fill-box; transform-origin: center; animation: hRing 0.85s var(--ease) 1.18s both; }
+    .cta-brand-stage.is-in-view .vt-clip  { animation: vtClip 0.85s var(--ease) 1.72s both; }
+    .cta-brand-stage.is-in-view .vt-slide { animation: vtSlide 0.85s var(--ease) 1.72s both; }
+    .cta-brand-stage.is-in-view .vt-cut   { animation: vtCut 0.42s var(--ease) 2.34s both; }
+    .cta-brand-stage.is-in-view .vt-chev  { transform-box: fill-box; transform-origin: center; animation: vtChev 0.78s var(--ease) 2.40s both; }
+    .cta-brand-stage.is-in-view .vt-spark { transform-box: fill-box; transform-origin: center; animation: vtSpark 0.75s var(--ease) 2.58s both; }
+    .cta-brand-stage.is-replaying * { animation: none !important; }
+
+    @keyframes vtMove  { 0% { transform: translate(270px, 0) scale(1.42); } 100% { transform: none; } }
+    @keyframes vtClip  { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+    @keyframes vtSlide { 0% { opacity: 0; transform: translateX(-28px); } 100% { opacity: 1; transform: none; } }
+    @keyframes vtCut   { 0% { transform: translateY(-22px); } 100% { transform: translateY(0); } }
+    @keyframes vtChev  {
+      0% { opacity: 0; transform: translateY(-28px) scale(0.45) rotate(-14deg); }
+      58% { opacity: 1; transform: translateY(2.5px) scale(1.16) rotate(3deg); }
+      100% { opacity: 1; transform: none; }
+    }
+    @keyframes vtSpark { 0% { opacity: 0; transform: scale(0.3); } 40% { opacity: 0.95; transform: scale(1.25); } 100% { opacity: 0; transform: scale(1.9); } }
+
+    .scope-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .scope-pill {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 180ms var(--ease);
+    }
+    .scope-pill:hover { border-color: rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+    .scope-pill.is-active {
+      background: rgba(124, 58, 237, 0.22);
+      border-color: var(--violeta);
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--noite-borda);
+      background: #07070C;
+      padding: 32px 0;
+      font-size: 0.82rem;
+      color: var(--noite-muted);
+    }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.78);
+      transition: color 160ms ease;
+    }
+    .footer-links a:hover { color: #FFFFFF; }
+    .modal-alt {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--noite-muted);
+    }
+    .modal-alt a {
+      color: var(--accent-light);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .modal-alt a:hover { color: #FFFFFF; }
+    .modal-done-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 5, 10, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      background: var(--noite-card);
+      border: 1px solid var(--noite-borda-strong);
+      padding: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--noite-borda-strong);
+      background: transparent;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .m-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .m-field label { font-size: 0.82rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+    .m-field input {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--noite-borda-strong);
+      background: rgba(9, 9, 15, 0.7);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+    }
+    .m-field input:focus { outline: 2px solid var(--violeta); border-color: transparent; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .m-error {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: #FCA5A5;
+      font-weight: 600;
+      display: none;
+    }
+
+    @media (pointer: coarse), (max-width: 768px) {
+      .fam-pill, .nav-cta { min-height: 44px; }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .process-grid { grid-template-columns: 1fr; }
+      .bento-card, .bento-card--wide { grid-column: span 12; }
+      .hero { padding-top: 104px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+  <a href="#topo" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- Barra sutil de progresso de leitura -->
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-  </div>
-
-  <!-- Cabeçalho Principal Fixo -->
-  <header class="site-header" id="topo">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand-link" aria-label="Gumô Vibe Tech — Voltar ao início">
-        <span class="brand-g-wrap" aria-hidden="true">
-          <img
-            src="assets/logos/07-simbolo-colorido-transparente.png"
-            alt=""
-            width="128"
-            height="155"
-            class="brand-g-icon"
-            fetchpriority="high"
-          >
-        </span>
-        <span class="brand-wordmark">
-          <strong class="brand-name">gumô</strong>
-          <span class="brand-sub">VIBE TECH</span>
-        </span>
+  <!-- Floating Glass Pill Navbar -->
+  <div class="nav-wrap">
+    <nav class="nav-pill" aria-label="Navegação principal">
+      <a href="#topo" class="nav-brand" aria-label="Gumô Vibe Tech">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 754 138" role="img" aria-label="Gumô Vibe Tech">
+          <defs>
+            <mask id="oCutNav" maskUnits="userSpaceOnUse" x="0" y="0" width="754" height="138">
+              <rect x="0" y="0" width="754" height="138" fill="white" />
+              <rect x="333.37" y="52.05" width="6.69" height="16.72" fill="black" />
+            </mask>
+          </defs>
+          <g transform="translate(24.00,24.00) scale(0.9000)">
+            <path d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFFFFF" />
+            <path d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFFFFF" />
+            <path d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFFFFF" />
+            <path id="navLogoL" d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#7C3AED" />
+          </g>
+          <path d="M425 -12Q345 -12 277.0 17.0Q209 46 158.0 98.0Q107 150 78.5 220.0Q50 290 50 373Q50 456 77.5 526.5Q105 597 155.5 648.5Q206 700 274.0 728.5Q342 757 422 757Q502 757 565.5 730.0Q629 703 673.0 658.5Q717 614 736 561L615 503Q594 561 544.0 597.0Q494 633 422 633Q352 633 298.5 600.0Q245 567 215.5 509.0Q186 451 186 373Q186 295 216.5 236.5Q247 178 301.0 145.0Q355 112 425 112Q482 112 530.0 134.5Q578 157 607.0 198.5Q636 240 636 297V354L698 300H422V415H772V340Q772 254 743.0 188.0Q714 122 664.5 77.5Q615 33 553.0 10.5Q491 -12 425 -12Z" fill="#FFFFFF" transform="translate(138.20,98.31) scale(0.076000,-0.076000)" />
+          <path d="M255 -12Q192 -12 145.5 16.0Q99 44 74.5 94.0Q50 144 50 211V544H181V222Q181 188 194.5 162.5Q208 137 233.5 122.5Q259 108 291 108Q323 108 348.0 122.5Q373 137 387.0 163.0Q401 189 401 225V544H532V0H408V107L419 88Q400 38 356.5 13.0Q313 -12 255 -12Z" fill="#FFFFFF" transform="translate(198.61,98.31) scale(0.076000,-0.076000)" />
+          <path d="M61 0V544H184V418L170 439Q185 498 230.0 527.0Q275 556 336 556Q403 556 454.0 521.0Q505 486 520 429L483 426Q508 491 558.0 523.5Q608 556 673 556Q731 556 776.5 530.0Q822 504 848.0 457.5Q874 411 874 350V0H743V319Q743 355 730.0 381.0Q717 407 694.0 421.5Q671 436 638 436Q607 436 583.0 421.5Q559 407 546.0 381.0Q533 355 533 319V0H402V319Q402 355 389.0 381.0Q376 407 352.5 421.5Q329 436 297 436Q266 436 242.0 421.5Q218 407 205.0 381.0Q192 355 192 319V0Z" fill="#FFFFFF" transform="translate(242.68,98.31) scale(0.076000,-0.076000)" />
+          <g mask="url(#oCutNav)">
+            <path d="M327 -12Q247 -12 181.5 25.0Q116 62 77.5 126.0Q39 190 39 272Q39 354 77.5 418.0Q116 482 181.0 519.0Q246 556 327 556Q407 556 472.0 519.0Q537 482 575.5 418.5Q614 355 614 272Q614 190 575.0 126.0Q536 62 471.0 25.0Q406 -12 327 -12ZM327 108Q371 108 404.5 129.0Q438 150 457.5 187.5Q477 225 477 272Q477 320 457.5 356.5Q438 393 404.5 414.5Q371 436 327 436Q282 436 248.0 414.5Q214 393 194.5 356.5Q175 320 175 272Q175 225 194.5 187.5Q214 150 248.0 129.0Q282 108 327 108Z" fill="#FFFFFF" transform="translate(311.90,98.31) scale(0.076000,-0.076000)" />
+          </g>
+          <polygon id="navLogoChev" points="320.98,50.35 336.71,39.33 352.45,50.35 352.45,56.34 336.71,47.31 320.98,56.34" fill="#7C3AED" />
+          <path d="M284 0 11 745H94L334 71H318L557 745H641L368 0Z" fill="#FFFFFF" opacity="0.9" transform="translate(381.62,98.31) scale(0.076000,-0.076000)" />
+          <path d="M77 0V536H152V0ZM77 635V745H152V635Z" fill="#FFFFFF" opacity="0.9" transform="translate(430.67,98.31) scale(0.076000,-0.076000)" />
+          <path d="M348 -12Q279 -12 223.5 19.5Q168 51 140 109L152 120V0H77V757H152V416L140 437Q172 488 225.5 518.0Q279 548 348 548Q424 548 483.5 511.5Q543 475 577.5 412.0Q612 349 612 268Q612 188 577.5 124.5Q543 61 483.5 24.5Q424 -12 348 -12ZM344 63Q398 63 440.5 90.0Q483 117 507.5 163.5Q532 210 532 268Q532 327 507.5 373.0Q483 419 440.5 446.0Q398 473 344 473Q290 473 246.5 446.0Q203 419 177.5 372.5Q152 326 152 268Q152 210 177.5 163.5Q203 117 246.5 90.0Q290 63 344 63Z" fill="#FFFFFF" opacity="0.9" transform="translate(447.57,98.31) scale(0.076000,-0.076000)" />
+          <path d="M321 -12Q246 -12 185.5 24.5Q125 61 90.0 125.0Q55 189 55 270Q55 351 89.0 413.5Q123 476 181.5 512.0Q240 548 313 548Q371 548 416.5 526.5Q462 505 494.0 468.5Q526 432 543.0 386.5Q560 341 560 293Q560 283 559.0 270.5Q558 258 556 245H103V315H513L477 285Q486 340 464.5 383.5Q443 427 403.0 452.5Q363 478 313 478Q263 478 220.5 452.0Q178 426 154.0 379.5Q130 333 135 269Q130 205 155.5 157.5Q181 110 225.5 84.0Q270 58 321 58Q380 58 420.0 86.0Q460 114 485 156L549 122Q533 86 500.0 55.5Q467 25 421.5 6.5Q376 -12 321 -12Z" fill="#FFFFFF" opacity="0.9" transform="translate(497.76,98.31) scale(0.076000,-0.076000)" />
+          <path d="M217 0V670H11V745H501V670H297V0Z" fill="#FFFFFF" opacity="0.9" transform="translate(556.42,98.31) scale(0.076000,-0.076000)" />
+          <path d="M321 -12Q246 -12 185.5 24.5Q125 61 90.0 125.0Q55 189 55 270Q55 351 89.0 413.5Q123 476 181.5 512.0Q240 548 313 548Q371 548 416.5 526.5Q462 505 494.0 468.5Q526 432 543.0 386.5Q560 341 560 293Q560 283 559.0 270.5Q558 258 556 245H103V315H513L477 285Q486 340 464.5 383.5Q443 427 403.0 452.5Q363 478 313 478Q263 478 220.5 452.0Q178 426 154.0 379.5Q130 333 135 269Q130 205 155.5 157.5Q181 110 225.5 84.0Q270 58 321 58Q380 58 420.0 86.0Q460 114 485 156L549 122Q533 86 500.0 55.5Q467 25 421.5 6.5Q376 -12 321 -12Z" fill="#FFFFFF" opacity="0.9" transform="translate(594.84,98.31) scale(0.076000,-0.076000)" />
+          <path d="M322 -12Q243 -12 183.0 25.0Q123 62 89.0 125.5Q55 189 55 269Q55 349 89.0 412.0Q123 475 183.0 511.5Q243 548 322 548Q372 548 416.0 530.0Q460 512 494.0 481.5Q528 451 545 411L477 376Q457 419 416.0 446.0Q375 473 322 473Q269 473 226.5 446.5Q184 420 159.5 373.5Q135 327 135 268Q135 210 159.5 163.5Q184 117 226.5 90.0Q269 63 322 63Q375 63 415.5 90.0Q456 117 477 162L545 125Q528 86 494.0 55.0Q460 24 416.0 6.0Q372 -12 322 -12Z" fill="#FFFFFF" opacity="0.9" transform="translate(641.08,98.31) scale(0.076000,-0.076000)" />
+          <path d="M77 0V757H152V432L135 436Q155 488 200.5 518.0Q246 548 306 548Q363 548 408.5 522.0Q454 496 480.5 450.5Q507 405 507 348V0H432V319Q432 368 414.0 402.0Q396 436 364.5 454.5Q333 473 293 473Q253 473 221.0 454.5Q189 436 170.5 401.5Q152 367 152 319V0Z" fill="#FFFFFF" opacity="0.9" transform="translate(686.18,98.31) scale(0.076000,-0.076000)" />
+        </svg>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="#ecossistema">Método</a>
-        <a href="#vibe-coding">Vibe Coding</a>
-        <a href="#robo-de-lances">Robô de Lances</a>
-        <a href="#downloads">Downloads</a>
-        <a href="#sob-medida">Sob Medida</a>
+      <div class="nav-links">
+        <a href="#processo">Método</a>
+        <a href="#ecossistema">Ecossistema</a>
         <a href="#contato">Contato</a>
-      </nav>
-
-      <div class="header-actions">
-        <button
-          type="button"
-          class="icon-btn vitrine-toggle-btn"
-          id="vitrineToggleBtn"
-          aria-pressed="false"
-          aria-label="Ativar Modo Vitrine com dados fictícios para gravação de Reels"
-          title="Modo Vitrine: usa dados fictícios para gravar Reels sem expor dados reais"
-        >
-          <span aria-hidden="true">🎬</span>
-          <span class="vitrine-btn-label">Modo Vitrine</span>
-        </button>
-
-        <button
-          type="button"
-          class="icon-btn theme-toggle-btn"
-          id="themeToggleBtn"
-          aria-pressed="false"
-          aria-label="Alternar para Modo Escuro"
-          title="Alternar Modo Claro / Escuro"
-        >
-          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
-          <span class="theme-icon-sun" aria-hidden="true" hidden>☀️</span>
-        </button>
-
-        <a
-          href="https://www.instagram.com/gumovibetech"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="icon-btn"
-          aria-label="Instagram oficial da Gumô Vibe Tech (abre em nova aba)"
-          title="@gumovibetech no Instagram"
-        >
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span class="icon-btn-label">@gumovibetech</span>
-        </a>
-
-        <a href="#contato" class="btn btn-secondary btn-sm header-cta js-whatsapp-trial">Testar 7 dias</a>
-
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobileMenuBtn"
-          aria-label="Abrir menu de navegação"
-          aria-expanded="false"
-          aria-controls="mobileNav"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
       </div>
-    </div>
 
-    <!-- Menu Mobile -->
-    <div class="mobile-nav-panel" id="mobileNav" hidden>
-      <nav class="container mobile-nav-links" aria-label="Navegação móvel">
-        <a href="#ecossistema">Como Trabalhamos</a>
-        <a href="#vibe-coding">Vibe Coding do Jeito Certo</a>
-        <a href="#robo-de-lances">Robô de Lances v3.0.0</a>
-        <a href="#downloads">Baixar Avaliação v3.0.0</a>
-        <a href="#sob-medida">Soluções Sob Medida</a>
-        <a href="#contato">Testar 7 dias no WhatsApp</a>
-        <div class="mobile-quick-tools">
-          <button type="button" class="btn btn-secondary btn-sm" id="mobileVitrineBtn">
-            🎬 Ativar Modo Vitrine
+      <button type="button" class="nav-cta open-modal" data-topic="MVP sob medida">
+        Criar meu MVP →
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       1. HERO CINÉTICO COM SWITCHER VIVO DA FAMÍLIA GUMÔ
+       ===================================================================== -->
+  <section class="hero" id="topo">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Estúdio de MVPs &amp; Software sob medida para PMEs</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner">Software real.</span></span>
+          <span class="line-mask"><span class="line-inner line-2">No ritmo do seu negócio.</span></span>
+        </h1>
+
+        <p class="hero-lead">
+          Tiramos gargalos operacionais de planilhas e transformamos em produtos rápidos, leves e com identidade própria — sobre a mesma engenharia que move toda a família Gumô.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary open-modal" data-topic="MVP sob medida">
+            Conversar sobre um MVP →
           </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="mobileThemeBtn">
-            🌙 Modo Escuro
+          <a href="#ecossistema" class="btn-ghost">
+            Explorar produtos
+          </a>
+        </div>
+
+        <!-- Switcher que muda a cor do campo cinético + palco 04A ao vivo -->
+        <div class="family-switcher" role="tablist" aria-label="Explore a identidade da família Gumô">
+          <span class="fam-label">Explore a identidade ao vivo:</span>
+          <button type="button" class="fam-pill is-active" data-fam="vibe" role="tab" aria-selected="true">
+            <span class="fam-dot" style="background:#7C3AED;"></span>Vibe Tech
+          </button>
+          <button type="button" class="fam-pill" data-fam="flow" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#2563EB;"></span>Flow
+          </button>
+          <button type="button" class="fam-pill" data-fam="lances" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#10B981;"></span>Lances
+          </button>
+          <button type="button" class="fam-pill" data-fam="cortex" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#06B6D4;"></span>Córtex
+          </button>
+          <button type="button" class="fam-pill" data-fam="radar" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#D97706;"></span>Radar
+          </button>
+          <button type="button" class="fam-pill" data-fam="hive" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#DB2777;"></span>Hive
           </button>
         </div>
-        <a href="https://www.instagram.com/gumovibetech" target="_blank" rel="noopener noreferrer" class="mobile-ig-link">
-          Instagram @gumovibetech ↗
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Faixa discreta exibida apenas quando o Modo Vitrine está ligado -->
-  <div class="vitrine-banner" id="vitrineBanner" hidden role="status" aria-live="polite">
-    <div class="container vitrine-banner-inner">
-      <div class="vitrine-banner-copy">
-        <span class="vitrine-pill">🎬 Modo Vitrine Ativo</span>
-        <span>Dados fictícios carregados para gravação de Reels no <strong>@gumovibetech</strong> sem expor dados reais.</span>
       </div>
-      <button type="button" class="vitrine-exit-btn" id="vitrineExitBtn">Desativar</button>
+
+      <!-- Palco Interativo 04A (clicar remonta as peças!) -->
+      <div class="hero-stage-card" id="heroStageCard" role="button" tabindex="0" aria-label="Palco Modular 04A: clique ou pressione Enter para remontar o símbolo" title="Clique para remontar o símbolo 04A">
+        <div class="stage-header">
+          <span class="stage-tag mono" id="stageTag">MOTOR MODULAR · 04A</span>
+          <span class="stage-replay-label">Clique para remontar</span>
+        </div>
+
+        <div class="hero-emblem-box">
+          <svg class="hero-emblem-svg" viewBox="0 0 100 100" role="img" aria-label="Símbolo Modular 04A Gumô">
+            <circle class="h-blueprint" cx="50" cy="50" r="46" fill="none" stroke="var(--accent-light)" stroke-width="1" />
+            <circle class="h-ring" cx="50" cy="50" r="46" fill="none" stroke="var(--accent)" />
+            <path class="h-p1" d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFFFFF" />
+            <path class="h-p2" d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFFFFF" />
+            <path class="h-p3" d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFFFFF" />
+            <path class="h-p4" id="heroEmblemL" d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#7C3AED" />
+          </svg>
+        </div>
+
+        <div class="stage-info">
+          <h2 class="stage-info-title">
+            <span id="stageTitle">Gumô Vibe Tech</span>
+            <span class="mono" style="font-size:0.78rem;color:var(--accent-light);" id="stageHex">#7C3AED</span>
+          </h2>
+          <p class="stage-info-desc" id="stageDesc">
+            Estúdio mãe de MVPs e software sob medida. Uma base modular única que acelera do diagnóstico ao produto no ar.
+          </p>
+          <div class="stage-metrics">
+            <div class="stage-metric">
+              <strong class="mono" id="m1Val">6 produtos</strong>
+              <span id="m1Lbl">na mesma base</span>
+            </div>
+            <div class="stage-metric">
+              <strong class="mono" id="m2Val">Nuvem global</strong>
+              <span id="m2Lbl">baixa latência</span>
+            </div>
+            <div class="stage-metric">
+              <strong class="mono" id="m3Val">100% sob medida</strong>
+              <span id="m3Lbl">sem engessamento</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faixa Cinética Contínua -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-sep"></span>MVPs sob medida para PMEs</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Vendas, Catálogo &amp; PDF no WhatsApp</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Robô de Lances com Margem Protegida</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Agentes de IA Executivos</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Identidade &amp; Design System v2.7</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Alta Velocidade &amp; Zero Fricção</span>
+      <!-- duplicado para loop infinito perfeito -->
+      <span class="marquee-item"><span class="marquee-sep"></span>MVPs sob medida para PMEs</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Vendas, Catálogo &amp; PDF no WhatsApp</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Robô de Lances com Margem Protegida</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Agentes de IA Executivos</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Identidade &amp; Design System v2.7</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Alta Velocidade &amp; Zero Fricção</span>
     </div>
   </div>
 
-  <main id="conteudo-principal">
-    <!-- =====================================================
-         1. HERO — IDENTIDADE E MOTION GRAPHICS COM O "G"
-         ===================================================== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-heading">
-      <!-- Símbolo "G" animado em movimento orgânico suave ao fundo -->
-      <div class="hero-ambient" aria-hidden="true">
-        <div class="ambient-glow ambient-glow-coral"></div>
-        <div class="ambient-glow ambient-glow-violet"></div>
-        <div class="hero-bg-g-orbit" id="heroBgOrbit">
-          <img
-            src="assets/logos/07-simbolo-colorido-transparente.png"
-            alt=""
-            width="128"
-            height="155"
-            class="hero-bg-g"
-          >
+  <!-- =====================================================================
+       2. MÉTODO INTERATIVO 01 → 04 (CONTRASTE CLARO #F7F8FC)
+       ===================================================================== -->
+  <section class="process-band" id="processo">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-eyebrow" style="color:var(--violeta);">
+          <span class="hero-badge-dot" style="background:var(--violeta);box-shadow:none;"></span>
+          Como construímos
         </div>
+        <h2 class="sec-title">Do gargalo real ao software em produção.</h2>
+        <p class="sec-lead" style="color:var(--tinta-muted);">
+          Clique em cada etapa para ver como o estúdio tira uma operação travada do papel e coloca no ar sem meses de burocracia.
+        </p>
       </div>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            Lançamento Oficial • Robô de Lances Gumô v3.0.0
-          </div>
-
-          <h1 id="hero-heading" class="hero-title">Sistemas sob medida para dores reais de PMEs — prontos em <span class="text-accent-coral">até 15 minutos</span>.</h1>
-
-          <p class="hero-lead">
-            A <strong>Gumô Vibe Tech</strong> substitui planilhas soltas e telas complicadas por softwares rápidos, seguros e 100% no computador da sua empresa. Conheça o lançamento do <strong>Robô de Lances Gumô v3.0.0</strong> — agora com <strong>IA Gumô Inclusa</strong>, <strong>Modo Escuro</strong>, <strong>Extensão Chrome/Edge</strong> e <strong>Acesso Remoto em 1 clique</strong>.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#contato" class="btn btn-primary btn-lg js-whatsapp-trial">
-              Testar 7 dias no WhatsApp
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-lg js-download-v3"
-            >
-              Baixar Avaliação v3.0.0 (.exe)
-            </a>
-          </div>
-
-          <ul class="hero-trust-strip" aria-label="Diferenciais imediatos da Gumô Vibe Tech">
-            <li>
-              <span class="trust-icon trust-coral" aria-hidden="true">⚡</span>
-              <span>Primeiro resultado em até 15 minutos</span>
-            </li>
-            <li>
-              <span class="trust-icon trust-violet" aria-hidden="true">🔒</span>
-              <span>100% Local-First (e-CNPJ nunca vai pra nuvem)</span>
-            </li>
-            <li>
-              <span class="trust-icon trust-coral" aria-hidden="true">🏢</span>
-              <span>Sob medida para a rotina real de PMEs</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Palco visual com o "G" flutuante + miniatura do produto real -->
-        <div class="hero-stage" id="heroStage">
-          <div class="hero-stage-card">
-            <div class="stage-top-bar">
-              <div class="stage-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="stage-label">Lançamento v3.0.0 • Robô de Lances Gumô</span>
-            </div>
-
-            <div class="stage-preview-wrap">
-              <img
-                src="prints/02_painel_geral.png"
-                alt="Tela real do Painel Geral do Robô de Lances Gumô exibindo alertas críticos, saúde documental, disputas e contratos"
-                width="1024"
-                height="640"
-                class="stage-preview-img"
-                fetchpriority="high"
-              >
-            </div>
-
-            <div class="stage-footer-bar">
-              <div class="stage-brand-chip">
-                <img
-                  src="assets/logos/07-simbolo-colorido-transparente.png"
-                  alt=""
-                  width="128"
-                  height="155"
-                  class="stage-g-mini"
-                  aria-hidden="true"
-                >
-                <div>
-                  <strong>v3.0.0 com IA Inclusa &amp; Modo Escuro</strong>
-                  <span>12 módulos + Extensão Chrome/Edge • Lei 14.133/21</span>
-                </div>
-              </div>
-              <a href="#vitrine" class="stage-link">Ver 6 telas reais →</a>
-            </div>
-          </div>
-
-          <!-- Medalhão flutuante do "G" com movimento orgânico -->
-          <div class="floating-g-medallion" aria-hidden="true">
-            <img
-              src="assets/logos/07-simbolo-colorido-transparente.png"
-              alt=""
-              width="128"
-              height="155"
-              class="floating-g-img"
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         1B. BLOCO VISUAL ANIMADO COM O "G" NO CENTRO
-         ===================================================== -->
-    <section class="section ecosystem-section" id="ecossistema" aria-labelledby="ecossistema-heading">
-      <div class="container">
-        <div class="section-header center reveal">
-          <span class="section-tag">O Método Gumô</span>
-          <h2 id="ecossistema-heading" class="section-title">
-            Um núcleo de engenharia conectando o que sua empresa realmente precisa
-          </h2>
-          <p class="section-desc">
-            Clique ou toque em cada pilar ao redor do símbolo <strong>G</strong> para ver como equilibramos agilidade, proteção e resultado prático.
-          </p>
-        </div>
-
-        <div class="ecosystem-shell reveal">
-          <div class="ecosystem-toolbar">
-            <span class="ecosystem-status">
-              <span class="live-dot" aria-hidden="true"></span>
-              Arquitetura Gumô conectada
-            </span>
-            <button
-              type="button"
-              class="btn-motion-toggle"
-              id="motionToggleBtn"
-              aria-label="Pausar animação do diagrama"
-            >
-              <span class="motion-toggle-icon" aria-hidden="true">⏸</span>
-              <span class="motion-toggle-text">Pausar animação</span>
-            </button>
-          </div>
-
-          <div class="ecosystem-diagram" id="ecosystemDiagram">
-            <!-- Linhas SVG conectando o "G" central aos 4 pilares -->
-            <svg class="ecosystem-lines" viewBox="0 0 900 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="lineCoral" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#F8836B" stop-opacity="0.85"></stop>
-                  <stop offset="100%" stop-color="#A893FF" stop-opacity="0.85"></stop>
-                </linearGradient>
-              </defs>
-              <!-- Topo-Esquerda -> Centro -->
-              <path class="eco-path eco-path-1" d="M 255 110 C 335 110, 355 190, 450 210" stroke="url(#lineCoral)" stroke-width="2.5" stroke-dasharray="8 8"></path>
-              <!-- Topo-Direita -> Centro -->
-              <path class="eco-path eco-path-2" d="M 645 110 C 565 110, 545 190, 450 210" stroke="url(#lineCoral)" stroke-width="2.5" stroke-dasharray="8 8"></path>
-              <!-- Base-Esquerda -> Centro -->
-              <path class="eco-path eco-path-3" d="M 255 310 C 335 310, 355 230, 450 210" stroke="url(#lineCoral)" stroke-width="2.5" stroke-dasharray="8 8"></path>
-              <!-- Base-Direita -> Centro -->
-              <path class="eco-path eco-path-4" d="M 645 310 C 565 310, 545 230, 450 210" stroke="url(#lineCoral)" stroke-width="2.5" stroke-dasharray="8 8"></path>
-            </svg>
-
-            <!-- Coluna Esquerda -->
-            <div class="eco-column">
-              <button type="button" class="eco-node is-active" data-pillar="velocidade" aria-pressed="true">
-                <span class="eco-node-badge badge-coral">01 • Velocidade (IA)</span>
-                <h3>Entregas em semanas</h3>
-                <p>Usamos Inteligência Artificial com método para acelerar telas, fluxos e validações sem perder clareza.</p>
-              </button>
-
-              <button type="button" class="eco-node" data-pillar="local" aria-pressed="false">
-                <span class="eco-node-badge badge-violet">03 • Controle Local</span>
-                <h3>Seus dados ficam com você</h3>
-                <p>Arquitetura pensada para rodar no seu próprio computador ou servidor, com backups simples e sem depender de nuvem cara.</p>
-              </button>
-            </div>
-
-            <!-- Núcleo Central com o "G" da Gumô -->
-            <div class="eco-hub-wrap">
-              <div class="eco-hub-ring eco-ring-outer" aria-hidden="true"></div>
-              <div class="eco-hub-ring eco-ring-inner" aria-hidden="true"></div>
-              <div class="eco-hub-core">
-                <img
-                  src="assets/logos/07-simbolo-colorido-transparente.png"
-                  alt="Símbolo G da Gumô Vibe Tech no centro do ecossistema"
-                  width="128"
-                  height="155"
-                  class="eco-hub-g"
-                >
-                <span class="eco-hub-caption">Núcleo Gumô</span>
-              </div>
-            </div>
-
-            <!-- Coluna Direita -->
-            <div class="eco-column">
-              <button type="button" class="eco-node" data-pillar="seguranca" aria-pressed="false">
-                <span class="eco-node-badge badge-violet">02 • Segurança</span>
-                <h3>Proteção de verdade</h3>
-                <p>Revisão humana, testes automatizados e tratamento cuidadoso de senhas, documentos e certificados digitais.</p>
-              </button>
-
-              <button type="button" class="eco-node" data-pillar="resultado" aria-pressed="false">
-                <span class="eco-node-badge badge-coral">04 • Resultado para PMEs</span>
-                <h3>Zero complicação na equipe</h3>
-                <p>Telas limpas em português claro que qualquer pessoa do escritório aprende a usar no primeiro dia.</p>
-              </button>
-            </div>
-          </div>
-
-          <!-- Painel de detalhe dinâmico do pilar selecionado -->
-          <div class="eco-detail-bar" id="ecoDetailBar" aria-live="polite">
-            <div class="eco-detail-pill" id="ecoDetailPill">Velocidade (IA)</div>
-            <p id="ecoDetailText">
-              Enquanto projetos tradicionais levam meses só para mostrar a primeira tela, na Gumô você acompanha protótipos funcionando em poucos dias e entra em operação em semanas.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         2. SEÇÃO "O QUE É VIBE CODING (DO JEITO CERTO)"
-         ===================================================== -->
-    <section class="section vibe-section" id="vibe-coding" aria-labelledby="vibe-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Sem Mitos e Sem Exageros</span>
-          <h2 id="vibe-heading" class="section-title">
-            O que é Vibe Coding — e como fazemos <span class="text-accent-violet">do jeito certo</span>
-          </h2>
-          <p class="section-desc">
-            Se você acompanha notícias de tecnologia, já ouviu falar em “Vibe Coding”: criar softwares com apoio intenso de Inteligência Artificial. Mas existe uma diferença enorme entre um experimento frágil e um sistema pronto para rodar a operação da sua empresa.
-          </p>
-        </div>
-
-        <div class="vibe-comparison-grid">
-          <!-- Coluna 1: O Hype e a Crítica justa -->
-          <article class="vibe-card vibe-card-risk reveal">
-            <div class="vibe-card-header">
-              <span class="status-pill status-risk">O que gera crítica no mercado</span>
-              <h3>Vibe Coding no improviso</h3>
-              <p>Por que tantos programadores experientes criticam quando isso é feito sem critério:</p>
-            </div>
-
-            <ul class="vibe-list">
-              <li>
-                <span class="list-mark mark-risk" aria-hidden="true">✕</span>
-                <div>
-                  <strong>Código bagunçado e difícil de manter</strong>
-                  <span>O sistema até funciona na demonstração, mas quebra assim que precisa mudar uma regra de negócio.</span>
-                </div>
-              </li>
-              <li>
-                <span class="list-mark mark-risk" aria-hidden="true">✕</span>
-                <div>
-                  <strong>Falhas de segurança invisíveis</strong>
-                  <span>Sem revisão técnica, dados sensíveis, acessos de usuários e arquivos podem ficar expostos.</span>
-                </div>
-              </li>
-              <li>
-                <span class="list-mark mark-risk" aria-hidden="true">✕</span>
-                <div>
-                  <strong>Zero testes em situações reais</strong>
-                  <span>Quando entra um documento fora do padrão ou a internet oscila, o sistema trava e deixa a equipe na mão.</span>
-                </div>
-              </li>
-              <li>
-                <span class="list-mark mark-risk" aria-hidden="true">✕</span>
-                <div>
-                  <strong>Promessa mágica sem suporte</strong>
-                  <span>Fica bonito no vídeo de rede social, mas ninguém assume a responsabilidade quando a empresa precisa usar todo dia.</span>
-                </div>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Coluna 2: Como a Gumô Vibe Tech trabalha na prática -->
-          <article class="vibe-card vibe-card-gumo reveal">
-            <div class="vibe-card-header">
-              <span class="status-pill status-good">Padrão Gumô Vibe Tech</span>
-              <h3>Vibe Coding com Engenharia de Verdade</h3>
-              <p>Como unimos o melhor da Inteligência Artificial com o rigor que uma PME precisa:</p>
-            </div>
-
-            <ul class="vibe-list">
-              <li>
-                <span class="list-mark mark-good" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Velocidade de IA + Arquitetura organizada</strong>
-                  <span>A IA acelera a construção, mas cada módulo segue estrutura limpa, documentada e fácil de evoluir.</span>
-                </div>
-              </li>
-              <li>
-                <span class="list-mark mark-good" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Proteção de dados locais desde o primeiro dia</strong>
-                  <span>Priorizamos privacidade, permissões claras por empresa e backups que permanecem sob seu controle.</span>
-                </div>
-              </li>
-              <li>
-                <span class="list-mark mark-good" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Testes automatizados + validação real em campo</strong>
-                  <span>Cada tela e rotina passa por verificações automáticas e uso prático com cenários reais de trabalho.</span>
-                </div>
-              </li>
-              <li>
-                <span class="list-mark mark-good" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Entrega em semanas, estabilidade de longo prazo</strong>
-                  <span>Você ganha agilidade e economia sem abrir mão de confiabilidade, clareza e suporte próximo.</span>
-                </div>
-              </li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="vibe-callout reveal">
-          <div class="vibe-callout-icon" aria-hidden="true">
-            <img src="assets/logos/07-simbolo-colorido-transparente.png" alt="" width="128" height="155">
-          </div>
-          <div class="vibe-callout-copy">
-            <strong>Resumo direto para quem comanda uma empresa:</strong>
-            <span>Inteligência Artificial é o motor que nos dá velocidade; engenharia organizada e validação real são o freio, o volante e o cinto de segurança.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         3. PRODUTO DESTAQUE — ROBÔ DE LANCES GUMÔ v3.0.0
-         ===================================================== -->
-    <section class="section product-section" id="robo-de-lances" aria-labelledby="produto-heading">
-      <div class="container">
-        <div class="product-hero-banner reveal">
-          <div class="product-hero-top">
+      <div class="process-grid reveal">
+        <div class="step-list" role="tablist" aria-label="Etapas do método Gumô">
+          <button type="button" class="step-btn is-active" data-step="0" role="tab" aria-selected="true">
+            <span class="step-num mono">01</span>
             <div>
-              <div class="product-badges">
-                <span class="section-tag">Lançamento Oficial</span>
-                <span class="version-pill">Versão 3.0.0 • Pronta para Avaliação</span>
-              </div>
-              <h2 id="produto-heading" class="section-title">
-                Robô de Lances Gumô v3.0.0
-              </h2>
-              <p class="section-desc">
-                Sistema completo para PMEs que participam de licitações públicas (Lei 14.133/21 e IN SEGES nº 73/2022). Roda instalado direto no computador da sua empresa, mantém seus dados protegidos em <code class="inline-path">C:\GumoDados\</code> e organiza toda a jornada — das certidões ao pregão ao vivo e ao pós-licitação.
-              </p>
+              <h3>Diagnóstico de gargalo</h3>
+              <p>Mapeamos exatamente onde sua operação perde tempo ou margem antes de escrever a primeira linha.</p>
             </div>
-
-            <div class="product-quick-actions">
-              <a href="#contato" class="btn btn-primary js-whatsapp-trial">Testar 7 dias no WhatsApp</a>
-              <a
-                href="https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary js-download-v3"
-              >
-                Baixar Avaliação v3.0.0 (.exe)
-              </a>
-            </div>
-          </div>
-
-          <!-- 6 Grandes Novidades e Diferenciais da v3.0.0 -->
-          <div class="differentials-grid differentials-grid-v3">
-            <div class="diff-card">
-              <div class="diff-icon diff-coral" aria-hidden="true">🤖</div>
-              <h3>IA Gumô Inclusa (Automática)</h3>
-              <p>Analise editais em PDF e identifique riscos, prazos e exigências direto no painel — já pronta para usar com até 25 leituras/dia inclusas na licença, sem precisar pagar API à parte.</p>
-            </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-violet" aria-hidden="true">🌙</div>
-              <h3>Modo Escuro (Sol / Lua)</h3>
-              <p>Troca instantânea entre modo claro e escuro no cabeçalho e na tela de login, com contraste conferido nos 12 módulos para trabalhar com conforto em pregões longos.</p>
-            </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-coral" aria-hidden="true">🧩</div>
-              <h3>Extensão Chrome/Edge &amp; Conectores</h3>
-              <p>Conecta ao <strong>Compras.gov.br</strong> mantendo seu login Gov.br no navegador, com <strong>Sala de Pregão Teste</strong>, <strong>Modo Assistido (1 clique)</strong> e <strong>Parada de Emergência</strong>. Preparado também para BLL, BNC, Licitanet e Portal de Compras Públicas.</p>
-            </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-violet" aria-hidden="true">🌐</div>
-              <h3>Acesso Remoto em 1 Clique</h3>
-              <p>Precisa acompanhar uma disputa fora do escritório ou pelo celular? Gere um link remoto protegido em 1 clique — já vai embutido no instalador, com trava obrigatória de troca de senha inicial.</p>
-            </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-coral" aria-hidden="true">🔐</div>
-              <h3>100% Local-First &amp; e-CNPJ Seguro</h3>
-              <p>Nada de mandar certificado digital para nuvem de terceiros. Seu e-CNPJ A1 fica só no seu computador (senha nunca gravada) e todo o banco de dados permanece protegido em <code class="inline-path">C:\GumoDados\</code>.</p>
-            </div>
-            <div class="diff-card">
-              <div class="diff-icon diff-violet" aria-hidden="true">🏢</div>
-              <h3>Multiempresa &amp; Licença Offline</h3>
-              <p>Gerencie vários CNPJs no mesmo painel com permissões por colaborador e ativação por chave assinada 100% offline — estabilidade real mesmo se a internet oscilar.</p>
-            </div>
-          </div>
-
-          <!-- Fluxo de valor em até 15 minutos -->
-          <div class="onboarding-strip" aria-label="Como começar em até 15 minutos">
-            <div class="onboarding-strip-head">
-              <span class="section-tag">Valor em até 15 minutos</span>
-              <h3>Do download ao primeiro resultado real em 3 passos simples</h3>
-            </div>
-            <ol class="onboarding-steps">
-              <li>
-                <span class="onboarding-badge">0–5 min</span>
-                <strong>Instale a v3.0.0 no Windows</strong>
-                <p>Baixe o instalador único, aceite a pasta padrão <code class="inline-path">C:\GumoDados\</code> e abra o painel sem telas complicadas.</p>
-              </li>
-              <li>
-                <span class="onboarding-badge">5–10 min</span>
-                <strong>Teste sem risco na Sala Teste</strong>
-                <p>Experimente a Extensão Chrome/Edge na <strong>Sala de Pregão Teste</strong>, veja a trava de preço mínimo e o botão de Parada de Emergência.</p>
-              </li>
-              <li>
-                <span class="onboarding-badge">10–15 min</span>
-                <strong>Ative o Radar PNCP + IA Gumô</strong>
-                <p>Encontre editais reais do seu segmento, resuma o primeiro PDF com IA e chame no WhatsApp para liberar seu teste grátis de 7 dias.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-
-        <!-- VITRINE INTERATIVA COM OS 6 PRINTS REAIS -->
-        <div class="showcase-block reveal" id="vitrine">
-          <div class="showcase-header">
+          </button>
+          <button type="button" class="step-btn" data-step="1" role="tab" aria-selected="false">
+            <span class="step-num mono">02</span>
             <div>
-              <span class="section-tag">Por Dentro do Sistema</span>
-              <h3 class="subsection-title">Vitrine interativa com 6 telas reais do produto</h3>
-              <p class="subsection-desc">Clique nas abas abaixo para navegar pelas telas reais ou clique na imagem para ampliar em tela cheia.</p>
+              <h3>Protótipo navegável</h3>
+              <p>Você testa telas reais no celular e no computador — nada de apresentação estática que engana.</p>
             </div>
-            <div class="showcase-nav-arrows" aria-label="Navegação entre telas">
-              <button type="button" class="btn-icon-circle" id="prevSlideBtn" aria-label="Tela anterior">←</button>
-              <span class="slide-counter" id="slideCounter" aria-live="polite">1 / 6</span>
-              <button type="button" class="btn-icon-circle" id="nextSlideBtn" aria-label="Próxima tela">→</button>
-            </div>
-          </div>
-
-          <div class="showcase-tabs" role="tablist" aria-label="Telas reais do Robô de Lances Gumô">
-            <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-slide="0" id="tab-0" aria-controls="showcase-panel">
-              1. Painel Geral
-            </button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="1" id="tab-1" aria-controls="showcase-panel">
-              2. Documentos &amp; Certidões
-            </button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="2" id="tab-2" aria-controls="showcase-panel">
-              3. Radar PNCP
-            </button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="3" id="tab-3" aria-controls="showcase-panel">
-              4. Robô de Lances
-            </button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="4" id="tab-4" aria-controls="showcase-panel">
-              5. Declarações &amp; Kanban
-            </button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="5" id="tab-5" aria-controls="showcase-panel">
-              6. Login Seguro
-            </button>
-          </div>
-
-          <div class="showcase-stage" id="showcase-panel" role="tabpanel" aria-labelledby="tab-0">
-            <div class="showcase-frame">
-              <button type="button" class="showcase-zoom-trigger" id="zoomTriggerBtn" aria-label="Ampliar tela atual em tamanho grande">
-                <img
-                  src="prints/02_painel_geral.png"
-                  alt="Painel Geral do Robô de Lances Gumô com alertas críticos, saúde documental, disputas ativas e entregas"
-                  width="1024"
-                  height="640"
-                  id="showcaseImg"
-                  class="showcase-img"
-                  loading="lazy"
-                >
-                <span class="zoom-badge" aria-hidden="true">🔍 Ampliar tela</span>
-              </button>
-            </div>
-
-            <div class="showcase-caption-bar">
-              <div>
-                <span class="showcase-step-tag" id="showcaseTag">Visão Geral</span>
-                <h4 id="showcaseTitle">Painel Geral — Central de Alertas e Indicadores em Tempo Real</h4>
-                <p id="showcaseDesc">Enxergue logo ao abrir o sistema as convocações urgentes no chat, certidões prestes a vencer, disputas em andamento e prazos de entrega em atraso.</p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="openLightboxBtn">Ver ampliado</button>
-            </div>
-          </div>
-
-          <!-- Miniaturas rápidas -->
-          <div class="showcase-thumbs" aria-label="Miniaturas das telas">
-            <button type="button" class="thumb-btn is-active" data-slide="0" aria-label="Ver Painel Geral">
-              <img src="prints/02_painel_geral.png" alt="" width="1024" height="640" loading="lazy">
-              <span>Painel Geral</span>
-            </button>
-            <button type="button" class="thumb-btn" data-slide="1" aria-label="Ver Módulo 1 Documentos">
-              <img src="prints/03_modulo1_documentos.png" alt="" width="1024" height="640" loading="lazy">
-              <span>Documentos</span>
-            </button>
-            <button type="button" class="thumb-btn" data-slide="2" aria-label="Ver Radar PNCP">
-              <img src="prints/04_radar_pncp.png" alt="" width="1024" height="640" loading="lazy">
-              <span>Radar PNCP</span>
-            </button>
-            <button type="button" class="thumb-btn" data-slide="3" aria-label="Ver Robô de Lances">
-              <img src="prints/05_robo_lances.png" alt="" width="1024" height="640" loading="lazy">
-              <span>Robô de Lances</span>
-            </button>
-            <button type="button" class="thumb-btn" data-slide="4" aria-label="Ver Kanban">
-              <img src="prints/06_kanban.png" alt="" width="1024" height="640" loading="lazy">
-              <span>Kanban</span>
-            </button>
-            <button type="button" class="thumb-btn" data-slide="5" aria-label="Ver Login">
-              <img src="prints/01_login.png" alt="" width="1024" height="640" loading="lazy">
-              <span>Login</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- OS 12 MÓDULOS POR ETAPA -->
-        <div class="modules-block reveal" id="modulos">
-          <div class="modules-top">
+          </button>
+          <button type="button" class="step-btn" data-step="2" role="tab" aria-selected="false">
+            <span class="step-num mono">03</span>
             <div>
-              <span class="section-tag">Ciclo Completo da Licitação</span>
-              <h3 class="subsection-title">Os 12 módulos organizados etapa por etapa</h3>
-              <p class="subsection-desc">Nada fica perdido em planilhas soltas: cada fase da venda para o governo tem seu lugar certo dentro do Robô de Lances Gumô.</p>
+              <h3>Engenharia sobre a base Gumô</h3>
+              <p>Login, banco, automação e identidade já nascem prontos, rápidos e seguros na nuvem.</p>
             </div>
-
-            <div class="phase-filters" role="group" aria-label="Filtrar módulos por etapa">
-              <button type="button" class="phase-pill is-active" data-phase="all">Todos (12)</button>
-              <button type="button" class="phase-pill" data-phase="preparacao">Preparação</button>
-              <button type="button" class="phase-pill" data-phase="disputa">Disputa</button>
-              <button type="button" class="phase-pill" data-phase="pos">Pós-Licitação</button>
-            </div>
-          </div>
-
-          <div class="modules-grid" id="modulesGrid">
-            <!-- ETAPA 1: PREPARAÇÃO -->
-            <div class="module-card" data-phase="preparacao">
-              <div class="module-meta">
-                <span class="module-num">Módulo 01</span>
-                <span class="phase-badge phase-prep">Preparação</span>
-              </div>
-              <h4>Documentos, Certidões &amp; Empresas</h4>
-              <p>Semáforo de validade para múltiplos CNPJs, certificado e-CNPJ apenas local (nunca na nuvem), conferência automática de PDF e alerta de certidão positiva.</p>
-            </div>
-
-            <!-- ETAPA 2: DISPUTA -->
-            <div class="module-card" data-phase="disputa">
-              <div class="module-meta">
-                <span class="module-num">Módulo 02</span>
-                <span class="phase-badge phase-disp">Disputa</span>
-              </div>
-              <h4>Captação &amp; Radar PNCP + IA Gumô</h4>
-              <p>Busca nacional automática no Portal Nacional de Contratações Públicas (PNCP) com leitura de edital em PDF pela <strong>IA Gumô Inclusa</strong> para resumir riscos e exigências.</p>
-            </div>
-
-            <div class="module-card" data-phase="disputa">
-              <div class="module-meta">
-                <span class="module-num">Módulo 03</span>
-                <span class="phase-badge phase-disp">Disputa</span>
-              </div>
-              <h4>Triagem &amp; Planilha de Termo de Referência</h4>
-              <p>Organize itens, custos, margens e viabilidade técnica para decidir rápido em quais licitações vale a pena entrar.</p>
-            </div>
-
-            <div class="module-card" data-phase="disputa">
-              <div class="module-meta">
-                <span class="module-num">Módulo 04</span>
-                <span class="phase-badge phase-disp">Disputa</span>
-              </div>
-              <h4>Cadastro de Proposta</h4>
-              <p>Estruture valores iniciais, marcas, modelos e anexos com trava pré-envio para evitar erros de digitação antes da abertura.</p>
-            </div>
-
-            <div class="module-card" data-phase="disputa">
-              <div class="module-meta">
-                <span class="module-num">Módulo 05</span>
-                <span class="phase-badge phase-disp">Disputa</span>
-              </div>
-              <h4>Robô de Lances v3 + Extensão &amp; Simulador</h4>
-              <p>Defina piso absoluto, desconto máximo e intervalo legal da IN SEGES nº 73/2022, com <strong>Extensão Chrome/Edge</strong>, <strong>Modo Assistido</strong>, <strong>Sala Teste</strong> e <strong>Parada de Emergência</strong>.</p>
-            </div>
-
-            <div class="module-card" data-phase="disputa">
-              <div class="module-meta">
-                <span class="module-num">Módulo 06</span>
-                <span class="phase-badge phase-disp">Disputa</span>
-              </div>
-              <h4>Proposta Realinhada</h4>
-              <p>Recalcule rapidamente os valores finais ao encerrar a etapa de lances e controle o prazo de envio do documento ao pregoeiro.</p>
-            </div>
-
-            <div class="module-card" data-phase="disputa">
-              <div class="module-meta">
-                <span class="module-num">Módulo 07</span>
-                <span class="phase-badge phase-disp">Disputa</span>
-              </div>
-              <h4>Monitor de Chat do Pregoeiro</h4>
-              <p>Acompanhe convocações e mensagens oficiais em tempo real para nunca perder um prazo curto de resposta ou anexo.</p>
-            </div>
-
-            <!-- ETAPA 3: PÓS-LICITAÇÃO -->
-            <div class="module-card" data-phase="pos">
-              <div class="module-meta">
-                <span class="module-num">Módulo 08</span>
-                <span class="phase-badge phase-pos">Pós-Licitação</span>
-              </div>
-              <h4>Contratos &amp; Atas (ARPs)</h4>
-              <p>Acompanhe saldos, vigências, reajustes e vencimentos de contratos e atas de registro de preços sem surpresas.</p>
-            </div>
-
-            <div class="module-card" data-phase="pos">
-              <div class="module-meta">
-                <span class="module-num">Módulo 09</span>
-                <span class="phase-badge phase-pos">Pós-Licitação</span>
-              </div>
-              <h4>Pedidos de Compra &amp; Empenhos</h4>
-              <p>Registre notas de empenho recebidas dos órgãos públicos e vincule cada item diretamente ao contrato correspondente.</p>
-            </div>
-
-            <div class="module-card" data-phase="pos">
-              <div class="module-meta">
-                <span class="module-num">Módulo 10</span>
-                <span class="phase-badge phase-pos">Pós-Licitação</span>
-              </div>
-              <h4>Entregas &amp; Prazos</h4>
-              <p>Controle prazos de entrega por empenho com alertas automáticos de atraso e registro de justificativas para evitar sanções.</p>
-            </div>
-
-            <div class="module-card" data-phase="pos">
-              <div class="module-meta">
-                <span class="module-num">Módulo 11</span>
-                <span class="phase-badge phase-pos">Pós-Licitação</span>
-              </div>
-              <h4>Separação de Estoque</h4>
-              <p>Lista prática de conferência para o setor de expedição separar os produtos corretos antes do faturamento e envio.</p>
-            </div>
-
-            <div class="module-card" data-phase="pos">
-              <div class="module-meta">
-                <span class="module-num">Módulo 12</span>
-                <span class="phase-badge phase-pos">Pós-Licitação</span>
-              </div>
-              <h4>Declarações &amp; Painel Kanban</h4>
-              <p>Modelos prontos da Lei 14.133/21 em papel timbrado e quadro Kanban visual por etapa e urgência para toda a equipe.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- =====================================================
-             CENTRAL DE DOWNLOADS & ATUALIZAÇÕES (v3.0.0)
-             ===================================================== -->
-        <div class="downloads-box reveal" id="downloads">
-          <div class="downloads-grid">
-            <!-- Coluna principal de download -->
-            <div class="downloads-main">
-              <span class="section-tag">Central de Downloads • v3.0.0</span>
-              <h3 class="subsection-title">Baixe e avalie o Robô de Lances Gumô v3.0.0 no Windows</h3>
-              <p class="subsection-desc">
-                Instalador oficial único para Windows 10 e Windows 11. Já leva o sistema completo v3.0.0, <strong>Modo Escuro</strong>, <strong>Extensão Chrome/Edge</strong>, <strong>Acesso Remoto em 1 clique</strong> e <strong>3 Manuais em PDF</strong>. Comece na hora no <strong>Modo Avaliação</strong> e peça sua chave de teste grátis de 7 dias pelo WhatsApp.
-              </p>
-
-              <div class="download-cta-card">
-                <div class="download-file-info">
-                  <div class="exe-icon" aria-hidden="true">⬇</div>
-                  <div>
-                    <strong class="exe-filename">Instalar_Robo_de_Lances_Gumo.exe</strong>
-                    <span class="exe-meta">Versão 3.0.0 (75,7 MB) • Windows 10/11 (64 bits) • Pacote completo local-first</span>
-                  </div>
-                </div>
-                <div class="download-cta-actions">
-                  <a
-                    href="https://drive.google.com/file/d/1NAmbPeUqEmW-fRGFagKySNWlJpb72-1P/view?usp=drivesdk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-primary js-download-v3"
-                    id="downloadExeBtn"
-                  >
-                    Baixar Avaliação v3.0.0 (.exe)
-                  </a>
-                  <a href="#contato" class="btn btn-secondary js-whatsapp-trial">
-                    Testar 7 dias no WhatsApp
-                  </a>
-                </div>
-              </div>
-
-              <!-- Aviso de preservação de dados -->
-              <div class="safety-banner">
-                <span class="safety-icon" aria-hidden="true">🛡️</span>
-                <div>
-                  <strong>Atualização 100% segura — seus dados não são apagados</strong>
-                  <p>
-                    Já usa uma versão anterior? Basta instalar a v3.0.0 por cima. Todos os seus cadastros, PDFs, empresas, licenças e históricos salvos em <code class="inline-path">C:\GumoDados\</code> ficam preservados intactos.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Passo a passo SmartScreen do Windows -->
-              <div class="smartscreen-guide">
-                <h4>Primeiro aviso azul do Windows (SmartScreen)? É normal — veja como liberar em 5 segundos:</h4>
-                <p>Como atualizamos nosso instalador com frequência direto pela Gumô Vibe Tech, o Windows pode exibir um aviso padrão na primeira execução:</p>
-                <ol class="smartscreen-steps">
-                  <li>
-                    <span class="step-num">1</span>
-                    <span>Clique no link <strong>“Mais informações”</strong> na janela do Windows.</span>
-                  </li>
-                  <li>
-                    <span class="step-num">2</span>
-                    <span>Clique no botão <strong>“Executar assim mesmo”</strong> para iniciar a instalação oficial da v3.0.0.</span>
-                  </li>
-                  <li>
-                    <span class="step-num">3</span>
-                    <span>Ao abrir o sistema, explore o <strong>Modo Avaliação</strong> ou cole sua <strong>Chave de Teste Grátis (7 dias)</strong> liberada pelo WhatsApp.</span>
-                  </li>
-                </ol>
-              </div>
-            </div>
-
-            <!-- Coluna de Notas da Versão & Licenciamento -->
-            <aside class="downloads-sidebar" aria-label="Notas da versão e licenciamento">
-              <div class="release-notes-card">
-                <div class="release-header">
-                  <h4>Notas da Versão</h4>
-                  <span class="version-badge">v3.0.0 • Lançada</span>
-                </div>
-
-                <div class="release-group">
-                  <div class="release-tag tag-coral">Novidades da Versão 3.0.0</div>
-                  <ul>
-                    <li><strong>IA Gumô Inclusa:</strong> resumo inteligente de editais em PDF direto no painel (até 25 leituras/dia na licença, sem chave paga).</li>
-                    <li><strong>Modo Escuro (Sol / Lua):</strong> troca instantânea no topo e no login com alto contraste nos 12 módulos.</li>
-                    <li><strong>Extensão Oficial Chrome/Edge:</strong> conexão ao Compras.gov.br com Sala de Pregão Teste, Modo Assistido e Parada de Emergência.</li>
-                    <li><strong>Conectores v3:</strong> estrutura pronta para BLL, BNC, Licitanet e Portal de Compras Públicas.</li>
-                    <li><strong>Acesso Remoto em 1 Clique:</strong> acesso seguro de casa ou do celular já embutido no instalador.</li>
-                    <li><strong>3 Manuais em PDF</strong> inclusos no Menu Iniciar (Uso, Instalação/Rede e Apresentação).</li>
-                  </ul>
-                </div>
-
-                <div class="release-group">
-                  <div class="release-tag tag-violet">Base Sólida 100% Local-First</div>
-                  <ul>
-                    <li>Todos os 12 módulos integrados (Preparação, Disputa e Pós-Licitação).</li>
-                    <li>Certificado e-CNPJ mantido exclusivamente no seu computador (nunca enviado à nuvem).</li>
-                    <li>Preservação automática da pasta <code class="inline-path">C:\GumoDados\</code> nas atualizações.</li>
-                  </ul>
-                </div>
-
-                <div class="license-callout">
-                  <strong>Teste Grátis de 7 Dias + Chave por CNPJ</strong>
-                  <p>Baixe a versão de avaliação agora e chame nossa equipe no WhatsApp para liberar uma chave piloto gratuita de 7 dias para sua empresa — sem fidelidade e sem cobrança surpresa na nuvem.</p>
-                  <a href="#contato" class="license-link js-whatsapp-trial">Testar 7 dias no WhatsApp →</a>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-
-        <!-- BLOCO DE TRANSPARÊNCIA, LGPD E USO RESPONSÁVEL -->
-        <div class="trust-legal-box reveal" id="seguranca-lgpd" aria-labelledby="seguranca-lgpd-heading">
-          <div class="trust-legal-header">
+          </button>
+          <button type="button" class="step-btn" data-step="3" role="tab" aria-selected="false">
+            <span class="step-num mono">04</span>
             <div>
-              <span class="section-tag">Segurança, Privacidade &amp; Transparência</span>
-              <h3 id="seguranca-lgpd-heading" class="subsection-title">Compromisso real com seus dados e com a legislação</h3>
+              <h3>Piloto em produção</h3>
+              <p>Entra em uso real com sua equipe e evolui semanalmente com base no que acontece no dia a dia.</p>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="openLegalDialogBtn">
-              Ler Termos de Uso &amp; LGPD
-            </button>
-          </div>
-          <div class="trust-legal-grid">
-            <div class="trust-legal-card">
-              <strong>🔒 Certificado e dados 100% locais (LGPD)</strong>
-              <p>O certificado digital A1/e-CNPJ nunca é enviado para servidores de terceiros e sua senha nunca é salva. Seus arquivos ficam protegidos em <code class="inline-path">C:\GumoDados\</code> com backup local sob seu controle.</p>
-            </div>
-            <div class="trust-legal-card">
-              <strong>⚖️ Sem promessa de vitória automática</strong>
-              <p>O Robô de Lances Gumô é uma ferramenta de organização, agilidade e apoio à conformidade com a Lei 14.133/21 e a IN SEGES nº 73/2022. Ele <strong>não promete vitória automática em editais</strong> — cada resultado depende da estratégia, preços, documentação e regras do órgão público.</p>
-            </div>
-            <div class="trust-legal-card">
-              <strong>🧭 Transparência sem custos ocultos</strong>
-              <p>Você testa antes de decidir. O sistema roda na sua própria estrutura usando consultas oficiais do PNCP e recursos gratuitos/inclusos na licença, sem surpresas com servidores de terceiros.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         3B. SOLUÇÕES SOB MEDIDA (PORTFÓLIO GUMÔ)
-         ===================================================== -->
-    <section class="section portfolio-section" id="sob-medida" aria-labelledby="sob-medida-heading">
-      <div class="container">
-        <div class="section-header center reveal">
-          <span class="section-tag">Soluções Sob Medida para PMEs</span>
-          <h2 id="sob-medida-heading" class="section-title">
-            Sua PME tem uma dor real em planilhas ou WhatsApp? Nós criamos o sistema sob medida.
-          </h2>
-          <p class="section-desc">
-            Além do Robô de Lances Gumô v3.0.0, construímos ferramentas diretas ao ponto para pequenas e médias empresas brasileiras — sem telas cinzas complicadas, sem meses de treinamento e pensadas para gerar valor nos primeiros 15 minutos de uso.
-          </p>
+          </button>
         </div>
 
-        <div class="portfolio-grid">
-          <article class="portfolio-card reveal">
-            <div class="portfolio-icon icon-coral" aria-hidden="true">📊</div>
-            <span class="portfolio-kicker">Controle Total &amp; Privacidade</span>
-            <h3>Painéis de Gestão Local-First</h3>
-            <p>
-              Sistemas de controle financeiro, estoque, pedidos, metas ou indicadores que rodam rápido no computador ou rede da sua empresa — funcionam mesmo se a internet oscilar e mantêm seus dados sob sua guarda.
-            </p>
-            <ul class="portfolio-bullets">
-              <li>Zero travamento e abertura instantânea</li>
-              <li>Backups simples em pasta local ou nuvem própria</li>
-              <li>Telas limpas feitas sob medida para a sua equipe</li>
-            </ul>
-            <a href="#contato" class="btn btn-secondary portfolio-btn" data-prefill="Orçamento: Painel de Gestão Local-First">
-              Solicitar orçamento
-            </a>
-          </article>
-
-          <article class="portfolio-card reveal">
-            <div class="portfolio-icon icon-violet" aria-hidden="true">📄</div>
-            <span class="portfolio-kicker">Produtividade com IA</span>
-            <h3>Automações com IA para Documentos e PDFs</h3>
-            <p>
-              Chega de digitar informações de contratos, notas, certidões, editais ou relatórios na mão. Criamos leitores inteligentes que extraem dados, conferem validades e geram alertas ou planilhas automaticamente.
-            </p>
-            <ul class="portfolio-bullets">
-              <li>Leitura automática de PDFs, laudos e contratos</li>
-              <li>Conferência de prazos, valores e divergências</li>
-              <li>Redução drástica de erros manuais e retrabalho</li>
-            </ul>
-            <a href="#contato" class="btn btn-secondary portfolio-btn" data-prefill="Orçamento: Automação com IA para Documentos/PDFs">
-              Solicitar orçamento
-            </a>
-          </article>
-
-          <article class="portfolio-card reveal">
-            <div class="portfolio-icon icon-coral" aria-hidden="true">⚙️</div>
-            <span class="portfolio-kicker">Operação Organizada</span>
-            <h3>Sistemas Internos Sob Medida</h3>
-            <p>
-              Transformamos aquela planilha gigante ou rotina espalhada em WhatsApp em um sistema interno profissional: fluxo de aprovação, quadros Kanban, geração de documentos em papel timbrado e relatórios em 1 clique.
-            </p>
-            <ul class="portfolio-bullets">
-              <li>Substitui planilhas frágeis e controles manuais</li>
-              <li>Permissões por setor, filial ou colaborador</li>
-              <li>Evolução rápida conforme sua empresa cresce</li>
-            </ul>
-            <a href="#contato" class="btn btn-secondary portfolio-btn" data-prefill="Orçamento: Sistema Interno Sob Medida">
-              Solicitar orçamento
-            </a>
-          </article>
-        </div>
-
-        <div class="custom-cta-strip reveal">
-          <div>
-            <h3>Tem uma ideia ou dor específica na sua operação?</h3>
-            <p>Conte para a Gumô em linguagem simples o que toma tempo da sua equipe hoje. Nós mostramos o caminho mais prático para resolver.</p>
+        <div class="process-visual">
+          <div class="pv-top">
+            <span class="mono" id="pvStepCode">ETAPA 01 / 04</span>
+            <span class="mono" style="color:#A78BFA;" id="pvBadge">ARQUITETURA</span>
           </div>
-          <a href="#contato" class="btn btn-primary" data-prefill="Novo Projeto Sob Medida">Solicitar Orçamento de Projeto</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         4. CONTATO E REDES OFICIAIS
-         ===================================================== -->
-    <section class="section contact-section" id="contato" aria-labelledby="contato-heading">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Coluna de informações e canais -->
-          <div class="contact-info reveal">
-            <span class="section-tag">Fale com a Gumô</span>
-            <h2 id="contato-heading" class="section-title">
-              Teste o Robô de Lances v3.0.0 por 7 dias grátis — ou tire seu sistema sob medida do papel.
-            </h2>
-            <p class="section-desc">
-              Atendimento humano e direto, sem robôs burocráticos e sem termos complicados. Baixe o instalador de avaliação ou peça sua chave de teste grátis pelo formulário ou WhatsApp.
-            </p>
-
-            <div class="contact-channels">
-              <!-- Instagram Oficial -->
-              <a
-                href="https://www.instagram.com/gumovibetech"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="channel-card"
-              >
-                <div class="channel-icon channel-ig" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <div class="channel-body">
-                  <strong>Instagram Oficial</strong>
-                  <span>@gumovibetech — novidades, bastidores e direct</span>
-                </div>
-                <span class="channel-arrow" aria-hidden="true">↗</span>
-              </a>
-
-              <!-- WhatsApp Comercial (fácil de ativar no app.js) -->
-              <div class="channel-card channel-whatsapp" id="whatsappChannelCard">
-                <div class="channel-icon channel-wa" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                  </svg>
-                </div>
-                <div class="channel-body">
-                  <strong>WhatsApp Comercial Gumô</strong>
-                  <span id="whatsappChannelSubtitle">Atendimento direto para demonstrações e projetos sob medida</span>
-                </div>
-                <a href="#contato-form" class="channel-action-pill" id="whatsappActionBtn">Usar formulário</a>
-              </div>
-            </div>
-
-            <div class="contact-reassurance">
-              <p><strong>Resposta rápida e objetiva:</strong> retornamos com clareza sobre prazos, valores e o melhor formato para a sua empresa.</p>
-            </div>
-          </div>
-
-          <!-- Coluna do Formulário Acessível -->
-          <div class="contact-form-card reveal">
-            <h3>Solicitar demonstração ou orçamento</h3>
-            <p class="form-intro">Preencha os campos abaixo. Em menos de 1 minuto sua mensagem estará pronta.</p>
-
-            <form id="contato-form" class="gumo-form" novalidate>
-              <div class="form-row">
-                <div class="field">
-                  <label for="nome">Seu nome <span class="req" aria-hidden="true">*</span></label>
-                  <input
-                    type="text"
-                    id="nome"
-                    name="nome"
-                    required
-                    minlength="2"
-                    autocomplete="name"
-                    placeholder="Ex.: Mariana Silva"
-                    data-error="nome-error"
-                  >
-                  <div id="nome-error" class="error-msg">
-                    <span role="img" aria-label="Erro">⚠</span> Informe seu nome para sabermos como falar com você.
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="empresa">Empresa</label>
-                  <input
-                    type="text"
-                    id="empresa"
-                    name="empresa"
-                    autocomplete="organization"
-                    placeholder="Ex.: Alvorada Distribuidora"
-                  >
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="field">
-                  <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
-                  <span id="email-hint" class="field-hint">Formato: voce@empresa.com.br</span>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    autocomplete="email"
-                    placeholder="voce@empresa.com.br"
-                    aria-describedby="email-hint"
-                    data-error="email-error"
-                  >
-                  <div id="email-error" class="error-msg">
-                    <span role="img" aria-label="Erro">⚠</span> Digite um e-mail válido no formato voce@empresa.com.br.
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="telefone">WhatsApp / Telefone <span class="req" aria-hidden="true">*</span></label>
-                  <span id="telefone-hint" class="field-hint">Com DDD, ex.: (11) 99999-0000</span>
-                  <input
-                    type="tel"
-                    id="telefone"
-                    name="telefone"
-                    required
-                    minlength="10"
-                    autocomplete="tel"
-                    placeholder="(11) 99999-0000"
-                    aria-describedby="telefone-hint"
-                    data-error="telefone-error"
-                  >
-                  <div id="telefone-error" class="error-msg">
-                    <span role="img" aria-label="Erro">⚠</span> Informe seu telefone ou WhatsApp com DDD.
-                  </div>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="interesse">Como podemos ajudar? <span class="req" aria-hidden="true">*</span></label>
-                <select id="interesse" name="interesse" required data-error="interesse-error">
-                  <option value="">Selecione uma opção...</option>
-                  <option value="Teste grátis de 7 dias — Robô de Lances Gumô v3.0.0">Teste grátis de 7 dias — Robô de Lances Gumô v3.0.0</option>
-                  <option value="Demonstração do Robô de Lances Gumô">Demonstração do Robô de Lances Gumô v3.0.0</option>
-                  <option value="Solicitar Chave de Licença por CNPJ">Solicitar Chave de Licença por CNPJ</option>
-                  <option value="Orçamento: Painel de Gestão Local-First">Orçamento: Painel de Gestão Local-First</option>
-                  <option value="Orçamento: Automação com IA para Documentos/PDFs">Orçamento: Automação com IA para Documentos/PDFs</option>
-                  <option value="Orçamento: Sistema Interno Sob Medida">Orçamento: Sistema Interno Sob Medida</option>
-                  <option value="Novo Projeto Sob Medida">Novo Projeto Sob Medida</option>
-                  <option value="Outro assunto">Outro assunto</option>
-                </select>
-                <div id="interesse-error" class="error-msg">
-                  <span role="img" aria-label="Erro">⚠</span> Escolha uma opção para direcionarmos seu atendimento.
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="mensagem">Conte brevemente o que você precisa <span class="req" aria-hidden="true">*</span></label>
-                <textarea
-                  id="mensagem"
-                  name="mensagem"
-                  rows="4"
-                  required
-                  minlength="10"
-                  placeholder="Ex.: Participamos de pregões eletrônicos toda semana e queremos testar o Robô de Lances Gumô..."
-                  data-error="mensagem-error"
-                ></textarea>
-                <div id="mensagem-error" class="error-msg">
-                  <span role="img" aria-label="Erro">⚠</span> Escreva uma breve descrição (pelo menos 10 caracteres).
-                </div>
-              </div>
-
-              <div class="form-footer">
-                <button type="submit" class="btn btn-primary btn-lg form-submit-btn">
-                  Enviar Solicitação
-                </button>
-                <p class="form-privacy">Seus dados são usados apenas para responder ao seu contato.</p>
-              </div>
-            </form>
-
-            <!-- Retorno claro após envio -->
-            <div class="form-success-box" id="formSuccessBox" hidden aria-live="polite">
-              <div class="success-badge">✓ Solicitação preparada com sucesso!</div>
-              <h4 id="successHeading">Obrigado pelo contato!</h4>
-              <p id="successBody">Confira abaixo o resumo da sua mensagem e escolha como deseja enviar ou finalizar agora mesmo:</p>
-              <pre class="summary-preview" id="summaryPreview"></pre>
-              <div class="success-actions">
-                <a href="#" class="btn btn-primary btn-sm" id="successWhatsappBtn" target="_blank" rel="noopener noreferrer" hidden>Enviar pelo WhatsApp</a>
-                <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Copiar resumo da mensagem</button>
-                <a href="https://www.instagram.com/gumovibetech" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir Instagram @gumovibetech</a>
-                <button type="button" class="btn-text-link" id="resetFormBtn">Enviar outra mensagem</button>
-              </div>
-            </div>
+          <div class="pv-stage" id="pvStage"></div>
+          <div class="pv-caption">
+            <strong id="pvTitle">Mapeamento sem ruído</strong>
+            <p id="pvText">Transformamos o fluxo real da PME em requisitos enxutos: só entra no MVP o que gera retorno imediato.</p>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- =====================================================
-       RODAPÉ OFICIAL
-       ===================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-top">
-      <div class="footer-brand">
-        <img
-          src="assets/logos/03-logo-principal-horizontal-fundo-escuro.png"
-          alt="Gumô Vibe Tech"
-          width="320"
-          height="137"
-          class="footer-logo"
-          loading="lazy"
-        >
-        <p>Softwares rápidos, modernos e sob medida para pequenas e médias empresas que precisam de resultado real sem burocracia.</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#ecossistema">Como Trabalhamos</a></li>
-          <li><a href="#vibe-coding">Vibe Coding do Jeito Certo</a></li>
-          <li><a href="#robo-de-lances">Robô de Lances Gumô</a></li>
-          <li><a href="#downloads">Central de Downloads</a></li>
-          <li><a href="#sob-medida">Soluções Sob Medida</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Canais Oficiais</h4>
-        <ul>
-          <li>
-            <a href="https://www.instagram.com/gumovibetech" target="_blank" rel="noopener noreferrer">
-              Instagram: @gumovibetech ↗
-            </a>
-          </li>
-          <li><a href="#contato" class="js-whatsapp-trial">Testar 7 dias no WhatsApp</a></li>
-          <li><a href="#contato" data-prefill="Solicitar Chave de Licença por CNPJ">Chave de Licença por CNPJ</a></li>
-          <li><button type="button" class="footer-link-btn" id="footerLegalBtn">Termos de Uso &amp; LGPD</button></li>
-          <li id="footerWhatsappItem" hidden>
-            <a href="#" id="footerWhatsappLink" target="_blank" rel="noopener noreferrer">WhatsApp Comercial ↗</a>
-          </li>
-        </ul>
       </div>
     </div>
+  </section>
 
-    <div class="container footer-bottom">
-      <span>© <span id="currentYear">2026</span> Gumô Vibe Tech. Todos os direitos reservados.</span>
-      <span>Software de apoio operacional à Lei 14.133/21 • Sem promessa de vitória automática em editais.</span>
+  <!-- =====================================================================
+       3. BENTO GRID DO ECOSSISTEMA COM SPOTLIGHT QUE SEGUE O MOUSE
+       ===================================================================== -->
+  <section class="bento-band" id="ecossistema">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:44px;">
+        <div class="sec-eyebrow" style="color:#A78BFA;">
+          <span class="hero-badge-dot" style="background:#A78BFA;box-shadow:none;"></span>
+          Família Gumô
+        </div>
+        <h2 class="sec-title">Um ecossistema vivo. Cada produto com sua cor.</h2>
+        <p class="sec-lead" style="color:var(--noite-muted);margin-bottom:0;">
+          Passe o mouse pelos cards para sentir o foco de cada módulo — todos compartilham o mesmo DNA visual e técnico.
+        </p>
+      </div>
+
+      <div class="bento-grid reveal">
+        <!-- Gumô Flow (Wide) -->
+        <article class="bento-card bento-card--wide" style="--card-accent:#2563EB;">
+          <div class="bento-top">
+            <span class="bento-name">
+              <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M 0 45.5 A 45.5 45.5 0 0 1 45.5 0 L 45.5 18.5 A 27 27 0 0 0 18.5 45.5 Z" fill="#FFF"/>
+                <path d="M 100 0 A 45.5 45.5 0 0 1 54.5 45.5 L 54.5 27 A 27 27 0 0 0 81.5 0 Z" fill="#FFF"/>
+                <path d="M 0 54.5 A 45.5 45.5 0 0 1 45.5 100 L 27 100 A 27 27 0 0 0 0 73 Z" fill="#FFF"/>
+                <path d="M 81.5 54.5 L 100 54.5 L 100 100 L 54.5 100 L 54.5 81.5 L 81.5 81.5 Z" fill="#2563EB"/>
+              </svg>
+              Gumô Flow
+            </span>
+            <span class="bento-pill">Vendas &amp; Estoque</span>
+          </div>
+          <p class="bento-desc">
+            Pedidos, catálogo com fotos, histórico de clientes e PDF pronto para o WhatsApp em segundos — no celular e no desktop.
+          </p>
+          <div class="bento-motion-box">
+            <div style="flex:1;">
+              <div class="mono" style="font-size:0.72rem;color:#60A5FA;margin-bottom:8px;">FLUXO DE PEDIDO · TEMPO REAL</div>
+              <div style="height:6px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;">
+                <div class="mini-bar" style="height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#60A5FA);border-radius:99px;"></div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:0.76rem;color:#FFFFFF;padding:5px 10px;border-radius:8px;background:rgba(37,99,235,0.2);">PDF → WhatsApp</span>
+          </div>
+          <div class="bento-foot">
+            <span class="mono" style="color:var(--noite-muted);">Azul Flow · #2563EB</span>
+            <button type="button" class="bento-action open-modal" data-topic="Testar o Gumô Flow">Solicitar acesso →</button>
+          </div>
+        </article>
+
+        <!-- Gumô Lances (Wide) -->
+        <article class="bento-card bento-card--wide" style="--card-accent:#10B981;">
+          <div class="bento-top">
+            <span class="bento-name">
+              <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M 0 45.5 A 45.5 45.5 0 0 1 45.5 0 L 45.5 18.5 A 27 27 0 0 0 18.5 45.5 Z" fill="#FFF"/>
+                <path d="M 100 0 A 45.5 45.5 0 0 1 54.5 45.5 L 54.5 27 A 27 27 0 0 0 81.5 0 Z" fill="#FFF"/>
+                <path d="M 0 54.5 A 45.5 45.5 0 0 1 45.5 100 L 27 100 A 27 27 0 0 0 0 73 Z" fill="#FFF"/>
+                <path d="M 81.5 54.5 L 100 54.5 L 100 100 L 54.5 100 L 54.5 81.5 L 81.5 81.5 Z" fill="#10B981"/>
+              </svg>
+              Gumô Lances
+            </span>
+            <span class="bento-pill">Piloto Ativo</span>
+          </div>
+          <p class="bento-desc">
+            Mais estratégia, melhores resultados. Automação de pregões eletrônicos que respeita sua margem mínima em cada disputa.
+          </p>
+          <div class="bento-motion-box">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="10" fill="none" stroke="#10B981" stroke-width="2" class="mini-sonar"/>
+                <circle cx="24" cy="24" r="6" fill="#10B981"/>
+              </svg>
+              <div>
+                <div class="mono" style="font-size:0.75rem;color:#34D399;">SESSÃO MONITORADA</div>
+                <div style="font-size:0.8rem;color:var(--noite-muted);">Margem mínima protegida</div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:0.78rem;color:#34D399;">v3.0</span>
+          </div>
+          <div class="bento-foot">
+            <span class="mono" style="color:var(--noite-muted);">Esmeralda · #10B981</span>
+            <button type="button" class="bento-action open-modal" data-topic="Testar o Gumô Lances">Conhecer piloto →</button>
+          </div>
+        </article>
+
+        <!-- Gumô Córtex -->
+        <article class="bento-card" style="--card-accent:#06B6D4;">
+          <div class="bento-top">
+            <span class="bento-name">Gumô Córtex</span>
+            <span class="bento-pill">Agentes IA</span>
+          </div>
+          <p class="bento-desc">Central executiva de agentes autônomos com monitoramento ao vivo e operação direta pelo celular.</p>
+          <div class="bento-motion-box">
+            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(6,182,212,0.22)" stroke-width="3"/>
+              <circle cx="24" cy="24" r="16" fill="none" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-dasharray="28 74" class="mini-orbit"/>
+              <circle cx="24" cy="24" r="5" fill="#06B6D4"/>
+            </svg>
+            <span class="mono" style="font-size:0.76rem;color:#22D3EE;">8 agentes ativos</span>
+          </div>
+          <div class="bento-foot">
+            <span class="mono" style="color:var(--noite-muted);">#06B6D4</span>
+            <button type="button" class="bento-action open-modal" data-topic="Gumô Córtex">Ver mais →</button>
+          </div>
+        </article>
+
+        <!-- Gumô Radar -->
+        <article class="bento-card" style="--card-accent:#D97706;">
+          <div class="bento-top">
+            <span class="bento-name">Gumô Radar</span>
+            <span class="bento-pill">Oportunidades</span>
+          </div>
+          <p class="bento-desc">Captura contínua de editais e sinais de mercado com índice de aderência e alertas antecipados.</p>
+          <div class="bento-motion-box">
+            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(217,119,6,0.25)" stroke-width="2"/>
+              <line x1="24" y1="24" x2="24" y2="8" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" class="mini-orbit"/>
+              <circle cx="24" cy="24" r="4" fill="#F59E0B"/>
+            </svg>
+            <span class="mono" style="font-size:0.76rem;color:#FBBF24;">Alertas 72h</span>
+          </div>
+          <div class="bento-foot">
+            <span class="mono" style="color:var(--noite-muted);">#D97706</span>
+            <button type="button" class="bento-action open-modal" data-topic="Gumô Radar">Ver mais →</button>
+          </div>
+        </article>
+
+        <!-- Gumô Hive -->
+        <article class="bento-card" style="--card-accent:#DB2777;">
+          <div class="bento-top">
+            <span class="bento-name">Gumô Hive</span>
+            <span class="bento-pill">Add-on IA</span>
+          </div>
+          <p class="bento-desc">Leitor de editais express, checklist automático e apoio estratégico plugado direto na operação.</p>
+          <div class="bento-motion-box">
+            <span class="mono" style="font-size:0.76rem;color:#F472B6;">Análise express</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--noite-muted);">IA v2.7</span>
+          </div>
+          <div class="bento-foot">
+            <span class="mono" style="color:var(--noite-muted);">#DB2777</span>
+            <button type="button" class="bento-action open-modal" data-topic="Gumô Hive">Ver mais →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. FECHAMENTO CINEMATOGRÁFICO COM CONSTRUÇÃO 3 ATOS + ESCOPO RÁPIDO
+       ===================================================================== -->
+  <section class="cta-band" id="contato">
+    <canvas class="hero-canvas" id="ctaCanvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container cta-inner">
+      <div class="cta-brand-stage" id="ctaBrandStage" role="button" tabindex="0" aria-label="Marca Gumô Vibe Tech: clique ou pressione Enter para rever a coreografia" title="Clique para rever a construção da marca">
+        <svg class="cta-brand-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 754 138" role="img" aria-label="Gumô Vibe Tech">
+          <defs>
+            <mask id="oCutCta" maskUnits="userSpaceOnUse" x="0" y="0" width="754" height="138">
+              <rect x="0" y="0" width="754" height="138" fill="white" />
+              <rect class="vt-cut" x="333.37" y="52.05" width="6.69" height="16.72" fill="black" />
+            </mask>
+            <clipPath id="ctaWordClip">
+              <rect class="vt-clip" x="132" y="0" width="622" height="138" style="transform-origin: 132px 69px;" />
+            </clipPath>
+          </defs>
+          <g class="vt-mover">
+            <g transform="translate(24.00,24.00) scale(0.9000)">
+              <circle class="vt-blue" cx="50" cy="50" r="46" fill="none" stroke="#C4B5FD" stroke-width="1" />
+              <circle class="vt-ring" cx="50" cy="50" r="46" fill="none" stroke="#7C3AED" />
+              <path class="vt-p1" d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFFFFF" />
+              <path class="vt-p2" d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFFFFF" />
+              <path class="vt-p3" d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFFFFF" />
+              <path class="vt-p4" d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#7C3AED" />
+            </g>
+          </g>
+          <g clip-path="url(#ctaWordClip)">
+            <g class="vt-slide">
+              <path d="M425 -12Q345 -12 277.0 17.0Q209 46 158.0 98.0Q107 150 78.5 220.0Q50 290 50 373Q50 456 77.5 526.5Q105 597 155.5 648.5Q206 700 274.0 728.5Q342 757 422 757Q502 757 565.5 730.0Q629 703 673.0 658.5Q717 614 736 561L615 503Q594 561 544.0 597.0Q494 633 422 633Q352 633 298.5 600.0Q245 567 215.5 509.0Q186 451 186 373Q186 295 216.5 236.5Q247 178 301.0 145.0Q355 112 425 112Q482 112 530.0 134.5Q578 157 607.0 198.5Q636 240 636 297V354L698 300H422V415H772V340Q772 254 743.0 188.0Q714 122 664.5 77.5Q615 33 553.0 10.5Q491 -12 425 -12Z" fill="#FFFFFF" transform="translate(138.20,98.31) scale(0.076000,-0.076000)" />
+              <path d="M255 -12Q192 -12 145.5 16.0Q99 44 74.5 94.0Q50 144 50 211V544H181V222Q181 188 194.5 162.5Q208 137 233.5 122.5Q259 108 291 108Q323 108 348.0 122.5Q373 137 387.0 163.0Q401 189 401 225V544H532V0H408V107L419 88Q400 38 356.5 13.0Q313 -12 255 -12Z" fill="#FFFFFF" transform="translate(198.61,98.31) scale(0.076000,-0.076000)" />
+              <path d="M61 0V544H184V418L170 439Q185 498 230.0 527.0Q275 556 336 556Q403 556 454.0 521.0Q505 486 520 429L483 426Q508 491 558.0 523.5Q608 556 673 556Q731 556 776.5 530.0Q822 504 848.0 457.5Q874 411 874 350V0H743V319Q743 355 730.0 381.0Q717 407 694.0 421.5Q671 436 638 436Q607 436 583.0 421.5Q559 407 546.0 381.0Q533 355 533 319V0H402V319Q402 355 389.0 381.0Q376 407 352.5 421.5Q329 436 297 436Q266 436 242.0 421.5Q218 407 205.0 381.0Q192 355 192 319V0Z" fill="#FFFFFF" transform="translate(242.68,98.31) scale(0.076000,-0.076000)" />
+              <g mask="url(#oCutCta)">
+                <path d="M327 -12Q247 -12 181.5 25.0Q116 62 77.5 126.0Q39 190 39 272Q39 354 77.5 418.0Q116 482 181.0 519.0Q246 556 327 556Q407 556 472.0 519.0Q537 482 575.5 418.5Q614 355 614 272Q614 190 575.0 126.0Q536 62 471.0 25.0Q406 -12 327 -12ZM327 108Q371 108 404.5 129.0Q438 150 457.5 187.5Q477 225 477 272Q477 320 457.5 356.5Q438 393 404.5 414.5Q371 436 327 436Q282 436 248.0 414.5Q214 393 194.5 356.5Q175 320 175 272Q175 225 194.5 187.5Q214 150 248.0 129.0Q282 108 327 108Z" fill="#FFFFFF" transform="translate(311.90,98.31) scale(0.076000,-0.076000)" />
+              </g>
+              <path d="M284 0 11 745H94L334 71H318L557 745H641L368 0Z" fill="#FFFFFF" opacity="0.92" transform="translate(381.62,98.31) scale(0.076000,-0.076000)" />
+              <path d="M77 0V536H152V0ZM77 635V745H152V635Z" fill="#FFFFFF" opacity="0.92" transform="translate(430.67,98.31) scale(0.076000,-0.076000)" />
+              <path d="M348 -12Q279 -12 223.5 19.5Q168 51 140 109L152 120V0H77V757H152V416L140 437Q172 488 225.5 518.0Q279 548 348 548Q424 548 483.5 511.5Q543 475 577.5 412.0Q612 349 612 268Q612 188 577.5 124.5Q543 61 483.5 24.5Q424 -12 348 -12ZM344 63Q398 63 440.5 90.0Q483 117 507.5 163.5Q532 210 532 268Q532 327 507.5 373.0Q483 419 440.5 446.0Q398 473 344 473Q290 473 246.5 446.0Q203 419 177.5 372.5Q152 326 152 268Q152 210 177.5 163.5Q203 117 246.5 90.0Q290 63 344 63Z" fill="#FFFFFF" opacity="0.92" transform="translate(447.57,98.31) scale(0.076000,-0.076000)" />
+              <path d="M321 -12Q246 -12 185.5 24.5Q125 61 90.0 125.0Q55 189 55 270Q55 351 89.0 413.5Q123 476 181.5 512.0Q240 548 313 548Q371 548 416.5 526.5Q462 505 494.0 468.5Q526 432 543.0 386.5Q560 341 560 293Q560 283 559.0 270.5Q558 258 556 245H103V315H513L477 285Q486 340 464.5 383.5Q443 427 403.0 452.5Q363 478 313 478Q263 478 220.5 452.0Q178 426 154.0 379.5Q130 333 135 269Q130 205 155.5 157.5Q181 110 225.5 84.0Q270 58 321 58Q380 58 420.0 86.0Q460 114 485 156L549 122Q533 86 500.0 55.5Q467 25 421.5 6.5Q376 -12 321 -12Z" fill="#FFFFFF" opacity="0.92" transform="translate(497.76,98.31) scale(0.076000,-0.076000)" />
+              <path d="M217 0V670H11V745H501V670H297V0Z" fill="#FFFFFF" opacity="0.92" transform="translate(556.42,98.31) scale(0.076000,-0.076000)" />
+              <path d="M321 -12Q246 -12 185.5 24.5Q125 61 90.0 125.0Q55 189 55 270Q55 351 89.0 413.5Q123 476 181.5 512.0Q240 548 313 548Q371 548 416.5 526.5Q462 505 494.0 468.5Q526 432 543.0 386.5Q560 341 560 293Q560 283 559.0 270.5Q558 258 556 245H103V315H513L477 285Q486 340 464.5 383.5Q443 427 403.0 452.5Q363 478 313 478Q263 478 220.5 452.0Q178 426 154.0 379.5Q130 333 135 269Q130 205 155.5 157.5Q181 110 225.5 84.0Q270 58 321 58Q380 58 420.0 86.0Q460 114 485 156L549 122Q533 86 500.0 55.5Q467 25 421.5 6.5Q376 -12 321 -12Z" fill="#FFFFFF" opacity="0.92" transform="translate(594.84,98.31) scale(0.076000,-0.076000)" />
+              <path d="M322 -12Q243 -12 183.0 25.0Q123 62 89.0 125.5Q55 189 55 269Q55 349 89.0 412.0Q123 475 183.0 511.5Q243 548 322 548Q372 548 416.0 530.0Q460 512 494.0 481.5Q528 451 545 411L477 376Q457 419 416.0 446.0Q375 473 322 473Q269 473 226.5 446.5Q184 420 159.5 373.5Q135 327 135 268Q135 210 159.5 163.5Q184 117 226.5 90.0Q269 63 322 63Q375 63 415.5 90.0Q456 117 477 162L545 125Q528 86 494.0 55.0Q460 24 416.0 6.0Q372 -12 322 -12Z" fill="#FFFFFF" opacity="0.92" transform="translate(641.08,98.31) scale(0.076000,-0.076000)" />
+              <path d="M77 0V757H152V432L135 436Q155 488 200.5 518.0Q246 548 306 548Q363 548 408.5 522.0Q454 496 480.5 450.5Q507 405 507 348V0H432V319Q432 368 414.0 402.0Q396 436 364.5 454.5Q333 473 293 473Q253 473 221.0 454.5Q189 436 170.5 401.5Q152 367 152 319V0Z" fill="#FFFFFF" opacity="0.92" transform="translate(686.18,98.31) scale(0.076000,-0.076000)" />
+            </g>
+          </g>
+          <circle class="vt-spark" cx="336.71" cy="48" r="14" fill="none" stroke="#C4B5FD" stroke-width="1.6" />
+          <polygon class="vt-chev" points="320.98,50.35 336.71,39.33 352.45,50.35 352.45,56.34 336.71,47.31 320.98,56.34" fill="#7C3AED" />
+        </svg>
+        <span style="font-size:0.74rem;color:rgba(196,181,253,0.72);">Toque na marca para rever a construção</span>
+      </div>
+
+      <h2 class="sec-title" style="margin:0;">O que vamos construir agora?</h2>
+      <p style="margin:0;color:var(--noite-muted);max-width:540px;font-size:1rem;">
+        Escolha o ponto de partida abaixo e fale direto com o time da Gumô Vibe Tech.
+      </p>
+
+      <div class="scope-pills" id="scopePills">
+        <button type="button" class="scope-pill is-active" data-scope="MVP sob medida">MVP sob medida</button>
+        <button type="button" class="scope-pill" data-scope="Testar o Gumô Flow">Testar o Gumô Flow</button>
+        <button type="button" class="scope-pill" data-scope="Piloto Gumô Lances">Piloto Gumô Lances</button>
+        <button type="button" class="scope-pill" data-scope="Parceria Comercial">Ser Parceiro</button>
+      </div>
+
+      <button type="button" class="btn-primary" id="ctaMainBtn" style="--accent:#7C3AED;--accent-glow:rgba(124,58,237,0.42);">
+        Iniciar conversa sobre MVP sob medida →
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Gumô Vibe Tech · Cuiabá, MT</span>
+      <div class="footer-links">
+        <a href="https://wa.me/5565999104264?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gum%C3%B4%20Vibe%20Tech%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">WhatsApp (65) 99910-4264</a>
+        <a href="mailto:gumovibetech@gmail.com">gumovibetech@gmail.com</a>
+      </div>
     </div>
   </footer>
 
-  <!-- =====================================================
-       MODAL LIGHTBOX NATIVO (<dialog closedby="any">) PARA PRINTS
-       ===================================================== -->
-  <dialog id="lightboxDialog" class="gumo-dialog" closedby="any" aria-labelledby="lightboxTitle">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <div>
-          <span class="dialog-tag" id="lightboxTag">Visão Geral</span>
-          <h3 id="lightboxTitle">Painel Geral</h3>
+  <!-- Modal rápido de contato -->
+  <div class="modal-bg" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="mTitle" style="margin:0;font-size:1.15rem;">Conversar com a Gumô Vibe Tech</h3>
+        <button type="button" class="modal-close" id="mClose" aria-label="Fechar">✕</button>
+      </div>
+      <p id="mSub" style="margin:0 0 18px;font-size:0.86rem;color:var(--noite-muted);"></p>
+      <form id="mForm">
+        <div class="m-field">
+          <label for="mName">Seu nome</label>
+          <input id="mName" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required />
         </div>
-        <button type="button" class="dialog-close-btn" id="closeLightboxBtn" aria-label="Fechar visualização ampliada" autofocus>
-          ✕
+        <div class="m-field">
+          <label for="mCompany">Empresa ou projeto</label>
+          <input id="mCompany" type="text" autocomplete="organization" placeholder="Ex.: Distribuidora / Operação" required />
+        </div>
+        <div class="m-field">
+          <label for="mNotes">Resumo rápido (opcional)</label>
+          <input id="mNotes" type="text" placeholder="Ex.: substituir planilhas de pedidos" />
+        </div>
+        <p class="m-error" id="mError" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;--accent:#7C3AED;--accent-glow:rgba(124,58,237,0.4);">
+          Continuar no WhatsApp →
         </button>
-      </div>
-      <div class="dialog-media">
-        <img src="prints/02_painel_geral.png" alt="" width="1024" height="640" id="lightboxImg">
-      </div>
-      <div class="dialog-footer">
-        <p id="lightboxDesc"></p>
-        <div class="dialog-nav">
-          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPrevBtn">← Anterior</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="lightboxNextBtn">Próxima →</button>
+        <div class="modal-alt">
+          Prefere e-mail? <a id="mEmailDirect" href="mailto:gumovibetech@gmail.com">gumovibetech@gmail.com</a>
+        </div>
+      </form>
+      <div id="mDone" style="display:none;margin-top:14px;">
+        <p id="mDoneText" style="margin:0;font-size:0.9rem;color:#34D399;font-weight:600;"></p>
+        <div class="modal-done-actions">
+          <a id="mWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;--accent:#10B981;--accent-glow:rgba(16,185,129,0.35);">
+            Abrir conversa no WhatsApp →
+          </a>
+          <div class="modal-alt">
+            Ou envie por e-mail: <a id="mMailFallback" href="mailto:gumovibetech@gmail.com">gumovibetech@gmail.com</a>
+          </div>
         </div>
       </div>
     </div>
-  </dialog>
+  </div>
 
-  <!-- Modal informativo para Download do Instalador (.exe) -->
-  <dialog id="downloadDialog" class="gumo-dialog gumo-dialog-sm" closedby="any" aria-labelledby="downloadDialogTitle">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <div>
-          <span class="dialog-tag">Central de Downloads</span>
-          <h3 id="downloadDialogTitle">Instalar_Robo_de_Lances_Gumo.exe</h3>
-        </div>
-        <button type="button" class="dialog-close-btn" id="closeDownloadDialogBtn" aria-label="Fechar aviso de download" autofocus>
-          ✕
-        </button>
-      </div>
-      <div class="dialog-body-text">
-        <p>
-          O link direto do arquivo <strong>Instalar_Robo_de_Lances_Gumo.exe</strong> pode ser conectado a qualquer momento no arquivo de configuração do site (ou solicitado agora pelo nosso atendimento para receber a versão mais recente com suporte inicial).
-        </p>
-        <div class="dialog-tip">
-          <strong>Lembrete útil:</strong> na primeira execução no Windows, clique em <em>“Mais informações” → “Executar assim mesmo”</em>. Se já usa o sistema, seus dados em <code class="inline-path">C:\GumoDados\</code> ficam preservados.
-        </div>
-      </div>
-      <div class="dialog-footer dialog-footer-end">
-        <button type="button" class="btn btn-secondary btn-sm" id="cancelDownloadDialogBtn">Fechar</button>
-        <a href="#contato" class="btn btn-primary btn-sm" id="requestInstallerBtn">Receber Instalador Agora</a>
-      </div>
-    </div>
-  </dialog>
+  <script>
+    (function () {
+      /* ===================================================================
+         CONFIGURAÇÃO DE CONTATO (TROQUE AQUI QUANDO ATIVAR O CHIP DA GUMÔ)
+         =================================================================== */
+      const GUMO_CONTACT = {
+        whatsapp: "5565999104264",
+        email: "gumovibetech@gmail.com"
+      };
 
-  <!-- Modal de Termos de Uso, Privacidade e LGPD -->
-  <dialog id="legalDialog" class="gumo-dialog gumo-dialog-sm" closedby="any" aria-labelledby="legalDialogTitle">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <div>
-          <span class="dialog-tag">Transparência &amp; Conformidade</span>
-          <h3 id="legalDialogTitle">Termos de Uso, Privacidade e LGPD</h3>
-        </div>
-        <button type="button" class="dialog-close-btn" id="closeLegalDialogBtn" aria-label="Fechar termos e privacidade" autofocus>
-          ✕
-        </button>
-      </div>
-      <div class="dialog-body-text">
-        <p>
-          <strong>1. Arquitetura 100% Local-First e Privacidade (LGPD):</strong> o Robô de Lances Gumô armazena documentos, certidões, licenças e históricos localmente na pasta <code class="inline-path">C:\GumoDados\</code> no computador da empresa contratante. O certificado digital e-CNPJ A1 não é enviado para servidores externos e sua senha nunca é gravada.
-        </p>
-        <p>
-          <strong>2. Uso de Inteligência Artificial:</strong> o recurso de leitura de editais envia apenas o texto público do edital selecionado quando acionado pelo usuário. Recomendamos nunca enviar dados pessoais sensíveis ou sigilosos para serviços externos de IA.
-        </p>
-        <p>
-          <strong>3. Limite de Responsabilidade em Licitações:</strong> o software é uma ferramenta de organização, monitoramento e apoio operacional alinhada à Lei 14.133/21 e à IN SEGES nº 73/2022. Ele <strong>não garante nem promete vitória automática em pregões ou editais</strong>, cabendo ao licitante revisar propostas, preços mínimos, prazos e habilitação.
-        </p>
-        <div class="dialog-tip">
-          <strong>Nota de transparência:</strong> estas diretrizes resumem o compromisso prático da Gumô Vibe Tech em linguagem simples e não substituem revisão jurídica formal para contratos específicos.
-        </div>
-      </div>
-      <div class="dialog-footer dialog-footer-end">
-        <button type="button" class="btn btn-primary btn-sm" id="confirmLegalDialogBtn">Entendi</button>
-      </div>
-    </div>
-  </dialog>
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  <script type="module" src="app.js"></script>
+      /* ===================================================================
+         1. DADOS DA FAMÍLIA GUMÔ (SWITCHER DINÂMICO DO HERO)
+         =================================================================== */
+      const FAMILY = {
+        vibe: {
+          hex: "#7C3AED", rgb: [124, 58, 237], light: "#C4B5FD",
+          tag: "ESTÚDIO MÃE · 04A", title: "Gumô Vibe Tech",
+          desc: "Estúdio de MVPs e software sob medida. Uma base modular única que acelera do diagnóstico ao produto no ar.",
+          m: [["6 produtos", "na mesma base"], ["Nuvem global", "baixa latência"], ["Sob medida", "foco em PMEs"]]
+        },
+        flow: {
+          hex: "#2563EB", rgb: [37, 99, 235], light: "#93C5FD",
+          tag: "VENDAS & ESTOQUE · FLOW", title: "Gumô Flow",
+          desc: "Orçamento rápido, catálogo com fotos, estoque automático e PDF de pedido pronto para o WhatsApp.",
+          m: [["WhatsApp PDF", "em 1 toque"], ["Mobile-first", "zona do polegar"], ["Ultra rápido", "leve no 4G"]]
+        },
+        lances: {
+          hex: "#10B981", rgb: [16, 185, 129], light: "#6EE7B7",
+          tag: "LICITAÇÕES B2B · LANCES", title: "Gumô Lances",
+          desc: "Mais estratégia, melhores resultados. Automação de pregões eletrônicos com proteção rigorosa de margem.",
+          m: [["Margem", "100% travada"], ["Tempo real", "monitoramento"], ["Piloto v3.0", "em operação"]]
+        },
+        cortex: {
+          hex: "#06B6D4", rgb: [6, 182, 212], light: "#67E8F9",
+          tag: "AGENTES EXECUTIVOS · CÓRTEX", title: "Gumô Córtex",
+          desc: "Central executiva de agentes com roteamento inteligente e comandos rápidos no celular.",
+          m: [["8 agentes", "especializados"], ["Mobile", "voz e texto"], ["Dark H2", "foco total"]]
+        },
+        radar: {
+          hex: "#D97706", rgb: [217, 119, 6], light: "#FCD34D",
+          tag: "OPORTUNIDADES · RADAR", title: "Gumô Radar",
+          desc: "Captura contínua de editais e sinais de mercado com índice de aderência e alertas antecipados.",
+          m: [["Alertas 72h", "antes da abertura"], ["Aderência", "score por item"], ["Zero ruído", "só o que importa"]]
+        },
+        hive: {
+          hex: "#DB2777", rgb: [219, 39, 119], light: "#F9A8D4",
+          tag: "EXTENSÃO IA · HIVE", title: "Gumô Hive",
+          desc: "Leitor de editais express, checklist inteligente e apoio estratégico integrado ao fluxo de trabalho.",
+          m: [["Leitura IA", "em segundos"], ["Checklist", "automático"], ["Add-on", "plug-and-play"]]
+        }
+      };
+
+      /* ===================================================================
+         2. ENGINE DE MALHA CINÉTICA (<canvas> 60fps, SEM LINHA MÓVEL)
+         =================================================================== */
+      function createKineticField(canvasId, containerEl, initRGB) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || !containerEl || !canvas.getContext) return null;
+        const ctx = canvas.getContext("2d");
+
+        let w = 0, h = 0, dpr = 1;
+        let curRGB = initRGB.slice();
+        let targetRGB = initRGB.slice();
+        let px = 0.5, py = 0.45, tx = 0.5, ty = 0.45, hasPtr = false;
+        let visible = true;
+
+        function resize() {
+          const r = containerEl.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+          w = Math.round(r.width);
+          h = Math.round(r.height);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function draw(now) {
+          if (!w || !h) return;
+          const t = now * 0.0005;
+          for (let i = 0; i < 3; i++) curRGB[i] += (targetRGB[i] - curRGB[i]) * 0.065;
+          px += (tx - px) * 0.05;
+          py += (ty - py) * 0.05;
+
+          const r = Math.round(curRGB[0]);
+          const g = Math.round(curRGB[1]);
+          const b = Math.round(curRGB[2]);
+
+          ctx.fillStyle = "#09090F";
+          ctx.fillRect(0, 0, w, h);
+
+          const gx = w * (0.52 + Math.sin(t * 0.65) * 0.12 + (px - 0.5) * 0.22);
+          const gy = h * (0.46 + Math.cos(t * 0.52) * 0.10 + (py - 0.5) * 0.22);
+          const g1 = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.66);
+          g1.addColorStop(0, "rgba(" + r + "," + g + "," + b + ",0.32)");
+          g1.addColorStop(0.45, "rgba(" + r + "," + g + "," + b + ",0.10)");
+          g1.addColorStop(1, "rgba(9,9,15,0)");
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, w, h);
+
+          const gap = w < 640 ? 22 : 24;
+          const cols = Math.ceil(w / gap) + 2;
+          const rows = Math.ceil(h / gap) + 2;
+          const ox = (w - (cols - 1) * gap) * 0.5;
+          const oy = (h - (rows - 1) * gap) * 0.5;
+          const mx = px * w, my = py * h;
+
+          for (let row = 0; row < rows; row++) {
+            const baseY = oy + row * gap;
+            const ny = baseY / h;
+            for (let col = 0; col < cols; col++) {
+              const baseX = ox + col * gap;
+              const nx = baseX / w;
+
+              const w1 = Math.sin(nx * 4.8 - ny * 2.5 - t * 2.0);
+              const w2 = Math.cos(nx * 2.3 + ny * 4.1 - t * 1.4);
+              const ridge = w1 * 0.62 + w2 * 0.38;
+              const diag = Math.abs((nx * 0.85 + (1 - ny) * 0.85) - 0.85 + Math.sin(t * 0.55 + nx * 2.1) * 0.14);
+              const band = Math.max(0, 1 - diag * 2.05);
+
+              let boost = 0;
+              if (hasPtr) {
+                const dx = baseX - mx, dy = baseY - my;
+                boost = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 200);
+              }
+
+              const energy = Math.min(1, Math.max(0, (ridge * 0.5 + 0.5) * 0.54 + band * 0.56 + boost * 0.42 - 0.20));
+              const cx = baseX + w2 * 3.4;
+              const cy = baseY + ridge * 7.2 - boost * 6;
+              const rad = 0.85 + energy * 2.25;
+
+              if (energy > 0.78) {
+                const a = Math.min(0.92, 0.58 + (energy - 0.78) * 1.5);
+                ctx.fillStyle = "rgba(238,244,255," + a.toFixed(3) + ")";
+              } else if (energy > 0.42) {
+                const a = Math.min(0.84, 0.22 + (energy - 0.42) * 1.3);
+                ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + a.toFixed(3) + ")";
+              } else {
+                const a = 0.07 + energy * 0.26;
+                ctx.fillStyle = "rgba(148,163,184," + a.toFixed(3) + ")";
+              }
+
+              ctx.beginPath();
+              ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        function tick(now) {
+          if (visible && !reducedMotion.matches) draw(now);
+          window.requestAnimationFrame(tick);
+        }
+
+        containerEl.addEventListener("pointermove", function (e) {
+          const r = containerEl.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          tx = (e.clientX - r.left) / r.width;
+          ty = (e.clientY - r.top) / r.height;
+          hasPtr = true;
+        });
+        containerEl.addEventListener("pointerleave", function () {
+          tx = 0.5; ty = 0.45; hasPtr = false;
+        });
+
+        if (typeof window.IntersectionObserver === "function") {
+          new window.IntersectionObserver(function (entries) {
+            visible = entries[0] && entries[0].isIntersecting;
+          }, { rootMargin: "120px" }).observe(containerEl);
+        }
+        if (typeof window.ResizeObserver === "function") {
+          new window.ResizeObserver(function () { resize(); draw(2400); }).observe(containerEl);
+        } else {
+          window.addEventListener("resize", function () { resize(); draw(2400); });
+        }
+
+        resize();
+        draw(2400);
+        if (!reducedMotion.matches) window.requestAnimationFrame(tick);
+
+        return {
+          setRGB: function (rgb) {
+            targetRGB = rgb.slice();
+            if (reducedMotion.matches) { curRGB = rgb.slice(); draw(2400); }
+          }
+        };
+      }
+
+      const heroField = createKineticField("heroCanvas", document.getElementById("topo"), FAMILY.vibe.rgb);
+      createKineticField("ctaCanvas", document.getElementById("contato"), FAMILY.vibe.rgb);
+
+      /* Switcher de Família no Hero */
+      const heroStageCard = document.getElementById("heroStageCard");
+      const heroEmblemL = document.getElementById("heroEmblemL");
+      const navLogoL = document.getElementById("navLogoL");
+      const navLogoChev = document.getElementById("navLogoChev");
+      const famPills = document.querySelectorAll(".fam-pill");
+
+      function replayHeroEmblem() {
+        if (reducedMotion.matches || !heroStageCard) return;
+        heroStageCard.classList.add("is-replaying");
+        void heroStageCard.offsetWidth;
+        heroStageCard.classList.remove("is-replaying");
+      }
+
+      function selectFamily(key) {
+        const d = FAMILY[key];
+        if (!d) return;
+        const root = document.documentElement.style;
+        root.setProperty("--accent", d.hex);
+        root.setProperty("--accent-soft", "rgba(" + d.rgb.join(",") + ",0.16)");
+        root.setProperty("--accent-glow", "rgba(" + d.rgb.join(",") + ",0.42)");
+        root.setProperty("--accent-light", d.light);
+
+        heroEmblemL.setAttribute("fill", d.hex);
+        navLogoL.setAttribute("fill", d.hex);
+        navLogoChev.setAttribute("fill", d.hex);
+
+        document.getElementById("stageTag").textContent = d.tag;
+        document.getElementById("stageTitle").textContent = d.title;
+        document.getElementById("stageHex").textContent = d.hex;
+        document.getElementById("stageDesc").textContent = d.desc;
+        document.getElementById("m1Val").textContent = d.m[0][0];
+        document.getElementById("m1Lbl").textContent = d.m[0][1];
+        document.getElementById("m2Val").textContent = d.m[1][0];
+        document.getElementById("m2Lbl").textContent = d.m[1][1];
+        document.getElementById("m3Val").textContent = d.m[2][0];
+        document.getElementById("m3Lbl").textContent = d.m[2][1];
+
+        famPills.forEach(function (p) {
+          const active = p.getAttribute("data-fam") === key;
+          p.classList.toggle("is-active", active);
+          p.setAttribute("aria-selected", String(active));
+        });
+
+        if (heroField) heroField.setRGB(d.rgb);
+        replayHeroEmblem();
+      }
+
+      famPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          selectFamily(pill.getAttribute("data-fam"));
+        });
+      });
+      heroStageCard.addEventListener("click", replayHeroEmblem);
+
+      /* ===================================================================
+         3. PROCESSO INTERATIVO 01 → 04
+         =================================================================== */
+      const STEPS = [
+        {
+          code: "ETAPA 01 / 04", badge: "DIAGNÓSTICO",
+          title: "Mapeamento sem ruído",
+          text: "Transformamos o fluxo real da PME em requisitos enxutos: só entra no MVP o que destrava tempo ou receita imediata.",
+          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><rect x="24" y="34" width="84" height="112" rx="14" fill="#12131F" stroke="#312E81" stroke-width="1.5"/><rect x="38" y="54" width="56" height="8" rx="4" fill="#7C3AED"/><rect x="38" y="72" width="44" height="6" rx="3" fill="#3F3F58"/><rect x="38" y="88" width="52" height="6" rx="3" fill="#3F3F58"/><path d="M108 90 L212 90" stroke="#7C3AED" stroke-width="2.2" class="pv-dash"/><circle cx="160" cy="90" r="14" fill="#7C3AED" class="pv-pulse"/><circle cx="160" cy="90" r="5" fill="#FFF"/><rect x="212" y="48" width="84" height="84" rx="16" fill="#12131F" stroke="#7C3AED" stroke-width="2"/><path d="M238 92 L250 104 L274 78" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          code: "ETAPA 02 / 04", badge: "PROTÓTIPO VIVO",
+          title: "Validação na mão antes do código pesado",
+          text: "Você navega no protótipo interativo no celular e no desktop, aprova os fluxos e ajusta cada detalhe em tempo real.",
+          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><rect x="34" y="24" width="160" height="132" rx="16" fill="#12131F" stroke="#2563EB" stroke-width="1.8"/><rect x="50" y="44" width="70" height="10" rx="5" fill="#FFF"/><rect x="50" y="66" width="128" height="24" rx="8" fill="rgba(37,99,235,0.22)" stroke="#2563EB"/><rect x="50" y="102" width="128" height="36" rx="8" fill="#1E2036"/><rect x="214" y="38" width="72" height="118" rx="16" fill="#12131F" stroke="#7C3AED" stroke-width="1.8"/><rect x="226" y="54" width="48" height="36" rx="8" fill="rgba(124,58,237,0.25)"/><rect x="226" y="102" width="48" height="14" rx="6" fill="#7C3AED" class="pv-pulse"/><rect x="226" y="124" width="48" height="14" rx="6" fill="#232436"/></svg>'
+        },
+        {
+          code: "ETAPA 03 / 04", badge: "NUVEM GLOBAL",
+          title: "Infraestrutura rápida e enxuta",
+          text: "Código limpo sobre a base Gumô com deploy automático, banco distribuído e zero desperdício de servidor.",
+          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><path d="M56 90 C100 34, 220 34, 264 90" fill="none" stroke="#06B6D4" stroke-width="2" class="pv-dash"/><path d="M56 90 C100 146, 220 146, 264 90" fill="none" stroke="#7C3AED" stroke-width="2" class="pv-dash"/><circle cx="56" cy="90" r="16" fill="#12131F" stroke="#7C3AED" stroke-width="2"/><circle cx="160" cy="90" r="24" fill="rgba(124,58,237,0.22)" stroke="#A78BFA" stroke-width="2" class="pv-pulse"/><circle cx="160" cy="90" r="8" fill="#FFF"/><circle cx="264" cy="90" r="16" fill="#12131F" stroke="#06B6D4" stroke-width="2"/></svg>'
+        },
+        {
+          code: "ETAPA 04 / 04", badge: "EM PRODUÇÃO",
+          title: "Operação rodando e evoluindo",
+          text: "Seu time usa no dia a dia com feedback direto — cada semana o produto fica mais afiado para a sua rotina.",
+          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><path d="M36 138 L96 112 L152 122 L212 72 L280 44" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="112" r="5" fill="#10B981"/><circle cx="152" cy="122" r="5" fill="#10B981"/><circle cx="212" cy="72" r="6" fill="#34D399"/><circle cx="280" cy="44" r="9" fill="#10B981" class="pv-pulse"/></svg>'
+        }
+      ];
+
+      const stepBtns = document.querySelectorAll(".step-btn");
+      function renderStep(idx) {
+        const s = STEPS[idx];
+        if (!s) return;
+        document.getElementById("pvStepCode").textContent = s.code;
+        document.getElementById("pvBadge").textContent = s.badge;
+        document.getElementById("pvTitle").textContent = s.title;
+        document.getElementById("pvText").textContent = s.text;
+        document.getElementById("pvStage").innerHTML = s.svg;
+        stepBtns.forEach(function (b, i) {
+          const on = i === idx;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", String(on));
+        });
+      }
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          renderStep(Number(btn.getAttribute("data-step")));
+        });
+      });
+      renderStep(0);
+
+      /* ===================================================================
+         4. SPOTLIGHT NOS CARDS BENTO
+         =================================================================== */
+      document.querySelectorAll(".bento-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+
+      /* ===================================================================
+         5. SCROLL REVEAL + 3-ACT CTA BRAND STAGE
+         =================================================================== */
+      if (typeof window.IntersectionObserver === "function") {
+        const revIO = new window.IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        document.querySelectorAll(".reveal").forEach(function (el) { revIO.observe(el); });
+
+        const ctaStage = document.getElementById("ctaBrandStage");
+        if (ctaStage) {
+          const ctaIO = new window.IntersectionObserver(function (entries) {
+            if (entries[0] && entries[0].isIntersecting) {
+              ctaStage.classList.add("is-in-view");
+              ctaIO.unobserve(ctaStage);
+            }
+          }, { threshold: 0.3 });
+          ctaIO.observe(ctaStage);
+
+          ctaStage.addEventListener("click", function () {
+            if (reducedMotion.matches) return;
+            ctaStage.classList.add("is-replaying");
+            void ctaStage.offsetWidth;
+            ctaStage.classList.remove("is-replaying");
+            ctaStage.classList.add("is-in-view");
+          });
+        }
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+        const ctaStage = document.getElementById("ctaBrandStage");
+        if (ctaStage) ctaStage.classList.add("is-in-view");
+      }
+
+      /* ===================================================================
+         6. ESCOPO RÁPIDO & MODAL DE CONTATO
+         =================================================================== */
+      let activeScope = "MVP sob medida";
+      const scopePills = document.querySelectorAll(".scope-pill");
+      const ctaMainBtn = document.getElementById("ctaMainBtn");
+      scopePills.forEach(function (p) {
+        p.addEventListener("click", function () {
+          activeScope = p.getAttribute("data-scope");
+          scopePills.forEach(function (x) { x.classList.toggle("is-active", x === p); });
+          ctaMainBtn.textContent = "Iniciar conversa sobre " + activeScope + " →";
+        });
+      });
+
+      /* Navegação por teclado nos tablists (WAI-ARIA) e nos palcos interativos */
+      function bindTablistArrows(selector) {
+        const tabs = Array.from(document.querySelectorAll(selector));
+        tabs.forEach(function (tab, idx) {
+          tab.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+              e.preventDefault();
+              const next = tabs[(idx + 1) % tabs.length];
+              next.focus();
+              next.click();
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+              e.preventDefault();
+              const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+              prev.focus();
+              prev.click();
+            }
+          });
+        });
+      }
+      bindTablistArrows(".fam-pill");
+      bindTablistArrows(".step-btn");
+
+      [heroStageCard, document.getElementById("ctaBrandStage")].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      });
+
+      /* Scrollspy na navbar flutuante (Lei de Jakob & Orientação) */
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+      if (typeof window.IntersectionObserver === "function" && navLinks.length) {
+        const spyIO = new window.IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = "#" + entry.target.id;
+            navLinks.forEach(function (a) {
+              a.classList.toggle("is-active", a.getAttribute("href") === id);
+            });
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        ["processo", "ecossistema", "contato"].forEach(function (id) {
+          const sec = document.getElementById(id);
+          if (sec) spyIO.observe(sec);
+        });
+      }
+
+      /* Modal acessível: Escape, validação inline e envio real via WhatsApp / E-mail */
+      const modal = document.getElementById("contactModal");
+      const mSub = document.getElementById("mSub");
+      const mDone = document.getElementById("mDone");
+      const mDoneText = document.getElementById("mDoneText");
+      const mWaBtn = document.getElementById("mWaBtn");
+      const mMailFallback = document.getElementById("mMailFallback");
+      const mEmailDirect = document.getElementById("mEmailDirect");
+      const mError = document.getElementById("mError");
+      const mForm = document.getElementById("mForm");
+      const mName = document.getElementById("mName");
+      const mCompany = document.getElementById("mCompany");
+      const mNotes = document.getElementById("mNotes");
+      let lastFocused = null;
+      let currentTopic = "MVP sob medida";
+
+      function openModal(topic) {
+        lastFocused = document.activeElement;
+        currentTopic = topic || "MVP sob medida";
+        mSub.textContent = "Assunto: " + currentTopic + ". Preencha abaixo para iniciar a conversa no WhatsApp da Gumô Vibe Tech.";
+        mEmailDirect.href = "mailto:" + GUMO_CONTACT.email + "?subject=" + encodeURIComponent("[Gumô Vibe Tech] " + currentTopic);
+        mDone.style.display = "none";
+        mError.style.display = "none";
+        mForm.style.display = "block";
+        mForm.reset();
+        modal.classList.add("open");
+        window.setTimeout(function () { mName.focus(); }, 30);
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      ctaMainBtn.addEventListener("click", function () { openModal(activeScope); });
+      document.querySelectorAll(".open-modal").forEach(function (b) {
+        b.addEventListener("click", function () { openModal(b.getAttribute("data-topic") || "MVP sob medida"); });
+      });
+      document.getElementById("mClose").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") { e.preventDefault(); closeModal(); }
+      });
+
+      [mName, mCompany].forEach(function (inp) {
+        inp.addEventListener("input", function () { mError.style.display = "none"; });
+      });
+
+      mForm.setAttribute("novalidate", "novalidate");
+      mForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nome = mName.value.trim();
+        const emp = mCompany.value.trim();
+        const notas = mNotes.value.trim();
+        if (nome.length < 2) {
+          mError.textContent = "Informe seu nome para continuar.";
+          mError.style.display = "block";
+          mName.focus();
+          return;
+        }
+        if (emp.length < 2) {
+          mError.textContent = "Informe sua empresa ou projeto.";
+          mError.style.display = "block";
+          mCompany.focus();
+          return;
+        }
+
+        const linhas = [
+          "Olá! Vim pelo site da Gumô Vibe Tech.",
+          "• Nome: " + nome,
+          "• Empresa/Projeto: " + emp,
+          "• Assunto: " + currentTopic
+        ];
+        if (notas) linhas.push("• Resumo: " + notas);
+        const msg = linhas.join("\n");
+
+        const waUrl = "https://wa.me/" + GUMO_CONTACT.whatsapp + "?text=" + encodeURIComponent(msg);
+        const mailUrl = "mailto:" + GUMO_CONTACT.email
+          + "?subject=" + encodeURIComponent("[Gumô Vibe Tech] " + currentTopic + " — " + emp)
+          + "&body=" + encodeURIComponent(msg);
+
+        mWaBtn.href = waUrl;
+        mMailFallback.href = mailUrl;
+        mForm.style.display = "none";
+        mDoneText.textContent = "Tudo pronto, " + nome + "! Abrimos o WhatsApp com sua mensagem preenchida (se não abriu automaticamente, clique abaixo).";
+        mDone.style.display = "block";
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
 </body>
 </html>
