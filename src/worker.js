@@ -1,7 +1,7 @@
 const HEALTH_METADATA = Object.freeze({
   status: "ok",
   product: "site-gumo-vibe-tech",
-  version: "2.8.0",
+  version: "2.8.1",
   domain: "gumovibetech.com.br",
 });
 

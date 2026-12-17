@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Uso — Gumô Vibe Tech</title>
+  <meta name="description" content="Termos de Uso dos softwares SaaS e serviços digitais da Gumô Vibe Tech: condições de acesso, responsabilidades, disponibilidade e foro de Cuiabá-MT." />
+  <meta name="theme-color" content="#09090F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Gumô Vibe Tech" />
+  <meta property="og:url" content="https://gumovibetech.com.br/termos" />
+  <meta property="og:title" content="Termos de Uso — Gumô Vibe Tech" />
+  <meta property="og:description" content="Condições gerais de uso dos aplicativos SaaS e serviços digitais oferecidos pela Gumô Vibe Tech." />
+  <link rel="canonical" href="https://gumovibetech.com.br/termos" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2309090F'/%3E%3Cg transform='translate(20,20) scale(0.8)'%3E%3Cpath d='M 0 45.5 A 45.5 45.5 0 0 1 45.5 0 L 45.5 18.5 A 27 27 0 0 0 18.5 45.5 Z' fill='%23FFFFFF'/%3E%3Cpath d='M 100 0 A 45.5 45.5 0 0 1 54.5 45.5 L 54.5 27 A 27 27 0 0 0 81.5 0 Z' fill='%23FFFFFF'/%3E%3Cpath d='M 0 54.5 A 45.5 45.5 0 0 1 45.5 100 L 27 100 A 27 27 0 0 0 0 73 Z' fill='%23FFFFFF'/%3E%3Cpath d='M 81.5 54.5 L 100 54.5 L 100 100 L 54.5 100 L 54.5 81.5 L 81.5 81.5 Z' fill='%237C3AED'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --noite: #09090F;
+      --noite-card: #12131F;
+      --noite-elev: #171828;
+      --noite-borda: rgba(255, 255, 255, 0.08);
+      --noite-borda-strong: rgba(255, 255, 255, 0.16);
+      --noite-texto: #FFFFFF;
+      --noite-muted: #9CA3AF;
+      --violeta: #7C3AED;
+      --violeta-soft: rgba(124, 58, 237, 0.16);
+      --violeta-light: #C4B5FD;
+      --esmeralda: #10B981;
+      --ciano: #06B6D4;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 68% 42% at 50% -6%, rgba(124, 58, 237, 0.22), transparent 64%),
+        var(--noite);
+      color: var(--noite-texto);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.7;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--violeta-light); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #09090F;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      padding: 16px 16px 0;
+    }
+    .nav-pill {
+      width: 100%;
+      max-width: 920px;
+      height: 58px;
+      padding: 0 12px 0 20px;
+      border-radius: 999px;
+      background: rgba(14, 15, 25, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .nav-brand svg {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 56px 0 84px;
+    }
+
+    .legal-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--violeta-soft);
+      border: 1px solid rgba(196, 181, 253, 0.24);
+      color: var(--violeta-light);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .legal-title {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .legal-lead {
+      margin: 0 0 28px;
+      font-size: 1.04rem;
+      color: rgba(203, 213, 225, 0.86);
+      max-width: 720px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .meta-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--noite-card);
+      border: 1px solid var(--noite-borda);
+    }
+    .meta-card span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--noite-muted);
+      margin-bottom: 4px;
+    }
+    .meta-card strong {
+      font-size: 0.9rem;
+      color: #FFFFFF;
+      word-break: break-word;
+    }
+    .meta-card a {
+      color: var(--violeta-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .legal-article {
+      border-radius: 24px;
+      background: var(--noite-card);
+      border: 1px solid var(--noite-borda);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+    }
+
+    .legal-section + .legal-section {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--noite-borda);
+    }
+
+    .legal-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .legal-section p {
+      margin: 0 0 14px;
+      font-size: 0.96rem;
+      color: rgba(226, 232, 240, 0.86);
+    }
+    .legal-section p:last-child { margin-bottom: 0; }
+
+    .legal-section ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: rgba(226, 232, 240, 0.86);
+      font-size: 0.95rem;
+    }
+    .legal-section li + li { margin-top: 8px; }
+    .legal-section strong { color: #FFFFFF; }
+    .legal-section a {
+      color: var(--violeta-light);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--noite-elev);
+      border: 1px solid rgba(124, 58, 237, 0.34);
+    }
+    .callout-title {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--violeta-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--noite-borda);
+      background: #07070C;
+      padding: 32px 0;
+      font-size: 0.82rem;
+      color: var(--noite-muted);
+    }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.78);
+      transition: color 160ms ease;
+    }
+    .footer-links a:hover { color: #FFFFFF; }
+
+    @media (max-width: 640px) {
+      .nav-pill { padding: 0 10px 0 14px; }
+      .nav-links a { padding: 0 10px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+  <div class="nav-wrap">
+    <nav class="nav-pill" aria-label="Navegação principal">
+      <a href="/" class="nav-brand" aria-label="Voltar para a página inicial da Gumô Vibe Tech">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 754 138" role="img" aria-label="Gumô Vibe Tech">
+          <defs>
+            <mask id="oCutTermos" maskUnits="userSpaceOnUse" x="0" y="0" width="754" height="138">
+              <rect x="0" y="0" width="754" height="138" fill="white" />
+              <rect x="333.37" y="52.05" width="6.69" height="16.72" fill="black" />
+            </mask>
+          </defs>
+          <g transform="translate(24.00,24.00) scale(0.9000)">
+            <path d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFFFFF" />
+            <path d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFFFFF" />
+            <path d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFFFFF" />
+            <path d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#7C3AED" />
+          </g>
+          <path d="M425 -12Q345 -12 277.0 17.0Q209 46 158.0 98.0Q107 150 78.5 220.0Q50 290 50 373Q50 456 77.5 526.5Q105 597 155.5 648.5Q206 700 274.0 728.5Q342 757 422 757Q502 757 565.5 730.0Q629 703 673.0 658.5Q717 614 736 561L615 503Q594 561 544.0 597.0Q494 633 422 633Q352 633 298.5 600.0Q245 567 215.5 509.0Q186 451 186 373Q186 295 216.5 236.5Q247 178 301.0 145.0Q355 112 425 112Q482 112 530.0 134.5Q578 157 607.0 198.5Q636 240 636 297V354L698 300H422V415H772V340Q772 254 743.0 188.0Q714 122 664.5 77.5Q615 33 553.0 10.5Q491 -12 425 -12Z" fill="#FFFFFF" transform="translate(138.20,98.31) scale(0.076000,-0.076000)" />
+          <path d="M255 -12Q192 -12 145.5 16.0Q99 44 74.5 94.0Q50 144 50 211V544H181V222Q181 188 194.5 162.5Q208 137 233.5 122.5Q259 108 291 108Q323 108 348.0 122.5Q373 137 387.0 163.0Q401 189 401 225V544H532V0H408V107L419 88Q400 38 356.5 13.0Q313 -12 255 -12Z" fill="#FFFFFF" transform="translate(198.61,98.31) scale(0.076000,-0.076000)" />
+          <path d="M61 0V544H184V418L170 439Q185 498 230.0 527.0Q275 556 336 556Q403 556 454.0 521.0Q505 486 520 429L483 426Q508 491 558.0 523.5Q608 556 673 556Q731 556 776.5 530.0Q822 504 848.0 457.5Q874 411 874 350V0H743V319Q743 355 730.0 381.0Q717 407 694.0 421.5Q671 436 638 436Q607 436 583.0 421.5Q559 407 546.0 381.0Q533 355 533 319V0H402V319Q402 355 389.0 381.0Q376 407 352.5 421.5Q329 436 297 436Q266 436 242.0 421.5Q218 407 205.0 381.0Q192 355 192 319V0Z" fill="#FFFFFF" transform="translate(242.68,98.31) scale(0.076000,-0.076000)" />
+          <g mask="url(#oCutTermos)">
+            <path d="M327 -12Q247 -12 181.5 25.0Q116 62 77.5 126.0Q39 190 39 272Q39 354 77.5 418.0Q116 482 181.0 519.0Q246 556 327 556Q407 556 472.0 519.0Q537 482 575.5 418.5Q614 355 614 272Q614 190 575.0 126.0Q536 62 471.0 25.0Q406 -12 327 -12ZM327 108Q371 108 404.5 129.0Q438 150 457.5 187.5Q477 225 477 272Q477 320 457.5 356.5Q438 393 404.5 414.5Q371 436 327 436Q282 436 248.0 414.5Q214 393 194.5 356.5Q175 320 175 272Q175 225 194.5 187.5Q214 150 248.0 129.0Q282 108 327 108Z" fill="#FFFFFF" transform="translate(311.90,98.31) scale(0.076000,-0.076000)" />
+          </g>
+          <polygon points="320.98,50.35 336.71,39.33 352.45,50.35 352.45,56.34 336.71,47.31 320.98,56.34" fill="#7C3AED" />
+          <path d="M284 0 11 745H94L334 71H318L557 745H641L368 0Z" fill="#FFFFFF" opacity="0.9" transform="translate(381.62,98.31) scale(0.076000,-0.076000)" />
+          <path d="M77 0V536H152V0ZM77 635V745H152V635Z" fill="#FFFFFF" opacity="0.9" transform="translate(430.67,98.31) scale(0.076000,-0.076000)" />
+          <path d="M348 -12Q279 -12 223.5 19.5Q168 51 140 109L152 120V0H77V757H152V416L140 437Q172 488 225.5 518.0Q279 548 348 548Q424 548 483.5 511.5Q543 475 577.5 412.0Q612 349 612 268Q612 188 577.5 124.5Q543 61 483.5 24.5Q424 -12 348 -12ZM344 63Q398 63 440.5 90.0Q483 117 507.5 163.5Q532 210 532 268Q532 327 507.5 373.0Q483 419 440.5 446.0Q398 473 344 473Q290 473 246.5 446.0Q203 419 177.5 372.5Q152 326 152 268Q152 210 177.5 163.5Q203 117 246.5 90.0Q290 63 344 63Z" fill="#FFFFFF" opacity="0.9" transform="translate(447.57,98.31) scale(0.076000,-0.076000)" />
+          <path d="M321 -12Q246 -12 185.5 24.5Q125 61 90.0 125.0Q55 189 55 270Q55 351 89.0 413.5Q123 476 181.5 512.0Q240 548 313 548Q371 548 416.5 526.5Q462 505 494.0 468.5Q526 432 543.0 386.5Q560 341 560 293Q560 283 559.0 270.5Q558 258 556 245H103V315H513L477 285Q486 340 464.5 383.5Q443 427 403.0 452.5Q363 478 313 478Q263 478 220.5 452.0Q178 426 154.0 379.5Q130 333 135 269Q130 205 155.5 157.5Q181 110 225.5 84.0Q270 58 321 58Q380 58 420.0 86.0Q460 114 485 156L549 122Q533 86 500.0 55.5Q467 25 421.5 6.5Q376 -12 321 -12Z" fill="#FFFFFF" opacity="0.9" transform="translate(497.76,98.31) scale(0.076000,-0.076000)" />
+          <path d="M217 0V670H11V745H501V670H297V0Z" fill="#FFFFFF" opacity="0.9" transform="translate(556.42,98.31) scale(0.076000,-0.076000)" />
+          <path d="M321 -12Q246 -12 185.5 24.5Q125 61 90.0 125.0Q55 189 55 270Q55 351 89.0 413.5Q123 476 181.5 512.0Q240 548 313 548Q371 548 416.5 526.5Q462 505 494.0 468.5Q526 432 543.0 386.5Q560 341 560 293Q560 283 559.0 270.5Q558 258 556 245H103V315H513L477 285Q486 340 464.5 383.5Q443 427 403.0 452.5Q363 478 313 478Q263 478 220.5 452.0Q178 426 154.0 379.5Q130 333 135 269Q130 205 155.5 157.5Q181 110 225.5 84.0Q270 58 321 58Q380 58 420.0 86.0Q460 114 485 156L549 122Q533 86 500.0 55.5Q467 25 421.5 6.5Q376 -12 321 -12Z" fill="#FFFFFF" opacity="0.9" transform="translate(594.84,98.31) scale(0.076000,-0.076000)" />
+          <path d="M322 -12Q243 -12 183.0 25.0Q123 62 89.0 125.5Q55 189 55 269Q55 349 89.0 412.0Q123 475 183.0 511.5Q243 548 322 548Q372 548 416.0 530.0Q460 512 494.0 481.5Q528 451 545 411L477 376Q457 419 416.0 446.0Q375 473 322 473Q269 473 226.5 446.5Q184 420 159.5 373.5Q135 327 135 268Q135 210 159.5 163.5Q184 117 226.5 90.0Q269 63 322 63Q375 63 415.5 90.0Q456 117 477 162L545 125Q528 86 494.0 55.0Q460 24 416.0 6.0Q372 -12 322 -12Z" fill="#FFFFFF" opacity="0.9" transform="translate(641.08,98.31) scale(0.076000,-0.076000)" />
+          <path d="M77 0V757H152V432L135 436Q155 488 200.5 518.0Q246 548 306 548Q363 548 408.5 522.0Q454 496 480.5 450.5Q507 405 507 348V0H432V319Q432 368 414.0 402.0Q396 436 364.5 454.5Q333 473 293 473Q253 473 221.0 454.5Q189 436 170.5 401.5Q152 367 152 319V0Z" fill="#FFFFFF" opacity="0.9" transform="translate(686.18,98.31) scale(0.076000,-0.076000)" />
+        </svg>
+      </a>
+
+      <div class="nav-links">
+        <a href="/">Início</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos" aria-current="page">Termos</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="conteudo">
+    <div class="container">
+      <div class="legal-eyebrow mono">Condições Gerais · Softwares SaaS &amp; Serviços Digitais</div>
+      <h1 class="legal-title">Termos de Uso — Gumô Vibe Tech</h1>
+      <p class="legal-lead">
+        Estes Termos de Uso regulam o acesso e a utilização dos softwares como serviço (SaaS), plataformas web e demais serviços digitais disponibilizados pela <strong>Gumô Vibe Tech</strong> sob o domínio <strong>gumovibetech.com.br</strong>.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="mono">Provedora</span>
+          <strong>Gumô Vibe Tech</strong>
+        </div>
+        <div class="meta-card">
+          <span class="mono">Foro eleito</span>
+          <strong>Cuiabá-MT, Brasil</strong>
+        </div>
+        <div class="meta-card">
+          <span class="mono">Suporte oficial</span>
+          <strong><a href="mailto:suporte@gumovibetech.com.br">suporte@gumovibetech.com.br</a></strong>
+        </div>
+        <div class="meta-card">
+          <span class="mono">Privacidade</span>
+          <strong><a href="/privacidade">Política de Privacidade</a></strong>
+        </div>
+      </div>
+
+      <article class="legal-article">
+        <section class="legal-section">
+          <h2>1. Aceitação e Escopo</h2>
+          <p>
+            Ao acessar o site institucional <a href="https://gumovibetech.com.br">https://gumovibetech.com.br</a> ou utilizar qualquer software SaaS ou serviço digital desenvolvido pela <strong>Gumô Vibe Tech</strong> (incluindo Gumô Flow, Gumô Bid, Gumô IA, Gumô Radar e soluções sob medida), você concorda com estes Termos de Uso e com a nossa <a href="/privacidade">Política de Privacidade</a>.
+          </p>
+          <p>
+            Quando o acesso ocorrer em nome de uma pessoa jurídica, quem realiza o cadastro declara possuir autorização para vincular a empresa a estes termos e às condições comerciais contratadas.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Acesso, Contas e Autenticação</h2>
+          <p>
+            O acesso aos softwares da Gumô Vibe Tech pode ocorrer mediante autenticação via <strong>Google OAuth 2.0</strong>, convite corporativo ou credenciais individuais atribuídas à equipe do cliente.
+          </p>
+          <ul>
+            <li>O usuário é responsável pela guarda de suas credenciais de acesso e pelas atividades executadas sob sua conta;</li>
+            <li>Cabe à empresa contratante gerenciar permissões de seus colaboradores e comunicar imediatamente qualquer suspeita de acesso não autorizado pelo e-mail <a href="mailto:suporte@gumovibetech.com.br">suporte@gumovibetech.com.br</a>;</li>
+            <li>É vedado compartilhar contas individuais com terceiros não autorizados ou contornar mecanismos de autenticação e isolamento de dados.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Licença de Uso e Uso Adequado</h2>
+          <p>
+            Durante a vigência do plano, piloto ou contrato ativo, a Gumô Vibe Tech concede ao cliente uma licença limitada, não exclusiva, intransferível e revogável para utilizar os softwares contratados estritamente em suas operações legítimas.
+          </p>
+          <p>É proibido ao usuário ou cliente:</p>
+          <ul>
+            <li>Utilizar os serviços para atividades ilícitas, fraudulentas ou que violem direitos de terceiros;</li>
+            <li>Tentar realizar engenharia reversa, descompilação, varredura abusiva, sobrecarga proposital ou acesso não autorizado a sistemas, bancos de dados ou contas de outros clientes;</li>
+            <li>Revender, sublicenciar ou explorar comercialmente o software da Gumô Vibe Tech sem autorização expressa por escrito.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Propriedade Intelectual e Dados do Cliente</h2>
+          <p>
+            Todo código-fonte, arquitetura, marca, identidade visual, símbolo modular e documentação dos produtos pertencem exclusivamente à <strong>Gumô Vibe Tech</strong>, protegidos pela legislação brasileira de propriedade intelectual e direitos autorais.
+          </p>
+          <p>
+            Os <strong>dados operacionais inseridos pelo cliente</strong> nos aplicativos (como catálogos, pedidos, registros comerciais e documentos) permanecem de propriedade integral do cliente, cabendo à Gumô Vibe Tech processá-los exclusivamente para entrega do serviço contratado, conforme descrito na <a href="/privacidade">Política de Privacidade</a>.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Responsabilidades e Uso de Recursos com Inteligência Artificial</h2>
+          <p>
+            Os softwares da Gumô Vibe Tech — incluindo funcionalidades assistidas pela <strong>Gumô IA</strong> — são ferramentas de produtividade, organização e apoio à decisão operacional.
+          </p>
+          <ul>
+            <li>O cliente é integralmente responsável pela veracidade das informações inseridas, pelas configurações de preços, margens mínimas, prazos e pela conferência final de pedidos, documentos, propostas e atos praticados em portais de terceiros;</li>
+            <li>A Gumô Vibe Tech não garante resultados comerciais específicos, vitórias em licitações ou desempenho de serviços mantidos por terceiros (como portais públicos, operadoras de internet ou plataformas externas).</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Disponibilidade, Manutenção e Evolução dos Serviços</h2>
+          <p>
+            A Gumô Vibe Tech adota boas práticas de engenharia e infraestrutura em nuvem sobre a rede global da <strong>Cloudflare</strong> para buscar alta disponibilidade e desempenho contínuo.
+          </p>
+          <p>
+            Ainda assim, os serviços podem passar por janelas de manutenção, atualizações evolutivas ou indisponibilidades momentâneas decorrentes de fatores externos (como falhas de conectividade do usuário ou de provedores terceiros). Sempre que possível, manutenções programadas com impacto relevante serão comunicadas previamente.
+          </p>
+          <p>
+            Na extensão permitida pela legislação brasileira, a Gumô Vibe Tech não responde por lucros cessantes, danos indiretos ou prejuízos decorrentes de uso inadequado do software, inserção incorreta de dados pelo usuário ou falhas de serviços externos fora do seu controle.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Suspensão, Cancelamento e Encerramento</h2>
+          <p>
+            O cliente pode solicitar o cancelamento de sua assinatura ou o encerramento de sua conta a qualquer momento pelos canais oficiais ou pelo e-mail <a href="mailto:suporte@gumovibetech.com.br">suporte@gumovibetech.com.br</a>, observadas as condições comerciais do plano contratado.
+          </p>
+          <p>
+            A Gumô Vibe Tech reserva-se o direito de suspender ou encerrar o acesso em caso de violação grave destes Termos, uso abusivo que comprometa a segurança da plataforma ou inadimplência conforme previsto no contrato específico do cliente.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>8. Privacidade e Proteção de Dados</h2>
+          <p>
+            O tratamento de dados pessoais no âmbito dos nossos serviços segue integralmente a LGPD (Lei nº 13.709/2018) e está detalhado na <a href="/privacidade">Política de Privacidade da Gumô Vibe Tech</a>, parte integrante destes Termos de Uso.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>9. Alterações, Legislação Aplicável e Foro</h2>
+          <p>
+            Estes Termos de Uso podem ser atualizados para acompanhar melhorias dos serviços ou alterações legais. A continuidade do uso após a publicação da versão atualizada em <a href="https://gumovibetech.com.br/termos">gumovibetech.com.br/termos</a> representa ciência e concordância com as novas condições.
+          </p>
+          <div class="callout">
+            <div class="callout-title mono">Legislação e Foro</div>
+            <p>
+              Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil. Fica eleito o <strong>Foro da Comarca de Cuiabá-MT</strong> para dirimir quaisquer controvérsias oriundas destes Termos ou da utilização dos serviços da Gumô Vibe Tech, com renúncia expressa a qualquer outro, por mais privilegiado que seja, ressalvadas as disposições legais de ordem pública.
+            </p>
+          </div>
+          <p class="mono" style="margin-top:16px;font-size:0.82rem;color:var(--noite-muted);">
+            Última atualização: 17 de dezembro de 2026 · Versão 2.8.1
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Gumô Vibe Tech · Cuiabá, MT</span>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/privacidade">Política de Privacidade</a>
+        <a href="/termos">Termos de Uso</a>
+        <a href="mailto:suporte@gumovibetech.com.br">suporte@gumovibetech.com.br</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

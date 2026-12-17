@@ -174,8 +174,11 @@ for (const rel of allFiles) {
   });
 }
 
-// 5. Regras específicas do site público (index.html e src/)
-const publicSiteFiles = ["index.html", "src/worker.js"].filter((f) =>
+// 5. Regras específicas do site público (HTMLs públicos e src/)
+const publicHtmlFiles = ["index.html", "privacidade.html", "termos.html"].filter((f) =>
+  fs.existsSync(path.join(ROOT, f))
+);
+const publicSiteFiles = [...publicHtmlFiles, "src/worker.js"].filter((f) =>
   fs.existsSync(path.join(ROOT, f))
 );
 
@@ -183,7 +186,7 @@ for (const rel of publicSiteFiles) {
   const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
 
   if (/gumovibetech@gmail\.com/i.test(content)) {
-    fail(`${rel}: e-mail legado "gumovibetech@gmail.com" encontrado; use "contato@gumovibetech.com.br"`);
+    fail(`${rel}: e-mail legado "gumovibetech@gmail.com" encontrado; use e-mail @gumovibetech.com.br`);
   }
 
   if (/n[úu]cleo/i.test(content)) {
@@ -191,19 +194,18 @@ for (const rel of publicSiteFiles) {
   }
 }
 
-// 6. Verificar integridade dos 4 paths oficiais do símbolo 04A no index.html
-const indexPath = path.join(ROOT, "index.html");
-if (fs.existsSync(indexPath)) {
-  const html = fs.readFileSync(indexPath, "utf8");
-  const required04APaths = [
-    "M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z",
-    "M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z",
-    "M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z",
-    "M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z",
-  ];
+// 6. Verificar integridade dos 4 paths oficiais do símbolo 04A nas páginas HTML públicas
+const required04APaths = [
+  "M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z",
+  "M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z",
+  "M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z",
+  "M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z",
+];
+for (const rel of publicHtmlFiles) {
+  const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
   for (const [i, d] of required04APaths.entries()) {
     if (!html.includes(d)) {
-      fail(`index.html: path ${i + 1} do símbolo oficial 04A não encontrado exatamente`);
+      fail(`${rel}: path ${i + 1} do símbolo oficial 04A não encontrado exatamente`);
     }
   }
 }

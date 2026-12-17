@@ -16,7 +16,7 @@ describe("GET /api/health", () => {
     const data = await res.json();
     assert.equal(data.status, "ok");
     assert.equal(data.product, "site-gumo-vibe-tech");
-    assert.equal(data.version, "2.8.0");
+    assert.equal(data.version, "2.8.1");
     assert.equal(data.domain, "gumovibetech.com.br");
     assert.equal(typeof data.timestamp, "string");
     assert.ok(!Number.isNaN(Date.parse(data.timestamp)), "timestamp deve ser ISO-8601 válido");
