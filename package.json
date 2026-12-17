@@ -1,0 +1,14 @@
+{
+  "name": "site-gumo-vibe-tech",
+  "version": "2.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional oficial da Gumô Vibe Tech (gumovibetech.com.br)",
+  "scripts": {
+    "guard": "node scripts/gumo-guard.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,47 @@
+name: Gumô Guard
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Governança, Segurança e Testes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Executar Gumô Guard (manifesto, versões, PRAGMA, .workers.dev, 04A)
+        run: node scripts/gumo-guard.mjs
+
+      - name: Instalar dependências (se houver)
+        run: |
+          if [ -f package.json ] && node -e "const p=require('./package.json'); const d={...p.dependencies,...p.devDependencies}; process.exit(Object.keys(d).length > 0 ? 0 : 1)"; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+          else
+            echo "Nenhuma dependência externa declarada; pulando npm install."
+          fi
+
+      - name: Executar testes automatizados (se existirem)
+        run: |
+          if [ -f package.json ] && node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)"; then
+            npm test
+          else
+            echo "Nenhum script de teste definido em package.json; pulando."
+          fi
