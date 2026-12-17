@@ -31,14 +31,16 @@ Requisição HTTPS (gumovibetech.com.br)
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `index.html` | Site institucional completo (Brand Kit v2.7, símbolo 04A, `GumoIaMark`, canvas cinético 60fps, processo interativo 01–04, Bento Grid da Família Gumô, CTA em 3 atos e modal de contato) |
+| `index.html` | Site institucional completo (Brand Kit v2.7, símbolo 04A, `GumoIaMark`, canvas cinético 60fps, processo interativo 01–04, Bento Grid da Família Gumô, CTA em 3 atos, rodapé com links legais e modal de contato) |
+| `privacidade.html` | Página pública `/privacidade` — Política de Privacidade (LGPD + Google OAuth 2.0) |
+| `termos.html` | Página pública `/termos` — Termos de Uso dos softwares SaaS e serviços digitais (foro Cuiabá-MT) |
 | `src/worker.js` | Cloudflare Worker mínimo para o endpoint `GET /api/health` |
 | `wrangler.jsonc` | Configuração do Worker `gumo-vibe-tech` (`main`, `assets.directory`, `observability`, `compatibility_date`) |
 | `.assetsignore` | Lista de exclusões que bloqueia publicação estática de `src/`, `docs/`, `scripts/`, `tests/`, `.github/`, `gumo.manifest.json`, `AGENTS.md`, `package.json`, etc. |
-| `gumo.manifest.json` | Manifesto oficial de governança do produto (schema `1.0`, versão `2.8.0`) |
+| `gumo.manifest.json` | Manifesto oficial de governança do produto (schema `1.0`, versão `2.8.1`) |
 | `AGENTS.md` | Regras permanentes de arquitetura, identidade visual v2.7, 04A, segurança e Git |
 | `docs/` | Documentação viva (`ARCHITECTURE.md`, `CHANGELOG.md`, `DECISIONS.md`) |
-| `package.json` | Metadados de versão (`2.8.0`) e scripts `guard` e `test` usando Node.js nativo (zero dependências externas) |
+| `package.json` | Metadados de versão (`2.8.1`) e scripts `guard` e `test` usando Node.js nativo (zero dependências externas) |
 | `scripts/gumo-guard.mjs` | Validador de governança (manifesto vs `package.json` vs Worker, bloqueio de `PRAGMA `, `.workers.dev`, `dangerouslySetInnerHTML`, e-mails fora do padrão e integridade dos 4 paths 04A) |
 | `tests/` | Testes automatizados nativos (`node --test`) cobrindo `src/worker.js` e `index.html` |
 | `.github/workflows/gumo-guard.yml` | Pipeline CI executada em `pull_request` e `push` para `main` |

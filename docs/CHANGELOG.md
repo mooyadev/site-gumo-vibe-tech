@@ -4,6 +4,20 @@ Todas as mudanças relevantes deste repositório são documentadas neste arquivo
 
 ---
 
+## [2.8.1] — 2026-12-17
+
+### Adicionado
+- Página pública [`/privacidade`](../privacidade.html) (*Política de Privacidade — Gumô Vibe Tech*) em conformidade com a LGPD (Lei nº 13.709/2018) e requisitos de Uso Limitado do Google OAuth 2.0, com identificação da Gumô Vibe Tech (`gumovibetech.com.br`, Cuiabá-MT), canal oficial `suporte@gumovibetech.com.br`, detalhamento dos dados coletados, não venda/não compartilhamento publicitário, armazenamento seguro na Cloudflare (HTTPS), direitos do titular e canal de exclusão.
+- Página pública [`/termos`](../termos.html) (*Termos de Uso — Gumô Vibe Tech*) cobrindo softwares SaaS e serviços digitais, responsabilidades, disponibilidade, uso assistido de IA e foro de Cuiabá-MT.
+- Links visíveis e clicáveis no rodapé da Home (`/`) para `/privacidade` (*Política de Privacidade*) e `/termos` (*Termos de Uso*).
+- Validações automatizadas no `gumo-guard` e na suíte `tests/site.test.mjs` cobrindo `/privacidade`, `/termos`, links legais no rodapé e ausência de texto visível `GumoIaMark` na Home.
+
+### Alterado
+- Substituído texto visível `GumoIaMark` nos cards de preview da **Gumô IA** na Home por texto comercial limpo (`Gumô IA integrada`).
+- Versão sincronizada para `2.8.1` em `gumo.manifest.json`, `package.json` e `GET /api/health`.
+
+---
+
 ## [2.8.0] — 2026-12-17
 
 ### Adicionado
