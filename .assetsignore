@@ -17,3 +17,11 @@ node_modules
 wrangler.jsonc
 README.md
 *.md
+src
+docs
+scripts
+tests
+.github
+gumo.manifest.json
+package.json
+package-lock.json

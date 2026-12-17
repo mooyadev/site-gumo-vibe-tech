@@ -9,8 +9,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Gumô Vibe Tech" />
+  <meta property="og:url" content="https://gumovibetech.com.br" />
   <meta property="og:title" content="Gumô Vibe Tech — Software real. No ritmo do seu negócio." />
   <meta property="og:description" content="Estúdio de MVPs e software sob medida para PMEs. Do diagnóstico ao produto no ar com a engenharia da família Gumô." />
+  <link rel="canonical" href="https://gumovibetech.com.br/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Gumô Vibe Tech — Software real. No ritmo do seu negócio." />
   <meta name="twitter:description" content="Estúdio de MVPs e software sob medida para PMEs." />
@@ -873,6 +875,31 @@
       gap: 6px;
     }
     .bento-action:hover { text-decoration: underline; }
+    .bento-foot-actions {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .bento-pills {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gumo-ia-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      color: #67E8F9;
+      border: 1px solid rgba(6, 182, 212, 0.36);
+    }
 
     /* Mini motion elements */
     @keyframes sonarExpand { 0% { transform: scale(0.7); opacity: 0.85; } 100% { transform: scale(2.2); opacity: 0; } }
@@ -1213,17 +1240,14 @@
           <button type="button" class="fam-pill" data-fam="flow" role="tab" aria-selected="false">
             <span class="fam-dot" style="background:#2563EB;"></span>Flow
           </button>
-          <button type="button" class="fam-pill" data-fam="lances" role="tab" aria-selected="false">
-            <span class="fam-dot" style="background:#10B981;"></span>Lances
+          <button type="button" class="fam-pill" data-fam="bid" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#10B981;"></span>Bid
           </button>
-          <button type="button" class="fam-pill" data-fam="cortex" role="tab" aria-selected="false">
-            <span class="fam-dot" style="background:#06B6D4;"></span>Córtex
+          <button type="button" class="fam-pill" data-fam="ia" role="tab" aria-selected="false">
+            <span class="fam-dot" style="background:#06B6D4;"></span>Gumô IA
           </button>
           <button type="button" class="fam-pill" data-fam="radar" role="tab" aria-selected="false">
             <span class="fam-dot" style="background:#D97706;"></span>Radar
-          </button>
-          <button type="button" class="fam-pill" data-fam="hive" role="tab" aria-selected="false">
-            <span class="fam-dot" style="background:#DB2777;"></span>Hive
           </button>
         </div>
       </div>
@@ -1256,7 +1280,7 @@
           </p>
           <div class="stage-metrics">
             <div class="stage-metric">
-              <strong class="mono" id="m1Val">6 produtos</strong>
+              <strong class="mono" id="m1Val">4 soluções</strong>
               <span id="m1Lbl">na mesma base</span>
             </div>
             <div class="stage-metric">
@@ -1277,16 +1301,16 @@
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
       <span class="marquee-item"><span class="marquee-sep"></span>MVPs sob medida para PMEs</span>
-      <span class="marquee-item"><span class="marquee-sep"></span>Vendas, Catálogo &amp; PDF no WhatsApp</span>
-      <span class="marquee-item"><span class="marquee-sep"></span>Robô de Lances com Margem Protegida</span>
-      <span class="marquee-item"><span class="marquee-sep"></span>Agentes de IA Executivos</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Gumô Flow com Gumô IA integrada</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Gumô Bid · Automação e IA para Licitações</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Gumô IA · Agentes e Inteligência Integrados</span>
       <span class="marquee-item"><span class="marquee-sep"></span>Identidade &amp; Design System v2.7</span>
       <span class="marquee-item"><span class="marquee-sep"></span>Alta Velocidade &amp; Zero Fricção</span>
       <!-- duplicado para loop infinito perfeito -->
       <span class="marquee-item"><span class="marquee-sep"></span>MVPs sob medida para PMEs</span>
-      <span class="marquee-item"><span class="marquee-sep"></span>Vendas, Catálogo &amp; PDF no WhatsApp</span>
-      <span class="marquee-item"><span class="marquee-sep"></span>Robô de Lances com Margem Protegida</span>
-      <span class="marquee-item"><span class="marquee-sep"></span>Agentes de IA Executivos</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Gumô Flow com Gumô IA integrada</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Gumô Bid · Automação e IA para Licitações</span>
+      <span class="marquee-item"><span class="marquee-sep"></span>Gumô IA · Agentes e Inteligência Integrados</span>
       <span class="marquee-item"><span class="marquee-sep"></span>Identidade &amp; Design System v2.7</span>
       <span class="marquee-item"><span class="marquee-sep"></span>Alta Velocidade &amp; Zero Fricção</span>
     </div>
@@ -1377,49 +1401,60 @@
           <div class="bento-top">
             <span class="bento-name">
               <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
-                <path d="M 0 45.5 A 45.5 45.5 0 0 1 45.5 0 L 45.5 18.5 A 27 27 0 0 0 18.5 45.5 Z" fill="#FFF"/>
-                <path d="M 100 0 A 45.5 45.5 0 0 1 54.5 45.5 L 54.5 27 A 27 27 0 0 0 81.5 0 Z" fill="#FFF"/>
-                <path d="M 0 54.5 A 45.5 45.5 0 0 1 45.5 100 L 27 100 A 27 27 0 0 0 0 73 Z" fill="#FFF"/>
-                <path d="M 81.5 54.5 L 100 54.5 L 100 100 L 54.5 100 L 54.5 81.5 L 81.5 81.5 Z" fill="#2563EB"/>
+                <path d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFF"/>
+                <path d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFF"/>
+                <path d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFF"/>
+                <path d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#2563EB"/>
               </svg>
               Gumô Flow
             </span>
-            <span class="bento-pill">Vendas &amp; Estoque</span>
+            <div class="bento-pills">
+              <span class="gumo-ia-chip mono" data-mark="GumoIaMark">
+                <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3Z" fill="#06B6D4"/>
+                </svg>
+                Gumô IA integrada
+              </span>
+              <span class="bento-pill">Vendas &amp; Estoque</span>
+            </div>
           </div>
           <p class="bento-desc">
-            Pedidos, catálogo com fotos, histórico de clientes e PDF pronto para o WhatsApp em segundos — no celular e no desktop.
+            Pedidos, catálogo com fotos, histórico de clientes e PDF pronto para o WhatsApp em segundos — agora com <strong>Gumô IA integrada</strong> para acelerar orçamentos e atendimento no celular e no desktop.
           </p>
           <div class="bento-motion-box">
             <div style="flex:1;">
-              <div class="mono" style="font-size:0.72rem;color:#60A5FA;margin-bottom:8px;">FLUXO DE PEDIDO · TEMPO REAL</div>
+              <div class="mono" style="font-size:0.72rem;color:#60A5FA;margin-bottom:8px;">FLUXO DE PEDIDO · GUMÔ IA INTEGRADA</div>
               <div style="height:6px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;">
-                <div class="mini-bar" style="height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#60A5FA);border-radius:99px;"></div>
+                <div class="mini-bar" style="height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#06B6D4);border-radius:99px;"></div>
               </div>
             </div>
             <span class="mono" style="font-size:0.76rem;color:#FFFFFF;padding:5px 10px;border-radius:8px;background:rgba(37,99,235,0.2);">PDF → WhatsApp</span>
           </div>
           <div class="bento-foot">
             <span class="mono" style="color:var(--noite-muted);">Azul Flow · #2563EB</span>
-            <button type="button" class="bento-action open-modal" data-topic="Testar o Gumô Flow">Solicitar acesso →</button>
+            <div class="bento-foot-actions">
+              <a href="https://flow.gumovibetech.com.br" target="_blank" rel="noopener noreferrer" class="bento-action" style="color:#93C5FD;">Acessar Gumô Flow ↗</a>
+              <button type="button" class="bento-action open-modal" data-topic="Testar o Gumô Flow">Solicitar acesso →</button>
+            </div>
           </div>
         </article>
 
-        <!-- Gumô Lances (Wide) -->
+        <!-- Gumô Bid (Wide) -->
         <article class="bento-card bento-card--wide" style="--card-accent:#10B981;">
           <div class="bento-top">
             <span class="bento-name">
               <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
-                <path d="M 0 45.5 A 45.5 45.5 0 0 1 45.5 0 L 45.5 18.5 A 27 27 0 0 0 18.5 45.5 Z" fill="#FFF"/>
-                <path d="M 100 0 A 45.5 45.5 0 0 1 54.5 45.5 L 54.5 27 A 27 27 0 0 0 81.5 0 Z" fill="#FFF"/>
-                <path d="M 0 54.5 A 45.5 45.5 0 0 1 45.5 100 L 27 100 A 27 27 0 0 0 0 73 Z" fill="#FFF"/>
-                <path d="M 81.5 54.5 L 100 54.5 L 100 100 L 54.5 100 L 54.5 81.5 L 81.5 81.5 Z" fill="#10B981"/>
+                <path d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFF"/>
+                <path d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFF"/>
+                <path d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFF"/>
+                <path d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#10B981"/>
               </svg>
-              Gumô Lances
+              Gumô Bid
             </span>
-            <span class="bento-pill">Piloto Ativo</span>
+            <span class="bento-pill">Automação e IA para Licitações</span>
           </div>
           <p class="bento-desc">
-            Mais estratégia, melhores resultados. Automação de pregões eletrônicos que respeita sua margem mínima em cada disputa.
+            Automação e IA para Licitações. Mais estratégia e melhores resultados em pregões eletrônicos, com leitura de editais e proteção rigorosa da sua margem mínima em cada disputa.
           </p>
           <div class="bento-motion-box">
             <div style="display:flex;align-items:center;gap:12px;">
@@ -1436,66 +1471,81 @@
           </div>
           <div class="bento-foot">
             <span class="mono" style="color:var(--noite-muted);">Esmeralda · #10B981</span>
-            <button type="button" class="bento-action open-modal" data-topic="Testar o Gumô Lances">Conhecer piloto →</button>
+            <button type="button" class="bento-action open-modal" data-topic="Conhecer o Gumô Bid">Conhecer o Gumô Bid →</button>
           </div>
         </article>
 
-        <!-- Gumô Córtex -->
-        <article class="bento-card" style="--card-accent:#06B6D4;">
+        <!-- Gumô IA (Wide) -->
+        <article class="bento-card bento-card--wide" style="--card-accent:#06B6D4;">
           <div class="bento-top">
-            <span class="bento-name">Gumô Córtex</span>
-            <span class="bento-pill">Agentes IA</span>
+            <span class="bento-name" data-mark="GumoIaMark">
+              <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFF"/>
+                <path d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFF"/>
+                <path d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFF"/>
+                <path d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#06B6D4"/>
+              </svg>
+              Gumô IA
+            </span>
+            <span class="bento-pill">IA &amp; Agentes</span>
           </div>
-          <p class="bento-desc">Central executiva de agentes autônomos com monitoramento ao vivo e operação direta pelo celular.</p>
+          <p class="bento-desc">
+            Inteligência artificial e agentes executivos consolidados em uma camada única: leitura express de documentos, checklists automáticos e apoio operacional plugado direto no Gumô Flow e no Gumô Bid.
+          </p>
           <div class="bento-motion-box">
-            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(6,182,212,0.22)" stroke-width="3"/>
-              <circle cx="24" cy="24" r="16" fill="none" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-dasharray="28 74" class="mini-orbit"/>
-              <circle cx="24" cy="24" r="5" fill="#06B6D4"/>
-            </svg>
-            <span class="mono" style="font-size:0.76rem;color:#22D3EE;">8 agentes ativos</span>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(6,182,212,0.22)" stroke-width="3"/>
+                <circle cx="24" cy="24" r="16" fill="none" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-dasharray="28 74" class="mini-orbit"/>
+                <circle cx="24" cy="24" r="5" fill="#06B6D4"/>
+              </svg>
+              <div>
+                <div class="mono" style="font-size:0.75rem;color:#22D3EE;">GUMÔ IA · AGENTES INTEGRADOS</div>
+                <div style="font-size:0.8rem;color:var(--noite-muted);">Leitura express, checklist e operação assistida</div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:0.74rem;color:#67E8F9;">GumoIaMark</span>
           </div>
           <div class="bento-foot">
-            <span class="mono" style="color:var(--noite-muted);">#06B6D4</span>
-            <button type="button" class="bento-action open-modal" data-topic="Gumô Córtex">Ver mais →</button>
+            <span class="mono" style="color:var(--noite-muted);">Ciano IA · #06B6D4</span>
+            <button type="button" class="bento-action open-modal" data-topic="Gumô IA — Agentes e Automação">Conhecer a Gumô IA →</button>
           </div>
         </article>
 
-        <!-- Gumô Radar -->
-        <article class="bento-card" style="--card-accent:#D97706;">
+        <!-- Gumô Radar (Wide) -->
+        <article class="bento-card bento-card--wide" style="--card-accent:#D97706;">
           <div class="bento-top">
-            <span class="bento-name">Gumô Radar</span>
+            <span class="bento-name">
+              <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M 0 45.50 A 45.50 45.50 0 0 1 45.50 0 L 45.50 18.50 A 27.00 27.00 0 0 0 18.50 45.50 Z" fill="#FFF"/>
+                <path d="M 100 0 A 45.50 45.50 0 0 1 54.50 45.50 L 54.50 27.00 A 27.00 27.00 0 0 0 81.50 0 Z" fill="#FFF"/>
+                <path d="M 0 54.50 A 45.50 45.50 0 0 1 45.50 100 L 27.00 100 A 27.00 27.00 0 0 0 0 73.00 Z" fill="#FFF"/>
+                <path d="M 81.50 54.50 L 100 54.50 L 100 100 L 54.50 100 L 54.50 81.50 L 81.50 81.50 Z" fill="#D97706"/>
+              </svg>
+              Gumô Radar
+            </span>
             <span class="bento-pill">Oportunidades</span>
           </div>
-          <p class="bento-desc">Captura contínua de editais e sinais de mercado com índice de aderência e alertas antecipados.</p>
+          <p class="bento-desc">
+            Captura contínua de editais e sinais de mercado com índice de aderência por item e alertas antecipados para sua equipe agir antes da concorrência.
+          </p>
           <div class="bento-motion-box">
-            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(217,119,6,0.25)" stroke-width="2"/>
-              <line x1="24" y1="24" x2="24" y2="8" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" class="mini-orbit"/>
-              <circle cx="24" cy="24" r="4" fill="#F59E0B"/>
-            </svg>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(217,119,6,0.25)" stroke-width="2"/>
+                <line x1="24" y1="24" x2="24" y2="8" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" class="mini-orbit"/>
+                <circle cx="24" cy="24" r="4" fill="#F59E0B"/>
+              </svg>
+              <div>
+                <div class="mono" style="font-size:0.75rem;color:#FBBF24;">MONITORAMENTO CONTÍNUO</div>
+                <div style="font-size:0.8rem;color:var(--noite-muted);">Score de aderência sem ruído</div>
+              </div>
+            </div>
             <span class="mono" style="font-size:0.76rem;color:#FBBF24;">Alertas 72h</span>
           </div>
           <div class="bento-foot">
-            <span class="mono" style="color:var(--noite-muted);">#D97706</span>
+            <span class="mono" style="color:var(--noite-muted);">Âmbar · #D97706</span>
             <button type="button" class="bento-action open-modal" data-topic="Gumô Radar">Ver mais →</button>
-          </div>
-        </article>
-
-        <!-- Gumô Hive -->
-        <article class="bento-card" style="--card-accent:#DB2777;">
-          <div class="bento-top">
-            <span class="bento-name">Gumô Hive</span>
-            <span class="bento-pill">Add-on IA</span>
-          </div>
-          <p class="bento-desc">Leitor de editais express, checklist automático e apoio estratégico plugado direto na operação.</p>
-          <div class="bento-motion-box">
-            <span class="mono" style="font-size:0.76rem;color:#F472B6;">Análise express</span>
-            <span class="mono" style="font-size:0.72rem;color:var(--noite-muted);">IA v2.7</span>
-          </div>
-          <div class="bento-foot">
-            <span class="mono" style="color:var(--noite-muted);">#DB2777</span>
-            <button type="button" class="bento-action open-modal" data-topic="Gumô Hive">Ver mais →</button>
           </div>
         </article>
       </div>
@@ -1563,7 +1613,7 @@
       <div class="scope-pills" id="scopePills">
         <button type="button" class="scope-pill is-active" data-scope="MVP sob medida">MVP sob medida</button>
         <button type="button" class="scope-pill" data-scope="Testar o Gumô Flow">Testar o Gumô Flow</button>
-        <button type="button" class="scope-pill" data-scope="Piloto Gumô Lances">Piloto Gumô Lances</button>
+        <button type="button" class="scope-pill" data-scope="Gumô Bid — Licitações">Conhecer o Gumô Bid</button>
         <button type="button" class="scope-pill" data-scope="Parceria Comercial">Ser Parceiro</button>
       </div>
 
@@ -1577,8 +1627,9 @@
     <div class="container footer-row">
       <span>© 2026 Gumô Vibe Tech · Cuiabá, MT</span>
       <div class="footer-links">
+        <a href="https://flow.gumovibetech.com.br" target="_blank" rel="noopener noreferrer">Gumô Flow ↗</a>
         <a href="https://wa.me/5565999104264?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gum%C3%B4%20Vibe%20Tech%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">WhatsApp (65) 99910-4264</a>
-        <a href="mailto:gumovibetech@gmail.com">gumovibetech@gmail.com</a>
+        <a href="mailto:contato@gumovibetech.com.br">contato@gumovibetech.com.br</a>
       </div>
     </div>
   </footer>
@@ -1609,7 +1660,7 @@
           Continuar no WhatsApp →
         </button>
         <div class="modal-alt">
-          Prefere e-mail? <a id="mEmailDirect" href="mailto:gumovibetech@gmail.com">gumovibetech@gmail.com</a>
+          Prefere e-mail? <a id="mEmailDirect" href="mailto:contato@gumovibetech.com.br">contato@gumovibetech.com.br</a>
         </div>
       </form>
       <div id="mDone" style="display:none;margin-top:14px;">
@@ -1619,7 +1670,7 @@
             Abrir conversa no WhatsApp →
           </a>
           <div class="modal-alt">
-            Ou envie por e-mail: <a id="mMailFallback" href="mailto:gumovibetech@gmail.com">gumovibetech@gmail.com</a>
+            Ou envie por e-mail: <a id="mMailFallback" href="mailto:contato@gumovibetech.com.br">contato@gumovibetech.com.br</a>
           </div>
         </div>
       </div>
@@ -1633,7 +1684,7 @@
          =================================================================== */
       const GUMO_CONTACT = {
         whatsapp: "5565999104264",
-        email: "gumovibetech@gmail.com"
+        email: "contato@gumovibetech.com.br"
       };
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1646,37 +1697,31 @@
           hex: "#7C3AED", rgb: [124, 58, 237], light: "#C4B5FD",
           tag: "ESTÚDIO MÃE · 04A", title: "Gumô Vibe Tech",
           desc: "Estúdio de MVPs e software sob medida. Uma base modular única que acelera do diagnóstico ao produto no ar.",
-          m: [["6 produtos", "na mesma base"], ["Nuvem global", "baixa latência"], ["Sob medida", "foco em PMEs"]]
+          m: [["4 soluções", "na mesma base"], ["Nuvem global", "baixa latência"], ["Sob medida", "foco em PMEs"]]
         },
         flow: {
           hex: "#2563EB", rgb: [37, 99, 235], light: "#93C5FD",
-          tag: "VENDAS & ESTOQUE · FLOW", title: "Gumô Flow",
-          desc: "Orçamento rápido, catálogo com fotos, estoque automático e PDF de pedido pronto para o WhatsApp.",
-          m: [["WhatsApp PDF", "em 1 toque"], ["Mobile-first", "zona do polegar"], ["Ultra rápido", "leve no 4G"]]
+          tag: "VENDAS & ESTOQUE · FLOW + GUMÔ IA", title: "Gumô Flow",
+          desc: "Orçamento rápido, catálogo com fotos, estoque automático e PDF pronto para o WhatsApp — com Gumô IA integrada.",
+          m: [["Gumô IA", "integrada"], ["WhatsApp PDF", "em 1 toque"], ["Ultra rápido", "leve no 4G"]]
         },
-        lances: {
+        bid: {
           hex: "#10B981", rgb: [16, 185, 129], light: "#6EE7B7",
-          tag: "LICITAÇÕES B2B · LANCES", title: "Gumô Lances",
-          desc: "Mais estratégia, melhores resultados. Automação de pregões eletrônicos com proteção rigorosa de margem.",
-          m: [["Margem", "100% travada"], ["Tempo real", "monitoramento"], ["Piloto v3.0", "em operação"]]
+          tag: "LICITAÇÕES B2B · GUMÔ BID", title: "Gumô Bid",
+          desc: "Automação e IA para Licitações. Mais estratégia em pregões eletrônicos com leitura de editais e proteção rigorosa de margem.",
+          m: [["Margem", "100% travada"], ["IA em editais", "leitura ágil"], ["Tempo real", "monitoramento"]]
         },
-        cortex: {
+        ia: {
           hex: "#06B6D4", rgb: [6, 182, 212], light: "#67E8F9",
-          tag: "AGENTES EXECUTIVOS · CÓRTEX", title: "Gumô Córtex",
-          desc: "Central executiva de agentes com roteamento inteligente e comandos rápidos no celular.",
-          m: [["8 agentes", "especializados"], ["Mobile", "voz e texto"], ["Dark H2", "foco total"]]
+          tag: "INTELIGÊNCIA & AGENTES · GUMÔ IA", title: "Gumô IA",
+          desc: "Camada unificada de inteligência artificial e agentes da família Gumô: leitura express, checklists e operação assistida.",
+          m: [["Agentes IA", "integrados"], ["Leitura express", "em segundos"], ["GumoIaMark", "em todo fluxo"]]
         },
         radar: {
           hex: "#D97706", rgb: [217, 119, 6], light: "#FCD34D",
           tag: "OPORTUNIDADES · RADAR", title: "Gumô Radar",
           desc: "Captura contínua de editais e sinais de mercado com índice de aderência e alertas antecipados.",
           m: [["Alertas 72h", "antes da abertura"], ["Aderência", "score por item"], ["Zero ruído", "só o que importa"]]
-        },
-        hive: {
-          hex: "#DB2777", rgb: [219, 39, 119], light: "#F9A8D4",
-          tag: "EXTENSÃO IA · HIVE", title: "Gumô Hive",
-          desc: "Leitor de editais express, checklist inteligente e apoio estratégico integrado ao fluxo de trabalho.",
-          m: [["Leitura IA", "em segundos"], ["Checklist", "automático"], ["Add-on", "plug-and-play"]]
         }
       };
 
@@ -1882,29 +1927,30 @@
           code: "ETAPA 01 / 04", badge: "DIAGNÓSTICO",
           title: "Mapeamento sem ruído",
           text: "Transformamos o fluxo real da PME em requisitos enxutos: só entra no MVP o que destrava tempo ou receita imediata.",
-          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><rect x="24" y="34" width="84" height="112" rx="14" fill="#12131F" stroke="#312E81" stroke-width="1.5"/><rect x="38" y="54" width="56" height="8" rx="4" fill="#7C3AED"/><rect x="38" y="72" width="44" height="6" rx="3" fill="#3F3F58"/><rect x="38" y="88" width="52" height="6" rx="3" fill="#3F3F58"/><path d="M108 90 L212 90" stroke="#7C3AED" stroke-width="2.2" class="pv-dash"/><circle cx="160" cy="90" r="14" fill="#7C3AED" class="pv-pulse"/><circle cx="160" cy="90" r="5" fill="#FFF"/><rect x="212" y="48" width="84" height="84" rx="16" fill="#12131F" stroke="#7C3AED" stroke-width="2"/><path d="M238 92 L250 104 L274 78" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" style="max-width:340px;"><rect x="24" y="34" width="84" height="112" rx="14" fill="#12131F" stroke="#312E81" stroke-width="1.5"/><rect x="38" y="54" width="56" height="8" rx="4" fill="#7C3AED"/><rect x="38" y="72" width="44" height="6" rx="3" fill="#3F3F58"/><rect x="38" y="88" width="52" height="6" rx="3" fill="#3F3F58"/><path d="M108 90 L212 90" stroke="#7C3AED" stroke-width="2.2" class="pv-dash"/><circle cx="160" cy="90" r="14" fill="#7C3AED" class="pv-pulse"/><circle cx="160" cy="90" r="5" fill="#FFF"/><rect x="212" y="48" width="84" height="84" rx="16" fill="#12131F" stroke="#7C3AED" stroke-width="2"/><path d="M238 92 L250 104 L274 78" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         },
         {
           code: "ETAPA 02 / 04", badge: "PROTÓTIPO VIVO",
           title: "Validação na mão antes do código pesado",
           text: "Você navega no protótipo interativo no celular e no desktop, aprova os fluxos e ajusta cada detalhe em tempo real.",
-          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><rect x="34" y="24" width="160" height="132" rx="16" fill="#12131F" stroke="#2563EB" stroke-width="1.8"/><rect x="50" y="44" width="70" height="10" rx="5" fill="#FFF"/><rect x="50" y="66" width="128" height="24" rx="8" fill="rgba(37,99,235,0.22)" stroke="#2563EB"/><rect x="50" y="102" width="128" height="36" rx="8" fill="#1E2036"/><rect x="214" y="38" width="72" height="118" rx="16" fill="#12131F" stroke="#7C3AED" stroke-width="1.8"/><rect x="226" y="54" width="48" height="36" rx="8" fill="rgba(124,58,237,0.25)"/><rect x="226" y="102" width="48" height="14" rx="6" fill="#7C3AED" class="pv-pulse"/><rect x="226" y="124" width="48" height="14" rx="6" fill="#232436"/></svg>'
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" style="max-width:340px;"><rect x="34" y="24" width="160" height="132" rx="16" fill="#12131F" stroke="#2563EB" stroke-width="1.8"/><rect x="50" y="44" width="70" height="10" rx="5" fill="#FFF"/><rect x="50" y="66" width="128" height="24" rx="8" fill="rgba(37,99,235,0.22)" stroke="#2563EB"/><rect x="50" y="102" width="128" height="36" rx="8" fill="#1E2036"/><rect x="214" y="38" width="72" height="118" rx="16" fill="#12131F" stroke="#7C3AED" stroke-width="1.8"/><rect x="226" y="54" width="48" height="36" rx="8" fill="rgba(124,58,237,0.25)"/><rect x="226" y="102" width="48" height="14" rx="6" fill="#7C3AED" class="pv-pulse"/><rect x="226" y="124" width="48" height="14" rx="6" fill="#232436"/></svg>'
         },
         {
           code: "ETAPA 03 / 04", badge: "NUVEM GLOBAL",
           title: "Infraestrutura rápida e enxuta",
           text: "Código limpo sobre a base Gumô com deploy automático, banco distribuído e zero desperdício de servidor.",
-          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><path d="M56 90 C100 34, 220 34, 264 90" fill="none" stroke="#06B6D4" stroke-width="2" class="pv-dash"/><path d="M56 90 C100 146, 220 146, 264 90" fill="none" stroke="#7C3AED" stroke-width="2" class="pv-dash"/><circle cx="56" cy="90" r="16" fill="#12131F" stroke="#7C3AED" stroke-width="2"/><circle cx="160" cy="90" r="24" fill="rgba(124,58,237,0.22)" stroke="#A78BFA" stroke-width="2" class="pv-pulse"/><circle cx="160" cy="90" r="8" fill="#FFF"/><circle cx="264" cy="90" r="16" fill="#12131F" stroke="#06B6D4" stroke-width="2"/></svg>'
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" style="max-width:340px;"><path d="M56 90 C100 34, 220 34, 264 90" fill="none" stroke="#06B6D4" stroke-width="2" class="pv-dash"/><path d="M56 90 C100 146, 220 146, 264 90" fill="none" stroke="#7C3AED" stroke-width="2" class="pv-dash"/><circle cx="56" cy="90" r="16" fill="#12131F" stroke="#7C3AED" stroke-width="2"/><circle cx="160" cy="90" r="24" fill="rgba(124,58,237,0.22)" stroke="#A78BFA" stroke-width="2" class="pv-pulse"/><circle cx="160" cy="90" r="8" fill="#FFF"/><circle cx="264" cy="90" r="16" fill="#12131F" stroke="#06B6D4" stroke-width="2"/></svg>'
         },
         {
           code: "ETAPA 04 / 04", badge: "EM PRODUÇÃO",
           title: "Operação rodando e evoluindo",
           text: "Seu time usa no dia a dia com feedback direto — cada semana o produto fica mais afiado para a sua rotina.",
-          svg: '<svg viewBox="0 0 320 180" width="100%" style="max-width:340px;"><path d="M36 138 L96 112 L152 122 L212 72 L280 44" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="112" r="5" fill="#10B981"/><circle cx="152" cy="122" r="5" fill="#10B981"/><circle cx="212" cy="72" r="6" fill="#34D399"/><circle cx="280" cy="44" r="9" fill="#10B981" class="pv-pulse"/></svg>'
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="100%" style="max-width:340px;"><path d="M36 138 L96 112 L152 122 L212 72 L280 44" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="112" r="5" fill="#10B981"/><circle cx="152" cy="122" r="5" fill="#10B981"/><circle cx="212" cy="72" r="6" fill="#34D399"/><circle cx="280" cy="44" r="9" fill="#10B981" class="pv-pulse"/></svg>'
         }
       ];
 
       const stepBtns = document.querySelectorAll(".step-btn");
+      const svgParser = new DOMParser();
       function renderStep(idx) {
         const s = STEPS[idx];
         if (!s) return;
@@ -1912,7 +1958,8 @@
         document.getElementById("pvBadge").textContent = s.badge;
         document.getElementById("pvTitle").textContent = s.title;
         document.getElementById("pvText").textContent = s.text;
-        document.getElementById("pvStage").innerHTML = s.svg;
+        const parsedSvg = svgParser.parseFromString(s.svg, "image/svg+xml").documentElement;
+        document.getElementById("pvStage").replaceChildren(document.importNode(parsedSvg, true));
         stepBtns.forEach(function (b, i) {
           const on = i === idx;
           b.classList.toggle("is-active", on);
